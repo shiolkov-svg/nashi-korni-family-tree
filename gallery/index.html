@@ -1321,7 +1321,7 @@
             <span class="nav-middot" aria-hidden="true">·</span>
             <a href="/tree/" class="nav-item" data-route="tree" onclick="navigateTo(event, 'tree')">Родословная</a>
             <span class="nav-middot" aria-hidden="true">·</span>
-            <a href="/gallery/" class="nav-item active" data-route="gallery" onclick="navigateTo(event, 'gallery')">Фотогалерея</a>
+            <a href="/gallery/" class="nav-item" data-route="gallery" class="nav-item active" onclick="navigateTo(event, 'gallery')">Фотогалерея</a>
             <span class="nav-middot" aria-hidden="true">·</span>
             <a href="/archive/" class="nav-item" data-route="archive" onclick="navigateTo(event, 'archive')">Архив семьи</a>
             <span class="nav-middot" aria-hidden="true">·</span>
@@ -1340,7 +1340,7 @@
           <span aria-hidden="true">/</span>
           <span id="current-route-path" class="schema-path-current">Главная</span>
         </div>
-        <div id="current-route-subtitle">Главная страница семейной хроники</div>
+        <div id="current-route-subtitle">Архив оцифрованных семейных снимков</div>
       </div>
     </div>
 
@@ -1726,8 +1726,13 @@
           </div>
 
           <!-- Интерактивная карта -->
-          <div id="family-map-box" style="position:relative;width:100%;height:460px;background:var(--surface-container);border:1px solid var(--outline-variant);border-radius:var(--rounded);overflow:hidden;margin-bottom:var(--space-lg);box-shadow:0 4px 12px rgba(0,0,0,0.05);">
+          <div id="family-map-box" style="position:relative;width:100%;height:480px;background:var(--surface-container);border:1px solid var(--outline-variant);border-radius:var(--rounded);overflow:hidden;margin-bottom:var(--space-lg);box-shadow:0 4px 12px rgba(0,0,0,0.05);">
             <div id="map-leaflet" style="width:100%;height:100%;z-index:1;"></div>
+            <div id="map-fallback" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;z-index:2;background:linear-gradient(135deg, var(--paper) 0%, var(--paper-deep) 100%);padding:24px;box-sizing:border-box;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+              <span style="font-size:2.4rem;margin-bottom:8px;">🗺️</span>
+              <strong style="color:var(--primary);font-size:1.15rem;margin-bottom:6px;">Географическая карта памятных мест родов</strong>
+              <p class="muted" style="font-size:0.9rem;max-width:540px;margin-bottom:12px;">Используйте наглядный интерактивный каталог мест ниже для просмотра сведений о селениях, районах и предках.</p>
+            </div>
           </div>
 
           <!-- Наглядные карточки мест (для чтения без карты) -->
@@ -1975,7 +1980,7 @@
             <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start;">
               <a href="/" class="nav-item" style="min-height:36px;padding:4px 0;display:inline-block;" onclick="navigateTo(event, 'home')">Главная</a>
               <a href="/tree/" class="nav-item" style="min-height:36px;padding:4px 0;display:inline-block;" onclick="navigateTo(event, 'tree')">Родословная</a>
-              <a href="/gallery/" class="nav-item active" style="min-height:36px;padding:4px 0;display:inline-block;" onclick="navigateTo(event, 'gallery')">Фотогалерея</a>
+              <a href="/gallery/" class="nav-item" style="min-height:36px;padding:4px 0;display:inline-block;" onclick="navigateTo(event, 'gallery')">Фотогалерея</a>
               <a href="/archive/" class="nav-item" style="min-height:36px;padding:4px 0;display:inline-block;" onclick="navigateTo(event, 'archive')">Архив семьи</a>
               <a href="/maps/" class="nav-item" style="min-height:36px;padding:4px 0;display:inline-block;" onclick="navigateTo(event, 'book')">Карты родов</a>
             <a href="/book/" class="nav-item" style="min-height:36px;padding:4px 0;display:inline-block;" onclick="navigateTo(event, 'book')">Семейная книга</a>
@@ -17877,1627 +17882,1462 @@
       {
             "id": "ph_00001",
             "code": "ФОТО-00001",
-            "title": "Семейный фотоснимок № 001",
+            "title": "Слепцов Иван Николаевич",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00001_front.jpeg",
+            "lineage": "Слепцовы",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00001.jpeg",
             "imgBack": "assets/photos/photo_00001_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_001).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00002",
-            "code": "ФОТО-00002",
-            "title": "Семейный фотоснимок № 002",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00002_front.jpeg",
-            "imgBack": "assets/photos/photo_00002_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_002).",
-            "personIds": []
+            "desc": "Слепцов Иван Николаевич",
+            "personIds": [
+                  "I413"
+            ]
       },
       {
             "id": "ph_00003",
             "code": "ФОТО-00003",
-            "title": "Семейный фотоснимок № 003",
+            "title": "Степанова Мария Алексеевна (слева) с подругой",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Семёновы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00003_front.jpeg",
+            "imgFront": "assets/photos/photo_00003.jpeg",
             "imgBack": "assets/photos/photo_00003_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_003).",
-            "personIds": []
+            "desc": "Степанова Мария Алексеевна (слева) с подругами",
+            "personIds": [
+                  "I376"
+            ]
       },
       {
             "id": "ph_00004",
             "code": "ФОТО-00004",
-            "title": "Семейный фотоснимок № 004",
+            "title": "Домнин Александр Николаевич и Ерёмкина (Домнина) Вера Николаевна",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Домнины/ Ерёмкины",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00004_front.jpeg",
+            "imgFront": "assets/photos/photo_00004.jpeg",
             "imgBack": "assets/photos/photo_00004_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_004).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00005",
-            "code": "ФОТО-00005",
-            "title": "Семейный фотоснимок № 005",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00005_front.jpeg",
-            "imgBack": "assets/photos/photo_00005_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_005).",
-            "personIds": []
+            "desc": "Домнин Александр Николаевич и Еремкина (Домнина) Вера Николаевна",
+            "personIds": [
+                  "I482",
+                  "I613"
+            ]
       },
       {
             "id": "ph_00006",
             "code": "ФОТО-00006",
             "title": "Щёлков Николай Иванович",
-            "year": "1964",
+            "year": "1963",
             "place": "г.Куйбышев",
             "lineage": "Щёлоковы",
-            "cat": "portraits",
+            "cat": "life",
             "imgFront": "assets/photos/photo_00006_front.jpeg",
             "imgBack": "assets/photos/photo_00006_back.jpeg",
             "hasBack": true,
             "transcript": "На память брату Сережи от брата Николая в дни нашей службы.",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код: photo_006).",
+            "desc": "армейское фото",
             "personIds": [
-                  "I457",
-                  "I471"
+                  "I457"
             ]
       },
       {
             "id": "ph_00007",
             "code": "ФОТО-00007",
-            "title": "Семейный фотоснимок № 007",
+            "title": "Степанова Мария Алексеевна (слева) с подругой",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Семёновы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00007_front.jpeg",
+            "imgFront": "assets/photos/photo_00008.jpeg",
             "imgBack": "assets/photos/photo_00007_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_007).",
-            "personIds": []
+            "desc": "Степанова Мария Алексеевна (слева) с подругой",
+            "personIds": [
+                  "I376"
+            ]
       },
       {
             "id": "ph_00008",
             "code": "ФОТО-00008",
-            "title": "Семейный фотоснимок № 008",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "title": "Щелков Юрий Николаевич",
+            "year": "1966",
+            "place": "п.Ленинский",
+            "lineage": "Щёлоковы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00008_front.jpeg",
+            "imgFront": "assets/photos/photo_00009.jpeg",
             "imgBack": "assets/photos/photo_00008_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_008).",
-            "personIds": []
+            "desc": "Щелков Юрий Николаевич",
+            "personIds": [
+                  "I543"
+            ]
       },
       {
             "id": "ph_00009",
             "code": "ФОТО-00009",
-            "title": "Семейный фотоснимок № 009",
+            "title": "Зерновы: (слева направо) Михаил, Галина, Валентина",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Зерновы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00009_front.jpeg",
+            "imgFront": "assets/photos/photo_00010.jpeg",
             "imgBack": "assets/photos/photo_00009_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_009).",
-            "personIds": []
+            "desc": "Зерновы Михаил, Галина, Валентина",
+            "personIds": [
+                  "I186",
+                  "I88"
+            ]
       },
       {
             "id": "ph_00010",
             "code": "ФОТО-00010",
-            "title": "Семейный фотоснимок № 010",
+            "title": "Крятова Антонина Егоровна, Щёлкова Прасковья Алексеевна, Крятова Анна Алексеевна",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00010_front.jpeg",
+            "place": "п. Грязной",
+            "lineage": "Щёлковы/ Крятовы",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00011.jpeg",
             "imgBack": "assets/photos/photo_00010_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_010).",
-            "personIds": []
+            "desc": "Крятова Антонина Егоровна, Щёлкова Прасковья Алексеевна, Крятова Анна Алексеевна",
+            "personIds": [
+                  "I638",
+                  "I501",
+                  "I598"
+            ]
       },
       {
             "id": "ph_00011",
             "code": "ФОТО-00011",
-            "title": "Семейный фотоснимок № 011",
+            "title": "Щёлков Александр Иванович с армейскими товарищами",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00011_front.jpeg",
-            "imgBack": "assets/photos/photo_00011_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_011).",
-            "personIds": []
+            "lineage": "Щёлоковы",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00012_front.jpeg",
+            "imgBack": "assets/photos/photo_00012_back.jpeg",
+            "hasBack": true,
+            "transcript": "На память супруге Маше и сыну Владимиру от вашего Саши в дни службы в городе Приозерске-4. 12.04.1966 г.",
+            "desc": "Щёлков Александр Иванович с армейскими товарищами",
+            "personIds": [
+                  "I442"
+            ]
       },
       {
             "id": "ph_00012",
             "code": "ФОТО-00012",
-            "title": "Семейный фотоснимок № 012",
+            "title": "Домнин Александр Николаевич",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00012_front.jpeg",
+            "lineage": "Домнины",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00013.jpeg",
             "imgBack": "assets/photos/photo_00012_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_012).",
-            "personIds": []
+            "desc": "Домнин Александр Николаевич в армейской форме",
+            "personIds": [
+                  "I482"
+            ]
       },
       {
             "id": "ph_00013",
             "code": "ФОТО-00013",
-            "title": "Семейный фотоснимок № 013",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "title": "Неверова Валентина с внучкой Дианой",
+            "year": "1983",
+            "place": "п. Первомайский",
+            "lineage": "Неверовы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00013_front.jpeg",
+            "imgFront": "assets/photos/photo_00024.jpeg",
             "imgBack": "assets/photos/photo_00013_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_013).",
-            "personIds": []
+            "desc": "Неверова Валентина с внучкой Дианой",
+            "personIds": [
+                  "I88"
+            ]
       },
       {
             "id": "ph_00014",
             "code": "ФОТО-00014",
-            "title": "Семейный фотоснимок № 014",
-            "year": "Семейный архив",
+            "title": "Щёлков Николай Николаевич, Копылова Наталья Васильевна, Щёлков Юрий Николаевич, Щёлков Владимир Юрьевич, Щёлков Игорь Николаевич",
+            "year": "1983",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Щёлоковы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00014_front.jpeg",
-            "imgBack": "assets/photos/photo_00014_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_014).",
-            "personIds": []
+            "imgFront": "assets/photos/photo_00015_front.jpeg",
+            "imgBack": "assets/photos/photo_00015_back.jpeg",
+            "hasBack": true,
+            "transcript": "1983 г, лето",
+            "desc": "семейное фото",
+            "personIds": [
+                  "I450",
+                  "I536",
+                  "I543",
+                  "I625",
+                  "I582"
+            ]
       },
       {
             "id": "ph_00015",
             "code": "ФОТО-00015",
-            "title": "Семейный фотоснимок № 015",
+            "title": "Щелкова (Домнина) Надежда Николаевна",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00015_front.jpeg",
-            "imgBack": "assets/photos/photo_00015_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_015).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00016",
-            "code": "ФОТО-00016",
-            "title": "Семейный фотоснимок № 016",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Щёлоковы / Домнины",
             "cat": "portraits",
             "imgFront": "assets/photos/photo_00016_front.jpeg",
             "imgBack": "assets/photos/photo_00016_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_016).",
-            "personIds": []
+            "hasBack": true,
+            "transcript": "23.10.77, 12,10 лет, 7 кл",
+            "desc": "Щелкова (Домнина) Надежда Николаевна",
+            "personIds": [
+                  "I200"
+            ]
       },
       {
             "id": "ph_00017",
             "code": "ФОТО-00017",
-            "title": "Семейный фотоснимок № 017",
-            "year": "Семейный архив",
+            "title": "Щёлкова Галина Ивановна с сыном Сергеем Сергеевичем",
+            "year": "04.04.1967",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Щёлоковы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00017_front.jpeg",
-            "imgBack": "assets/photos/photo_00017_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_017).",
-            "personIds": []
+            "imgFront": "assets/photos/photo_000110_front.jpeg",
+            "imgBack": "assets/photos/photo_000110_back.jpeg",
+            "hasBack": true,
+            "transcript": "На память дедушке и бабушке от внука Сергея Сергеевича 4/IV-67 г.",
+            "desc": "Щёлкова Галина Ивановна с сыном Сергеем Сергеевичем",
+            "personIds": [
+                  "I480"
+            ]
       },
       {
             "id": "ph_00018",
             "code": "ФОТО-00018",
-            "title": "Семейный фотоснимок № 018",
+            "title": "предположительно Аким Григорьевич Щёлоков",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Щёлоковы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00018_front.jpeg",
+            "imgFront": "assets/photos/photo_00018.jpeg",
             "imgBack": "assets/photos/photo_00018_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_018).",
-            "personIds": []
+            "desc": "казак в военной форме",
+            "personIds": [
+                  "I346"
+            ]
       },
       {
             "id": "ph_00019",
             "code": "ФОТО-00019",
-            "title": "Семейный фотоснимок № 019",
+            "title": "Щёлкова (Банникова) Вера Григорьевна и Щёлков Сергей Иванович",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Щёлоковы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00019_front.jpeg",
+            "imgFront": "assets/photos/photo_00019.jpeg",
             "imgBack": "assets/photos/photo_00019_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_019).",
-            "personIds": []
+            "desc": "Щёлкова (Банникова) Вера Григорьевна и Щёлков Сергей Иванович",
+            "personIds": [
+                  "I600",
+                  "I113"
+            ]
       },
       {
             "id": "ph_00020",
             "code": "ФОТО-00020",
-            "title": "Семейный фотоснимок № 020",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "title": "Щёлков Владимир Юрьевич",
+            "year": "1983",
+            "place": "п. Первомайский",
+            "lineage": "Щёлоковы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00020_front.jpeg",
+            "imgFront": "assets/photos/photo_00020.jpeg",
             "imgBack": "assets/photos/photo_00020_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_020).",
-            "personIds": []
+            "desc": "Щёлков Владимир Юрьевич",
+            "personIds": [
+                  "I625"
+            ]
       },
       {
             "id": "ph_00021",
             "code": "ФОТО-00021",
-            "title": "Семейный фотоснимок № 021",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "title": "Щёлков Юрий Николаевич",
+            "year": "1982",
+            "place": "п. Первомайский",
+            "lineage": "Щёлоковы",
             "cat": "portraits",
             "imgFront": "assets/photos/photo_00021_front.jpeg",
             "imgBack": "assets/photos/photo_00021_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_021).",
-            "personIds": []
+            "hasBack": true,
+            "transcript": "Юра 17 лет",
+            "desc": "Щёлков Юрий Николаевич",
+            "personIds": [
+                  "I543"
+            ]
       },
       {
             "id": "ph_00022",
             "code": "ФОТО-00022",
-            "title": "Семейный фотоснимок № 022",
+            "title": "Щёлков Сергей Иванович",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00022_front.jpeg",
+            "lineage": "Щёлоковы",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00022.jpeg",
             "imgBack": "assets/photos/photo_00022_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_022).",
-            "personIds": []
+            "desc": "Щёлков Сергей Иванович в армейской форме",
+            "personIds": [
+                  "I113"
+            ]
       },
       {
             "id": "ph_00023",
             "code": "ФОТО-00023",
-            "title": "Семейный фотоснимок № 023",
+            "title": "Суровикин Кузьма Иванович",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Суровикины",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00023_front.jpeg",
+            "imgFront": "assets/photos/photo_00023.jpeg",
             "imgBack": "assets/photos/photo_00023_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_023).",
-            "personIds": []
+            "desc": "Суровикин Кузьма Иванович",
+            "personIds": [
+                  "I554"
+            ]
       },
       {
             "id": "ph_00024",
             "code": "ФОТО-00024",
-            "title": "Семейный фотоснимок № 024",
+            "title": "Зернов Михаил",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Зерновы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00024_front.jpeg",
+            "imgFront": "assets/photos/photo_00025.jpeg",
             "imgBack": "assets/photos/photo_00024_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_024).",
-            "personIds": []
+            "desc": "Зернов Михаил",
+            "personIds": [
+                  "I370"
+            ]
       },
       {
             "id": "ph_00025",
             "code": "ФОТО-00025",
-            "title": "Семейный фотоснимок № 025",
+            "title": "Щёлковы Сергей Иванович и Галина Ивановна (Кулебякина)",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Щёлоковы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00025_front.jpeg",
+            "imgFront": "assets/photos/photo_00027.jpeg",
             "imgBack": "assets/photos/photo_00025_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_025).",
-            "personIds": []
+            "desc": "Щёлковы Сергей Иванович и Галина Ивановна (Кулебякина)",
+            "personIds": [
+                  "I113",
+                  "I186"
+            ]
       },
       {
             "id": "ph_00026",
             "code": "ФОТО-00026",
-            "title": "Семейный фотоснимок № 026",
+            "title": "Щёлков Николай Иванович, Крятов Алексей, Щёлкова Прасковья Алексеевна, Щёлков Игорь, Щёлкова Лилия Павловна",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00026_front.jpeg",
+            "place": "п. Ленинский",
+            "lineage": "Щёлоковы",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00028.jpeg",
             "imgBack": "assets/photos/photo_00026_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_026).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00027",
-            "code": "ФОТО-00027",
-            "title": "Семейный фотоснимок № 027",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00027_front.jpeg",
-            "imgBack": "assets/photos/photo_00027_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_027).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00028",
-            "code": "ФОТО-00028",
-            "title": "Семейный фотоснимок № 028",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00028_front.jpeg",
-            "imgBack": "assets/photos/photo_00028_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_028).",
-            "personIds": []
+            "desc": "Щёлков Николай Иванович, Крятов Алексей, Щёлкова Прасковья Алексеевна, Щёлков Игорь, Щёлкова Лилия Павловна",
+            "personIds": [
+                  "I457",
+                  "I604",
+                  "I501",
+                  "I582",
+                  "I434"
+            ]
       },
       {
             "id": "ph_00029",
             "code": "ФОТО-00029",
-            "title": "Семейный фотоснимок № 029",
+            "title": "Степанов Иван Егорович/ Щёлкова Надежда Николаевна",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00029_front.jpeg",
+            "place": "п.Ленинский",
+            "lineage": "Степановы/ Щёлоковы",
+            "cat": "places",
+            "imgFront": "assets/photos/photo_00030.jpeg",
             "imgBack": "assets/photos/photo_00029_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_029).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00030",
-            "code": "ФОТО-00030",
-            "title": "Семейный фотоснимок № 030",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00030_front.jpeg",
-            "imgBack": "assets/photos/photo_00030_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_030).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00031",
-            "code": "ФОТО-00031",
-            "title": "Семейный фотоснимок № 031",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00031_front.jpeg",
-            "imgBack": "assets/photos/photo_00031_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_031).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00032",
-            "code": "ФОТО-00032",
-            "title": "Семейный фотоснимок № 032",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00032_front.jpeg",
-            "imgBack": "assets/photos/photo_00032_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_032).",
-            "personIds": []
+            "desc": "Степанов Иван Егорович/ Щёлкова Надежда Николаевна",
+            "personIds": [
+                  "I375",
+                  "I509"
+            ]
       },
       {
             "id": "ph_00033",
             "code": "ФОТО-00033",
-            "title": "Семейный фотоснимок № 033",
-            "year": "Семейный архив",
+            "title": "Семья Щёлковых: Игорь Николаевич и Аида Ивановна с детьми Лилей и Ангелиной",
+            "year": "апрель, 1994 г.",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
+            "lineage": "Щёлоковы",
+            "cat": "places",
             "imgFront": "assets/photos/photo_00033_front.jpeg",
             "imgBack": "assets/photos/photo_00033_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_033).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00034",
-            "code": "ФОТО-00034",
-            "title": "Семейный фотоснимок № 034",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00034_front.jpeg",
-            "imgBack": "assets/photos/photo_00034_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_034).",
-            "personIds": []
+            "hasBack": true,
+            "transcript": "1994, апрель",
+            "desc": "Семья Щёлковых: Игорь Николаевич и Аида Ивановна с детьми Лилей и Ангелиной",
+            "personIds": [
+                  "I582"
+            ]
       },
       {
             "id": "ph_00035",
             "code": "ФОТО-00035",
-            "title": "Семейный фотоснимок № 035",
+            "title": "Щёлоков Юрий Николаевич",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Щёлоковы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00035_front.jpeg",
+            "imgFront": "assets/photos/photo_00035.jpeg",
             "imgBack": "assets/photos/photo_00035_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_035).",
-            "personIds": []
+            "desc": "Щёлоков Юрий Николаевич",
+            "personIds": [
+                  "I543"
+            ]
       },
       {
             "id": "ph_00036",
             "code": "ФОТО-00036",
-            "title": "Семейный фотоснимок № 036",
-            "year": "Семейный архив",
+            "title": "Неизвестные лица",
+            "year": "1942-1944?",
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00036_front.jpeg",
+            "imgFront": "assets/photos/photo_00036.jpeg",
             "imgBack": "assets/photos/photo_00036_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_036).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00037",
-            "code": "ФОТО-00037",
-            "title": "Семейный фотоснимок № 037",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00037_front.jpeg",
-            "imgBack": "assets/photos/photo_00037_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_037).",
+            "desc": "трое мужчин в военной форме",
             "personIds": []
       },
       {
             "id": "ph_00038",
             "code": "ФОТО-00038",
-            "title": "Семейный фотоснимок № 038",
-            "year": "Семейный архив",
+            "title": "Щёлкова (Домнина) Надежда Николаевна с подругами",
+            "year": "1983",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00038_front.jpeg",
+            "lineage": "Щёлоковы",
+            "cat": "places",
+            "imgFront": "assets/photos/photo_00038.jpeg",
             "imgBack": "assets/photos/photo_00038_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_038).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00039",
-            "code": "ФОТО-00039",
-            "title": "Семейный фотоснимок № 039",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00039_front.jpeg",
-            "imgBack": "assets/photos/photo_00039_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_039).",
-            "personIds": []
+            "desc": "Щёлкова (Домнина) Надежда Николаевна с подругами",
+            "personIds": [
+                  "I509"
+            ]
       },
       {
             "id": "ph_00040",
             "code": "ФОТО-00040",
-            "title": "Семейный фотоснимок № 040",
-            "year": "Семейный архив",
+            "title": "Щёлков Юрий Николаевич",
+            "year": "1972",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00040_front.jpeg",
+            "lineage": "Щёлковы",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00040.jpeg",
             "imgBack": "assets/photos/photo_00040_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_040).",
-            "personIds": []
+            "desc": "Щёлков Юрий Николаевич",
+            "personIds": [
+                  "I543"
+            ]
       },
       {
             "id": "ph_00041",
             "code": "ФОТО-00041",
-            "title": "Семейный фотоснимок № 041",
-            "year": "Семейный архив",
+            "title": "Устинов Алексей Иванович",
+            "year": "1908 г",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00041_front.jpeg",
+            "lineage": "Устиновы",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00041.jpeg",
             "imgBack": "assets/photos/photo_00041_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_041).",
-            "personIds": []
+            "desc": "Устинов Алексей Иванович с товарищами курсантами",
+            "personIds": [
+                  "I518"
+            ]
       },
       {
             "id": "ph_00042",
             "code": "ФОТО-00042",
-            "title": "Семейный фотоснимок № 042",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "title": "Щёлков Владимир и Щёлков Николай",
+            "year": "1984 г",
+            "place": "п. Ленинский (детский сад)",
+            "lineage": "Щёлоковы",
             "cat": "portraits",
             "imgFront": "assets/photos/photo_00042_front.jpeg",
             "imgBack": "assets/photos/photo_00042_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_042).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00043",
-            "code": "ФОТО-00043",
-            "title": "Семейный фотоснимок № 043",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00043_front.jpeg",
-            "imgBack": "assets/photos/photo_00043_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_043).",
-            "personIds": []
+            "hasBack": true,
+            "transcript": "4,5 года и 1 год 5 месяцев, 1984 г.",
+            "desc": "Щёлков Владимир Юрьевич и Щёлков Николай Николаевич",
+            "personIds": [
+                  "I625",
+                  "I450"
+            ]
       },
       {
             "id": "ph_00044",
             "code": "ФОТО-00044",
-            "title": "Семейный фотоснимок № 044",
+            "title": "Щёлков Иван Сергеевич, Щёлков Николай Иванович, Щёлков Александр Иванович, Федотов, Щёлкова Праскья Алексеевна",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Щёлоковы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00044_front.jpeg",
+            "imgFront": "assets/photos/photo_00098.jpeg",
             "imgBack": "assets/photos/photo_00044_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_044).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00045",
-            "code": "ФОТО-00045",
-            "title": "Семейный фотоснимок № 045",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00045_front.jpeg",
-            "imgBack": "assets/photos/photo_00045_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_045).",
-            "personIds": []
+            "desc": "застолье",
+            "personIds": [
+                  "I489",
+                  "I457",
+                  "I442",
+                  "I501"
+            ]
       },
       {
             "id": "ph_00046",
             "code": "ФОТО-00046",
-            "title": "Семейный фотоснимок № 046",
+            "title": "Щёлков Фёдор Иванович",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00046_front.jpeg",
+            "lineage": "Щёлоковы",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00046.jpeg",
             "imgBack": "assets/photos/photo_00046_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_046).",
-            "personIds": []
+            "desc": "Щёлков Фёдор - чемпион и рекордсмен области в толкании ядра.",
+            "personIds": [
+                  "I578"
+            ]
       },
       {
             "id": "ph_00047",
             "code": "ФОТО-00047",
-            "title": "Семейный фотоснимок № 047",
+            "title": "Щёлков Фёдор Иванович",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00047_front.jpeg",
+            "lineage": "Щёлоковы",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00047.jpeg",
             "imgBack": "assets/photos/photo_00047_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_047).",
-            "personIds": []
+            "desc": "экипаж машины боевой. Командир танка - сержант Щёлков Фёдор",
+            "personIds": [
+                  "I578"
+            ]
       },
       {
             "id": "ph_00048",
             "code": "ФОТО-00048",
-            "title": "Семейный фотоснимок № 048",
+            "title": "Крятов Алексей Владимирович",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00048_front.jpeg",
+            "lineage": "Крятовы",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00048.jpeg",
             "imgBack": "assets/photos/photo_00048_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_048).",
-            "personIds": []
+            "desc": "Крятов Алексей Владимирович",
+            "personIds": [
+                  "I604"
+            ]
       },
       {
             "id": "ph_00049",
             "code": "ФОТО-00049",
-            "title": "Семейный фотоснимок № 049",
-            "year": "Семейный архив",
+            "title": "Семья Щёлковых: Фёдор Иванович с супругой Верой Григорьевной и дочерью Ольгой, матерью Прасковьей Алексеевной и сестрой Любовью Ивановной",
+            "year": "1969 г.",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00049_front.jpeg",
+            "lineage": "Щёлоковы",
+            "cat": "places",
+            "imgFront": "assets/photos/photo_00049.jpeg",
             "imgBack": "assets/photos/photo_00049_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_049).",
-            "personIds": []
+            "desc": "Семья Щёлковых...",
+            "personIds": [
+                  "I578",
+                  "I600",
+                  "I501",
+                  "I480"
+            ]
       },
       {
             "id": "ph_00050",
             "code": "ФОТО-00050",
-            "title": "Семейный фотоснимок № 050",
+            "title": "Щёлков Николай Иванович, Щёлкова (Устинова) Прасковья Алексеевна, Щёлков Александр Иванович, Щёлкова (Семёнова) Лилия Павловна, Щёлкова Мария Кузьминична",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00050_front.jpeg",
+            "place": "п.Ленинский, дом и двор Щёлковой Прасковьи Алексеевны",
+            "lineage": "Щёлоковы",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00050.jpeg",
             "imgBack": "assets/photos/photo_00050_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_050).",
-            "personIds": []
+            "desc": "Щёлков Николай Иванович, Щёлкова (Устинова) Прасковья Алексеевна...",
+            "personIds": [
+                  "I457",
+                  "I501",
+                  "I442",
+                  "I434",
+                  "I540"
+            ]
       },
       {
             "id": "ph_00051",
             "code": "ФОТО-00051",
-            "title": "Семейный фотоснимок № 051",
+            "title": "Щёлков Иван Сергеевич, Крятова Антонина Егоровна, Крятов Алексей, Пивцов Виктор, Крятов Анатолий Егорович, Щёлков Сергей Иванович, Крятова Анна Алексеевна...",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00051_front.jpeg",
+            "place": "п. Грязной",
+            "lineage": "Щёлоковы / Устиновы/ Крятовы/Толкачёвы",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00051.jpeg",
             "imgBack": "assets/photos/photo_00051_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_051).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00052",
-            "code": "ФОТО-00052",
-            "title": "Семейный фотоснимок № 052",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00052_front.jpeg",
-            "imgBack": "assets/photos/photo_00052_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_052).",
-            "personIds": []
+            "desc": "долгожданная встреча",
+            "personIds": [
+                  "I489",
+                  "I638",
+                  "I604",
+                  "I445",
+                  "I113",
+                  "I598",
+                  "I457",
+                  "I501",
+                  "I480"
+            ]
       },
       {
             "id": "ph_00053",
             "code": "ФОТО-00053",
-            "title": "Семейный фотоснимок № 053",
+            "title": "Щёлков Сергей Иванович",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00053_front.jpeg",
+            "place": "г. Белогорск",
+            "lineage": "Щёлоковы",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00053.jpeg",
             "imgBack": "assets/photos/photo_00053_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_053).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00054",
-            "code": "ФОТО-00054",
-            "title": "Семейный фотоснимок № 054",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00054_front.jpeg",
-            "imgBack": "assets/photos/photo_00054_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_054).",
-            "personIds": []
+            "desc": "армейское фото",
+            "personIds": [
+                  "I113"
+            ]
       },
       {
             "id": "ph_00055",
             "code": "ФОТО-00055",
-            "title": "Семейный фотоснимок № 055",
+            "title": "Щёлков Игорь Николаевич с товарищами",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00055_front.jpeg",
+            "place": "г.Электросталь",
+            "lineage": "Щёлоковы",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00055.jpeg",
             "imgBack": "assets/photos/photo_00055_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_055).",
-            "personIds": []
+            "desc": "студенческие годы",
+            "personIds": [
+                  "I582"
+            ]
       },
       {
             "id": "ph_00056",
             "code": "ФОТО-00056",
-            "title": "Семейный фотоснимок № 056",
+            "title": "Семёнов Василий Семенович",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Семёновы",
             "cat": "portraits",
             "imgFront": "assets/photos/photo_00056_front.jpeg",
             "imgBack": "assets/photos/photo_00056_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_056).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00057",
-            "code": "ФОТО-00057",
-            "title": "Семейный фотоснимок № 057",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00057_front.jpeg",
-            "imgBack": "assets/photos/photo_00057_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_057).",
-            "personIds": []
+            "desc": "Семёнов Василий Семенович",
+            "personIds": [
+                  "I515"
+            ]
       },
       {
             "id": "ph_00058",
             "code": "ФОТО-00058",
-            "title": "Семейный фотоснимок № 058",
-            "year": "Семейный архив",
+            "title": "Щёлков Сергей Иванович (стоит) и Щёлков Николай Иванович (сидит)",
+            "year": "1941",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Щёлоковы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00058_front.jpeg",
+            "imgFront": "assets/photos/photo_00058.jpeg",
             "imgBack": "assets/photos/photo_00058_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_058).",
-            "personIds": []
+            "desc": "Щёлков Сергей Иванович (стоит) и Щёлков Николай Иванович (сидит)",
+            "personIds": [
+                  "I113",
+                  "I457"
+            ]
       },
       {
             "id": "ph_00059",
             "code": "ФОТО-00059",
-            "title": "Семейный фотоснимок № 059",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
+            "title": "Щёлков Николай Иванович",
+            "year": "24.04.1960",
+            "place": "г. Куйбышев",
+            "lineage": "Щёлоковы",
+            "cat": "life",
             "imgFront": "assets/photos/photo_00059_front.jpeg",
             "imgBack": "assets/photos/photo_00059_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_059).",
-            "personIds": []
+            "hasBack": true,
+            "transcript": "На память папи и мами от сына Коли в дни моей службы. Фотографировался любительским в детском садике на вокзале. 24.4-60",
+            "desc": "армейское фото",
+            "personIds": [
+                  "I457"
+            ]
       },
       {
             "id": "ph_00060",
             "code": "ФОТО-00060",
-            "title": "Семейный фотоснимок № 060",
+            "title": "Щёлков Владимир Александрович",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Щёлоковы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00060_front.jpeg",
+            "imgFront": "assets/photos/photo_00060.jpeg",
             "imgBack": "assets/photos/photo_00060_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_060).",
-            "personIds": []
+            "desc": "Щёлков Владимир Александрович",
+            "personIds": [
+                  "I474"
+            ]
       },
       {
             "id": "ph_00061",
             "code": "ФОТО-00061",
-            "title": "Семейный фотоснимок № 061",
+            "title": "Ерёмкин Иван Васильевич",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00061_front.jpeg",
+            "lineage": "Ерёмкины",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00061.jpeg",
             "imgBack": "assets/photos/photo_00061_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_061).",
-            "personIds": []
+            "desc": "Ерёмкин Иван Васильевич на службе",
+            "personIds": [
+                  "I497"
+            ]
       },
       {
             "id": "ph_00062",
             "code": "ФОТО-00062",
-            "title": "Семейный фотоснимок № 062",
+            "title": "Щёлкова Марина Александровна",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Щёлоковы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00062_front.jpeg",
+            "imgFront": "assets/photos/photo_00062.jpeg",
             "imgBack": "assets/photos/photo_00062_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_062).",
+            "desc": "Щёлкова Марина Александровна",
             "personIds": []
       },
       {
             "id": "ph_00063",
             "code": "ФОТО-00063",
-            "title": "Семейный фотоснимок № 063",
+            "title": "Степанов Иван Егорович",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00063_front.jpeg",
+            "lineage": "Степановы",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00063.jpeg",
             "imgBack": "assets/photos/photo_00063_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_063).",
-            "personIds": []
+            "desc": "Степанов с товарищами",
+            "personIds": [
+                  "I375"
+            ]
       },
       {
             "id": "ph_00064",
             "code": "ФОТО-00064",
-            "title": "Семейный фотоснимок № 064",
+            "title": "Голубков Анатолий Георгиевич",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Голубковы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00064_front.jpeg",
+            "imgFront": "assets/photos/photo_00064.jpeg",
             "imgBack": "assets/photos/photo_00064_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_064).",
-            "personIds": []
+            "desc": "Голубков Анатолий Георгиевич",
+            "personIds": [
+                  "I418"
+            ]
       },
       {
             "id": "ph_00065",
             "code": "ФОТО-00065",
-            "title": "Семейный фотоснимок № 065",
+            "title": "Щёлкова (Домнина) Надежда Николаевна",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Щёлоковы / Домнины",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00065_front.jpeg",
+            "imgFront": "assets/photos/photo_00065.jpeg",
             "imgBack": "assets/photos/photo_00065_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_065).",
-            "personIds": []
+            "desc": "Щёлкова (Домнина) Надежда Николаевна",
+            "personIds": [
+                  "I509"
+            ]
       },
       {
             "id": "ph_00066",
             "code": "ФОТО-00066",
-            "title": "Семейный фотоснимок № 066",
+            "title": "Щёлкова Лилия Павловна держит на руках Виталия Щёлкова, Крятова Антонина Егоровна, Щёлков Фёдор Иванович, Голубкова Анна Павловна, Щёлкова Мария Кузьминична, Щёлкова Вера Григорьевна. Дети: Крятова Елена Анатольевна, Щёлкова Марина Александровна, Голубков Вячеслав(?)",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "place": "п. Ленинский",
+            "lineage": "Щёлоковы /Семёновы/ Голубковы / Крятовы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00066_front.jpeg",
+            "imgFront": "assets/photos/photo_00066.jpeg",
             "imgBack": "assets/photos/photo_00066_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_066).",
-            "personIds": []
+            "desc": "Щёлкова Лилия Павловна держит на руках, Крятова Антонина Егоровна, Щёлков Фёдор Иванович, Голубкова Анна Павловна, Щёлкова Мария Кузьминична, Щёлкова Вера Григорьевна. Дети: Щёлкова Ольга Федоровна, Щёлкова Марина Александровна, Владимир Александрович Щёлков,",
+            "personIds": [
+                  "I434",
+                  "I638",
+                  "I578",
+                  "I588",
+                  "I540",
+                  "I564",
+                  "I474"
+            ]
       },
       {
             "id": "ph_00067",
             "code": "ФОТО-00067",
-            "title": "Семейный фотоснимок № 067",
+            "title": "Щелкова (Семенова) Лилия Павловна с сестрой Голубковой (Семеновой) Анной Павловной",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00067_front.jpeg",
+            "place": "п. Ленинский",
+            "lineage": "Щёлоковы /Семёновы/ Голубковы",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00067.jpeg",
             "imgBack": "assets/photos/photo_00067_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_067).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00068",
-            "code": "ФОТО-00068",
-            "title": "Семейный фотоснимок № 068",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00068_front.jpeg",
-            "imgBack": "assets/photos/photo_00068_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_068).",
-            "personIds": []
+            "desc": "Щелкова (Семенова) Лилия Павловна с сестрой Голубковой (Семеновой) Анной Павловной",
+            "personIds": [
+                  "I434"
+            ]
       },
       {
             "id": "ph_00069",
             "code": "ФОТО-00069",
-            "title": "Семейный фотоснимок № 069",
+            "title": "Крятова Антонина Егоровна",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Крятовы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00069_front.jpeg",
+            "imgFront": "assets/photos/photo_00069.jpeg",
             "imgBack": "assets/photos/photo_00069_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_069).",
-            "personIds": []
+            "desc": "Крятова Антонина Егоровна",
+            "personIds": [
+                  "I638"
+            ]
       },
       {
             "id": "ph_00070",
             "code": "ФОТО-00070",
-            "title": "Семейный фотоснимок № 070",
+            "title": "Дом Семёновых в д. Малаховке (не сохранился)",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00070_front.jpeg",
+            "place": "д. Малаховка",
+            "lineage": "Семёновы",
+            "cat": "places",
+            "imgFront": "assets/photos/photo_00070.jpeg",
             "imgBack": "assets/photos/photo_00070_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_070).",
+            "desc": "дом Семёновых в д. Малаховке",
             "personIds": []
       },
       {
             "id": "ph_00071",
             "code": "ФОТО-00071",
-            "title": "Семейный фотоснимок № 071",
+            "title": "Щёлкова (Домнина) Надежда Николаевна с сыном на руках",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "place": "п. Первомайский",
+            "lineage": "Щёлкова/ Домнины",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00071_front.jpeg",
+            "imgFront": "assets/photos/photo_00071.jpeg",
             "imgBack": "assets/photos/photo_00071_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_071).",
-            "personIds": []
+            "desc": "Щёлкова (Домнина) Надежда Николаевна с сыном (Владимир Юрьевич Щёлков) на руках",
+            "personIds": [
+                  "I509"
+            ]
       },
       {
             "id": "ph_00072",
             "code": "ФОТО-00072",
-            "title": "Семейный фотоснимок № 072",
+            "title": "Суровикина Нина с внуками Еремкиной Ниной и Шкитов Федор",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "place": "п. Ленинский",
+            "lineage": "Суровикины/ Еремкины / Шкитовы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00072_front.jpeg",
+            "imgFront": "assets/photos/photo_00072.jpeg",
             "imgBack": "assets/photos/photo_00072_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_072).",
-            "personIds": []
+            "desc": "Суровикина Нина с внуками Еремкиной Ниной и Шкитов Федор",
+            "personIds": [
+                  "I252",
+                  "I118"
+            ]
       },
       {
             "id": "ph_00073",
             "code": "ФОТО-00073",
-            "title": "Семейный фотоснимок № 073",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
+            "title": "п. Ленинский",
+            "year": "1965-1967",
+            "place": "п. Ленинский",
             "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00073_front.jpeg",
+            "cat": "places",
+            "imgFront": "assets/photos/photo_00073.jpeg",
             "imgBack": "assets/photos/photo_00073_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_073).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00074",
-            "code": "ФОТО-00074",
-            "title": "Семейный фотоснимок № 074",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00074_front.jpeg",
-            "imgBack": "assets/photos/photo_00074_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_074).",
+            "desc": "п. Ленинский",
             "personIds": []
       },
       {
             "id": "ph_00075",
             "code": "ФОТО-00075",
-            "title": "Семейный фотоснимок № 075",
+            "title": "Щёлкова (Устинова) Прасковья Алексеевна и Щёлкова (Семенова) Лилия Павловна",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00075_front.jpeg",
+            "place": "п. Ленинский",
+            "lineage": "Щёлковы / Устиновы / Семеновы",
+            "cat": "places",
+            "imgFront": "assets/photos/photo_00075.jpeg",
             "imgBack": "assets/photos/photo_00075_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_075).",
-            "personIds": []
+            "desc": "Щёлкова (Устинова) Прасковья Алексеевна и Щёлкова (Семенова) Лилия Павловна",
+            "personIds": [
+                  "I501",
+                  "I434"
+            ]
       },
       {
             "id": "ph_00076",
             "code": "ФОТО-00076",
-            "title": "Семенова Матрёна Иоакимовна",
-            "year": "ок. 1934",
-            "place": "г.Порхов",
+            "title": "Семенова (Алексеева) Матрена Иоакимовна",
+            "year": "1934",
+            "place": "Поволжье / Оренбуржье",
             "lineage": "Семёновы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00076_front.jpeg",
+            "imgFront": "assets/photos/photo_00076.jpeg",
             "imgBack": "assets/photos/photo_00076_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код: photo_076).",
+            "desc": "Семенова (Алексеева) Матрена Иоакимовна",
             "personIds": [
-                  "I455"
+                  "I71"
             ]
       },
       {
             "id": "ph_00077",
             "code": "ФОТО-00077",
-            "title": "Семейный фотоснимок № 077",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
+            "title": "п. Ленинский",
+            "year": "1980-е",
+            "place": "п. Ленинский",
             "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00077_front.jpeg",
+            "cat": "places",
+            "imgFront": "assets/photos/photo_00077.jpeg",
             "imgBack": "assets/photos/photo_00077_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_077).",
+            "desc": "п. Ленинский",
             "personIds": []
       },
       {
             "id": "ph_00078",
             "code": "ФОТО-00078",
-            "title": "Семейный фотоснимок № 078",
+            "title": "Суровикина Нина и Ляшева Лидия Александровна",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "place": "п. Пономарево",
+            "lineage": "Суровикины / Ляшевы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00078_front.jpeg",
+            "imgFront": "assets/photos/photo_00078.jpeg",
             "imgBack": "assets/photos/photo_00078_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_078).",
-            "personIds": []
+            "desc": "Суровикина Нина и Ляшева Лидия Александровна",
+            "personIds": [
+                  "I252",
+                  "I262"
+            ]
       },
       {
             "id": "ph_00079",
             "code": "ФОТО-00079",
-            "title": "Семейный фотоснимок № 079",
+            "title": "Щёлков Александр Иванович",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00079_front.jpeg",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00079.jpeg",
             "imgBack": "assets/photos/photo_00079_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_079).",
-            "personIds": []
+            "desc": "Щёлков Александр Иванович",
+            "personIds": [
+                  "I442"
+            ]
       },
       {
             "id": "ph_00080",
             "code": "ФОТО-00080",
-            "title": "Семейный фотоснимок № 080",
+            "title": "семейное фото у отчего дома. Щёлков Федор Иванович, Щёлкова Вера Григорьевна, Щёлкова Ольга, Щёлкова Прасковья Алексеевна, Щёлков Сергей Иванович, Щёлков Сергей, Щёлков Юрий, Щёлков Иван Сергеевич",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00080_front.jpeg",
+            "place": "п. Ленинский",
+            "lineage": "Щёлоковы",
+            "cat": "places",
+            "imgFront": "assets/photos/photo_00080.jpeg",
             "imgBack": "assets/photos/photo_00080_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_080).",
-            "personIds": []
+            "desc": "семейное фото у отчего дома",
+            "personIds": [
+                  "I113",
+                  "I600",
+                  "I501",
+                  "I543",
+                  "I489"
+            ]
       },
       {
             "id": "ph_00081",
             "code": "ФОТО-00081",
-            "title": "Семейный фотоснимок № 081",
+            "title": "Щёлковы: Сергей Иванович с сыном Сергеем, Николай Иванович с сыновьями: Игорем и Юрием",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00081_front.jpeg",
+            "place": "п. Ленинский",
+            "lineage": "Щёлоковы",
+            "cat": "places",
+            "imgFront": "assets/photos/photo_00081.jpeg",
             "imgBack": "assets/photos/photo_00081_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_081).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00082",
-            "code": "ФОТО-00082",
-            "title": "Семейный фотоснимок № 082",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00082_front.jpeg",
-            "imgBack": "assets/photos/photo_00082_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_082).",
-            "personIds": []
+            "desc": "Щёлковы: Сергей Иванович с сыном Сергеем, Николай Иванович с сыновьями: Игорем и Юрием",
+            "personIds": [
+                  "I113",
+                  "I187"
+            ]
       },
       {
             "id": "ph_00083",
             "code": "ФОТО-00083",
-            "title": "Семейный фотоснимок № 083",
+            "title": "Копылова (Щёлкова) Любовь Ивановна",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Щёлоковы / Копыловы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00083_front.jpeg",
+            "imgFront": "assets/photos/photo_00083.jpeg",
             "imgBack": "assets/photos/photo_00083_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_083).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00084",
-            "code": "ФОТО-00084",
-            "title": "Семейный фотоснимок № 084",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00084_front.jpeg",
-            "imgBack": "assets/photos/photo_00084_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_084).",
-            "personIds": []
+            "desc": "Копылова (Щёлкова) Любовь Ивановна",
+            "personIds": [
+                  "I570"
+            ]
       },
       {
             "id": "ph_00085",
             "code": "ФОТО-00085",
-            "title": "Семейный фотоснимок № 085",
+            "title": "Щёлковы: Николай Иванович, Иван Сергеевич, Александр Иванович с дочерью Мариной",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00085_front.jpeg",
+            "place": "п. Ленинский",
+            "lineage": "Щёлоковы",
+            "cat": "places",
+            "imgFront": "assets/photos/photo_00085.jpeg",
             "imgBack": "assets/photos/photo_00085_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_085).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00086",
-            "code": "ФОТО-00086",
-            "title": "Семейный фотоснимок № 086",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00086_front.jpeg",
-            "imgBack": "assets/photos/photo_00086_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_086).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00087",
-            "code": "ФОТО-00087",
-            "title": "Семейный фотоснимок № 087",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00087_front.jpeg",
-            "imgBack": "assets/photos/photo_00087_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_087).",
-            "personIds": []
+            "desc": "Щёлковы: Николай Иванович, Иван Сергеевич, Александр Иванович с дочерью Мариной",
+            "personIds": [
+                  "I187",
+                  "I489",
+                  "I398"
+            ]
       },
       {
             "id": "ph_00088",
             "code": "ФОТО-00088",
-            "title": "Семейный фотоснимок № 088",
+            "title": "Щёлков Николай Иванович",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00088_front.jpeg",
+            "place": "г. Куйбышев",
+            "lineage": "Щёлоковы",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00088.jpeg",
             "imgBack": "assets/photos/photo_00088_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_088).",
-            "personIds": []
+            "desc": "Щёлков Николай Иванович",
+            "personIds": [
+                  "I457"
+            ]
       },
       {
             "id": "ph_00089",
             "code": "ФОТО-00089",
-            "title": "Семейный фотоснимок № 089",
+            "title": "Щёлковы Николай Иванович и Лилия Павловна (Семенова)",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "place": "п. Ленинский",
+            "lineage": "Щёлоковы / Семеновы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00089_front.jpeg",
+            "imgFront": "assets/photos/photo_00089.jpeg",
             "imgBack": "assets/photos/photo_00089_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_089).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00090",
-            "code": "ФОТО-00090",
-            "title": "Семейный фотоснимок № 090",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00090_front.jpeg",
-            "imgBack": "assets/photos/photo_00090_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_090).",
-            "personIds": []
+            "desc": "Щёлковы Николай Иванович и Лилия Павловна (Семенова)",
+            "personIds": [
+                  "I187",
+                  "I434"
+            ]
       },
       {
             "id": "ph_00091",
             "code": "ФОТО-00091",
-            "title": "Семейный фотоснимок № 091",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "title": "Копыловы (слева направо): Любовь Ивановна (Щёлкова), Наталья, Григорий, Василий Григорьевич",
+            "year": "1986",
+            "place": "г.Оренбург",
+            "lineage": "Копыловы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00091_front.jpeg",
+            "imgFront": "assets/photos/photo_00091.jpeg",
             "imgBack": "assets/photos/photo_00091_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_091).",
-            "personIds": []
+            "desc": "Копыловы (слева направо): Любовь Ивановна (Щёлкова), Наталья, Григорий, Василий Григорьевич",
+            "personIds": [
+                  "I480",
+                  "I127",
+                  "I54",
+                  "I488"
+            ]
       },
       {
             "id": "ph_00092",
             "code": "ФОТО-00092",
-            "title": "Семейный фотоснимок № 092",
+            "title": "Копылова (Щёлкова) Любовь Ивановна и Щёлков Сергей Иванович",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Копыловы / Щёлковы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00092_front.jpeg",
+            "imgFront": "assets/photos/photo_00092.jpeg",
             "imgBack": "assets/photos/photo_00092_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_092).",
-            "personIds": []
+            "desc": "Копылова (Щёлкова) Любовь Ивановна и Щёлков Сергей Иванович",
+            "personIds": [
+                  "I570",
+                  "I113"
+            ]
       },
       {
             "id": "ph_00093",
             "code": "ФОТО-00093",
-            "title": "Семейный фотоснимок № 093",
+            "title": "Крятовы: Анатолий Егорович, Анна Алексеевна (Устинова), Антонина Егоровна",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "place": "п. Ленинский",
+            "lineage": "Крятовы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00093_front.jpeg",
+            "imgFront": "assets/photos/photo_00093.jpeg",
             "imgBack": "assets/photos/photo_00093_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_093).",
-            "personIds": []
+            "desc": "Крятовы: Анатолий Егорович, Анна Алексеевна (Устинова), Антонина Егоровна",
+            "personIds": [
+                  "I445",
+                  "I84",
+                  "I459"
+            ]
       },
       {
             "id": "ph_00094",
             "code": "ФОТО-00094",
-            "title": "Семейный фотоснимок № 094",
+            "title": "Колхозники",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00094_front.jpeg",
+            "place": "п. Ленинский",
+            "lineage": "Щёлоковы",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00094.jpeg",
             "imgBack": "assets/photos/photo_00094_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_094).",
-            "personIds": []
+            "desc": "Щёлковы: Иван Сергеевич, Николай Иванович, Фёдор Иванович и другие",
+            "personIds": [
+                  "I489",
+                  "I187",
+                  "I578"
+            ]
       },
       {
             "id": "ph_00095",
             "code": "ФОТО-00095",
-            "title": "Семейный фотоснимок № 095",
+            "title": "Щёлков Фёдор Иванович с дочерью",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "place": "п. Ленинский",
+            "lineage": "Щёлоковы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00095_front.jpeg",
+            "imgFront": "assets/photos/photo_00095.jpeg",
             "imgBack": "assets/photos/photo_00095_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_095).",
-            "personIds": []
+            "desc": "Щёлков Фёдор Иванович с дочерью",
+            "personIds": [
+                  "I578"
+            ]
       },
       {
             "id": "ph_00096",
             "code": "ФОТО-00096",
-            "title": "Семейный фотоснимок № 096",
+            "title": "Слева направо: Щелков Сергей, Чичкин Владимир, Щелков Игорь, Щелкова Марина, Щелков Юрий",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00096_front.jpeg",
+            "place": "п. Ленинский",
+            "lineage": "Щёлоковы",
+            "cat": "places",
+            "imgFront": "assets/photos/photo_00097.jpeg",
             "imgBack": "assets/photos/photo_00096_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_096).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00097",
-            "code": "ФОТО-00097",
-            "title": "Семейный фотоснимок № 097",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00097_front.jpeg",
-            "imgBack": "assets/photos/photo_00097_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_097).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00098",
-            "code": "ФОТО-00098",
-            "title": "Семейный фотоснимок № 098",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00098_front.jpeg",
-            "imgBack": "assets/photos/photo_00098_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_098).",
-            "personIds": []
+            "desc": "Щелков Сергей Сергеевич, Чичкин Владимир, Щелков Игорь Николаевич, Щелкова Марина Александровна, Щелков Юрий Николаевич",
+            "personIds": [
+                  "I104",
+                  "I582",
+                  "I543"
+            ]
       },
       {
             "id": "ph_00099",
             "code": "ФОТО-00099",
-            "title": "Семейный фотоснимок № 099",
+            "title": "Слева направо: Щелков Николай, Щелков Иван Сергеевич, Щелков Александр, Щелкова Прасковья Алексеевна, сидят: Щелкова Лилия,  \nМорковцев Владимир Константинович, Щелкова Марина, Морковцева Валентина, на руках Морковцев Сергей",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00099_front.jpeg",
+            "place": "п. Ленинский",
+            "lineage": "Щёлковы / Морковцевы",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00099.jpeg",
             "imgBack": "assets/photos/photo_00099_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_099).",
-            "personIds": []
+            "desc": "Слева направо: Щелков Николай, Щелков Иван Сергеевич, Щелков Александр, Щелкова Прасковья Алексеевна, сидят: Щелкова Лилия,  \nМорковцев Владимир Константинович, Щелкова Марина, Морковцева Валентина, на руках Морковцев Сергей",
+            "personIds": [
+                  "I105",
+                  "I104",
+                  "I501",
+                  "I434",
+                  "I411"
+            ]
       },
       {
             "id": "ph_00100",
             "code": "ФОТО-00100",
-            "title": "Семейный фотоснимок № 100",
+            "title": "Слева направо: [1] Василий Васильевич Расстрыгин, [2] Андрей.Н. Коноваленко (?),[3] Андрей Григорьевич Чернов,  [4] Яков Морковцев, [5] Григорий Зверев; [6] Григорий Васильевич Тюляев - полный кавалер ордена Славы, [7] Николай Филиппович Карцев, [8] Ольга Павловна Карцева; [10] Рудаков Сергей, [13] Кулаков Александр Иванович. [9, 11,12?]",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
+            "place": "п. Ленинский",
             "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00100_front.jpeg",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00101.jpeg",
             "imgBack": "assets/photos/photo_00100_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_100).",
-            "personIds": []
-      },
-      {
-            "id": "ph_00101",
-            "code": "ФОТО-00101",
-            "title": "Семейный фотоснимок № 101",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00101_front.jpeg",
-            "imgBack": "assets/photos/photo_00101_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_101).",
-            "personIds": []
+            "desc": "Слева направо: [1] Василий Васильевич Расстрыгин, [2] Андрей.Н. Коноваленко (?),[3] Андрей Григорьевич Чернов,  [4] Яков Морковцев, [5] Григорий Зверев; [6] Григорий Васильевич Тюляев - полный кавалер ордена Славы, [7] Николай Филиппович Карцев, [8] Ольга Павловна Карцева; [10] Рудаков Сергей, [13] Кулаков Александр Иванович. [9, 11,12?]",
+            "personIds": [
+                  "I521",
+                  "I526",
+                  "I401"
+            ]
       },
       {
             "id": "ph_00102",
             "code": "ФОТО-00102",
-            "title": "Семейный фотоснимок № 102",
+            "title": "Чернов Александр",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Черновы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00102_front.jpeg",
+            "imgFront": "assets/photos/photo_00102.jpeg",
             "imgBack": "assets/photos/photo_00102_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_102).",
-            "personIds": []
+            "desc": "Чернов Александр",
+            "personIds": [
+                  "I423"
+            ]
       },
       {
             "id": "ph_00103",
             "code": "ФОТО-00103",
-            "title": "Семейный фотоснимок № 103",
-            "year": "Семейный архив",
+            "title": "Щёлков Сергей Сергеевич и Слепцов Иван Николаевич",
+            "year": "1939",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Щёлковы / Слепцовы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00103_front.jpeg",
+            "imgFront": "assets/photos/photo_00103.jpeg",
             "imgBack": "assets/photos/photo_00103_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_103).",
-            "personIds": []
+            "desc": "Щёлков Сергей Сергеевич и Слепцов Иван Николаевич",
+            "personIds": [
+                  "I439",
+                  "I413"
+            ]
       },
       {
             "id": "ph_00104",
             "code": "ФОТО-00104",
-            "title": "Семейный фотоснимок № 104",
+            "title": "Щёлковы: Сергей Иванович, Вера Григорьевна (Банникова), Федор Иванович, Прасковья Алексеевна",
             "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
+            "place": "п. Ленинский",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00104_front.jpeg",
+            "imgFront": "assets/photos/photo_00104.jpeg",
             "imgBack": "assets/photos/photo_00104_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_104).",
-            "personIds": []
+            "desc": "Щёлковы: Сергей Иванович, Вера Григорьевна (Банникова), Федор Иванович, Прасковья Алексеевна",
+            "personIds": [
+                  "I113",
+                  "I600",
+                  "I339",
+                  "I501"
+            ]
       },
       {
             "id": "ph_00105",
             "code": "ФОТО-00105",
-            "title": "Семейный фотоснимок № 105",
+            "title": "Чернова Ольга Павловна",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Черновы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00105_front.jpeg",
+            "imgFront": "assets/photos/photo_00105.jpeg",
             "imgBack": "assets/photos/photo_00105_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_105).",
-            "personIds": []
+            "desc": "Чернова (Семенова) Ольга Павловна",
+            "personIds": [
+                  "I468"
+            ]
       },
       {
             "id": "ph_00106",
             "code": "ФОТО-00106",
-            "title": "Семейный фотоснимок № 106",
+            "title": "Суровикина Нина с внуками Федором и Ларисой (Шкитовы)",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00106_front.jpeg",
+            "imgFront": "assets/photos/photo_00106.jpeg",
             "imgBack": "assets/photos/photo_00106_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_106).",
-            "personIds": []
+            "desc": "Суровикина Нина с внуками Федором и Ларисой (Шкитовы)",
+            "personIds": [
+                  "I252"
+            ]
       },
       {
             "id": "ph_00107",
             "code": "ФОТО-00107",
-            "title": "Семейный фотоснимок № 107",
+            "title": "Голубкова (Семенова) Анна Павловна",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
+            "lineage": "Голубковы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00107_front.jpeg",
+            "imgFront": "assets/photos/photo_00107.jpeg",
             "imgBack": "assets/photos/photo_00107_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_107).",
-            "personIds": []
+            "desc": "Голубкова (Семенова) Анна Павловна",
+            "personIds": [
+                  "I588"
+            ]
       },
       {
             "id": "ph_00108",
             "code": "ФОТО-00108",
-            "title": "Семейный фотоснимок № 108",
+            "title": "Щёлковы: Николай Иванович, Прасковья Алексеевна, Мария Кузьминична, Александр Иванович, Лилия Павловна",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00108_front.jpeg",
+            "cat": "life",
+            "imgFront": "assets/photos/photo_00108.jpeg",
             "imgBack": "assets/photos/photo_00108_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_108).",
-            "personIds": []
+            "desc": "Щёлковы: Николай Иванович, Прасковья Алексеевна, Мария Кузьминична, Александр Иванович, Лилия Павловна",
+            "personIds": [
+                  "I187",
+                  "I501",
+                  "I248",
+                  "I398",
+                  "I434"
+            ]
       },
       {
             "id": "ph_00109",
@@ -19505,36 +19345,21 @@
             "title": "Семенов Павел Васильевич",
             "year": "1945",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Семёновы",
+            "lineage": "Семеновы",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00109_front.jpeg",
+            "imgFront": "assets/photos/photo_00109.jpeg",
             "imgBack": "assets/photos/photo_00109_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "солдат в военной форме",
+            "desc": "Семенов Павел Васильевич",
             "personIds": [
-                  "I581"
+                  "I322"
             ]
-      },
-      {
-            "id": "ph_00110",
-            "code": "ФОТО-00110",
-            "title": "Семейный фотоснимок № 110",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00110_front.jpeg",
-            "imgBack": "assets/photos/photo_00110_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_110).",
-            "personIds": []
       },
       {
             "id": "ph_00111",
             "code": "ФОТО-00111",
-            "title": "Семейный фотоснимок № 111",
+            "title": "Щелкова Надежда Николаевна",
             "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
@@ -19543,8 +19368,10 @@
             "imgBack": "assets/photos/photo_00111_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_111).",
-            "personIds": []
+            "desc": "Щелкова Надежда Николаевна",
+            "personIds": [
+                  "I509"
+            ]
       },
       {
             "id": "ph_00112",
@@ -19554,11 +19381,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00112_front.jpeg",
+            "imgFront": "assets/photos/photo_00112.jpeg",
             "imgBack": "assets/photos/photo_00112_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_112).",
+            "desc": "Семейный фотоснимок № 112",
             "personIds": []
       },
       {
@@ -19569,11 +19396,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00113_front.jpeg",
+            "imgFront": "assets/photos/photo_00113.jpeg",
             "imgBack": "assets/photos/photo_00113_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_113).",
+            "desc": "Семейный фотоснимок № 113",
             "personIds": []
       },
       {
@@ -19584,11 +19411,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00114_front.jpeg",
+            "imgFront": "assets/photos/photo_00114.jpeg",
             "imgBack": "assets/photos/photo_00114_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_114).",
+            "desc": "Семейный фотоснимок № 114",
             "personIds": []
       },
       {
@@ -19599,11 +19426,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00115_front.jpeg",
+            "imgFront": "assets/photos/photo_00115.jpeg",
             "imgBack": "assets/photos/photo_00115_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_115).",
+            "desc": "Семейный фотоснимок № 115",
             "personIds": []
       },
       {
@@ -19614,11 +19441,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00116_front.jpeg",
+            "imgFront": "assets/photos/photo_00116.jpeg",
             "imgBack": "assets/photos/photo_00116_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_116).",
+            "desc": "Семейный фотоснимок № 116",
             "personIds": []
       },
       {
@@ -19629,11 +19456,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00117_front.jpeg",
+            "imgFront": "assets/photos/photo_00117.jpeg",
             "imgBack": "assets/photos/photo_00117_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_117).",
+            "desc": "Семейный фотоснимок № 117",
             "personIds": []
       },
       {
@@ -19644,29 +19471,27 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00118_front.jpeg",
+            "imgFront": "assets/photos/photo_00118.jpeg",
             "imgBack": "assets/photos/photo_00118_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_118).",
+            "desc": "Семейный фотоснимок № 118",
             "personIds": []
       },
       {
             "id": "ph_00119",
             "code": "ФОТО-00119",
-            "title": "Устинов Алексей Иванович",
-            "year": "ок. 1904",
+            "title": "Семейный фотоснимок № 119",
+            "year": "Семейный архив",
             "place": "Поволжье / Оренбуржье",
-            "lineage": "Устиновы",
+            "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00119_front.jpeg",
+            "imgFront": "assets/photos/photo_00119.jpeg",
             "imgBack": "assets/photos/photo_00119_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код: photo_119).",
-            "personIds": [
-                  "I518"
-            ]
+            "desc": "Семейный фотоснимок № 119",
+            "personIds": []
       },
       {
             "id": "ph_00120",
@@ -19676,11 +19501,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00120_front.jpeg",
+            "imgFront": "assets/photos/photo_00120.jpeg",
             "imgBack": "assets/photos/photo_00120_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_120).",
+            "desc": "Семейный фотоснимок № 120",
             "personIds": []
       },
       {
@@ -19691,11 +19516,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00121_front.jpeg",
+            "imgFront": "assets/photos/photo_00121.jpeg",
             "imgBack": "assets/photos/photo_00121_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_121).",
+            "desc": "Семейный фотоснимок № 121",
             "personIds": []
       },
       {
@@ -19706,11 +19531,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00122_front.jpeg",
+            "imgFront": "assets/photos/photo_00122.jpeg",
             "imgBack": "assets/photos/photo_00122_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_122).",
+            "desc": "Семейный фотоснимок № 122",
             "personIds": []
       },
       {
@@ -19721,11 +19546,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00123_front.jpeg",
+            "imgFront": "assets/photos/photo_00123.jpeg",
             "imgBack": "assets/photos/photo_00123_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_123).",
+            "desc": "Семейный фотоснимок № 123",
             "personIds": []
       },
       {
@@ -19736,11 +19561,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00124_front.jpeg",
+            "imgFront": "assets/photos/photo_00124.jpeg",
             "imgBack": "assets/photos/photo_00124_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_124).",
+            "desc": "Семейный фотоснимок № 124",
             "personIds": []
       },
       {
@@ -19751,11 +19576,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00125_front.jpeg",
+            "imgFront": "assets/photos/photo_00125.jpeg",
             "imgBack": "assets/photos/photo_00125_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_125).",
+            "desc": "Семейный фотоснимок № 125",
             "personIds": []
       },
       {
@@ -19766,11 +19591,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00126_front.jpeg",
+            "imgFront": "assets/photos/photo_00126.jpeg",
             "imgBack": "assets/photos/photo_00126_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_126).",
+            "desc": "Семейный фотоснимок № 126",
             "personIds": []
       },
       {
@@ -19781,11 +19606,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00127_front.jpeg",
+            "imgFront": "assets/photos/photo_00127.jpeg",
             "imgBack": "assets/photos/photo_00127_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_127).",
+            "desc": "Семейный фотоснимок № 127",
             "personIds": []
       },
       {
@@ -19796,11 +19621,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00128_front.jpeg",
+            "imgFront": "assets/photos/photo_00128.jpeg",
             "imgBack": "assets/photos/photo_00128_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_128).",
+            "desc": "Семейный фотоснимок № 128",
             "personIds": []
       },
       {
@@ -19811,11 +19636,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00129_front.jpeg",
+            "imgFront": "assets/photos/photo_00129.jpeg",
             "imgBack": "assets/photos/photo_00129_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_129).",
+            "desc": "Семейный фотоснимок № 129",
             "personIds": []
       },
       {
@@ -19826,11 +19651,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00130_front.jpeg",
+            "imgFront": "assets/photos/photo_00130.jpeg",
             "imgBack": "assets/photos/photo_00130_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_130).",
+            "desc": "Семейный фотоснимок № 130",
             "personIds": []
       },
       {
@@ -19841,11 +19666,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00131_front.jpeg",
+            "imgFront": "assets/photos/photo_00131.jpeg",
             "imgBack": "assets/photos/photo_00131_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_131).",
+            "desc": "Семейный фотоснимок № 131",
             "personIds": []
       },
       {
@@ -19856,11 +19681,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00132_front.jpeg",
+            "imgFront": "assets/photos/photo_00132.jpeg",
             "imgBack": "assets/photos/photo_00132_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_132).",
+            "desc": "Семейный фотоснимок № 132",
             "personIds": []
       },
       {
@@ -19871,11 +19696,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00133_front.jpeg",
+            "imgFront": "assets/photos/photo_00133.jpeg",
             "imgBack": "assets/photos/photo_00133_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_133).",
+            "desc": "Семейный фотоснимок № 133",
             "personIds": []
       },
       {
@@ -19886,11 +19711,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00134_front.jpeg",
+            "imgFront": "assets/photos/photo_00134.jpeg",
             "imgBack": "assets/photos/photo_00134_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_134).",
+            "desc": "Семейный фотоснимок № 134",
             "personIds": []
       },
       {
@@ -19901,11 +19726,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00135_front.jpeg",
+            "imgFront": "assets/photos/photo_00135.jpeg",
             "imgBack": "assets/photos/photo_00135_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_135).",
+            "desc": "Семейный фотоснимок № 135",
             "personIds": []
       },
       {
@@ -19916,11 +19741,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00136_front.jpeg",
+            "imgFront": "assets/photos/photo_00136.jpeg",
             "imgBack": "assets/photos/photo_00136_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_136).",
+            "desc": "Семейный фотоснимок № 136",
             "personIds": []
       },
       {
@@ -19931,11 +19756,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00137_front.jpeg",
+            "imgFront": "assets/photos/photo_00137.jpeg",
             "imgBack": "assets/photos/photo_00137_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_137).",
+            "desc": "Семейный фотоснимок № 137",
             "personIds": []
       },
       {
@@ -19946,11 +19771,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00138_front.jpeg",
+            "imgFront": "assets/photos/photo_00138.jpeg",
             "imgBack": "assets/photos/photo_00138_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_138).",
+            "desc": "Семейный фотоснимок № 138",
             "personIds": []
       },
       {
@@ -19961,11 +19786,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00139_front.jpeg",
+            "imgFront": "assets/photos/photo_00139.jpeg",
             "imgBack": "assets/photos/photo_00139_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_139).",
+            "desc": "Семейный фотоснимок № 139",
             "personIds": []
       },
       {
@@ -19976,11 +19801,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00140_front.jpeg",
+            "imgFront": "assets/photos/photo_00140.jpeg",
             "imgBack": "assets/photos/photo_00140_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_140).",
+            "desc": "Семейный фотоснимок № 140",
             "personIds": []
       },
       {
@@ -19991,11 +19816,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00141_front.jpeg",
+            "imgFront": "assets/photos/photo_00141.jpeg",
             "imgBack": "assets/photos/photo_00141_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_141).",
+            "desc": "Семейный фотоснимок № 141",
             "personIds": []
       },
       {
@@ -20006,11 +19831,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00142_front.jpeg",
+            "imgFront": "assets/photos/photo_00142.jpeg",
             "imgBack": "assets/photos/photo_00142_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_142).",
+            "desc": "Семейный фотоснимок № 142",
             "personIds": []
       },
       {
@@ -20021,11 +19846,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00143_front.jpeg",
+            "imgFront": "assets/photos/photo_00143.jpeg",
             "imgBack": "assets/photos/photo_00143_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_143).",
+            "desc": "Семейный фотоснимок № 143",
             "personIds": []
       },
       {
@@ -20036,11 +19861,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00144_front.jpeg",
+            "imgFront": "assets/photos/photo_00144.jpeg",
             "imgBack": "assets/photos/photo_00144_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_144).",
+            "desc": "Семейный фотоснимок № 144",
             "personIds": []
       },
       {
@@ -20051,11 +19876,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00145_front.jpeg",
+            "imgFront": "assets/photos/photo_00145.jpeg",
             "imgBack": "assets/photos/photo_00145_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_145).",
+            "desc": "Семейный фотоснимок № 145",
             "personIds": []
       },
       {
@@ -20066,11 +19891,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00146_front.jpeg",
+            "imgFront": "assets/photos/photo_00146.jpeg",
             "imgBack": "assets/photos/photo_00146_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_146).",
+            "desc": "Семейный фотоснимок № 146",
             "personIds": []
       },
       {
@@ -20081,11 +19906,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00147_front.jpeg",
+            "imgFront": "assets/photos/photo_00147.jpeg",
             "imgBack": "assets/photos/photo_00147_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_147).",
+            "desc": "Семейный фотоснимок № 147",
             "personIds": []
       },
       {
@@ -20096,11 +19921,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00148_front.jpeg",
+            "imgFront": "assets/photos/photo_00148.jpeg",
             "imgBack": "assets/photos/photo_00148_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_148).",
+            "desc": "Семейный фотоснимок № 148",
             "personIds": []
       },
       {
@@ -20111,11 +19936,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00149_front.jpeg",
+            "imgFront": "assets/photos/photo_00149.jpeg",
             "imgBack": "assets/photos/photo_00149_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_149).",
+            "desc": "Семейный фотоснимок № 149",
             "personIds": []
       },
       {
@@ -20126,11 +19951,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00150_front.jpeg",
+            "imgFront": "assets/photos/photo_00150.jpeg",
             "imgBack": "assets/photos/photo_00150_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_150).",
+            "desc": "Семейный фотоснимок № 150",
             "personIds": []
       },
       {
@@ -20141,11 +19966,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00151_front.jpeg",
+            "imgFront": "assets/photos/photo_00151.jpeg",
             "imgBack": "assets/photos/photo_00151_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_151).",
+            "desc": "Семейный фотоснимок № 151",
             "personIds": []
       },
       {
@@ -20156,11 +19981,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00152_front.jpeg",
+            "imgFront": "assets/photos/photo_00152.jpeg",
             "imgBack": "assets/photos/photo_00152_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_152).",
+            "desc": "Семейный фотоснимок № 152",
             "personIds": []
       },
       {
@@ -20171,11 +19996,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00153_front.jpeg",
+            "imgFront": "assets/photos/photo_00153.jpeg",
             "imgBack": "assets/photos/photo_00153_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_153).",
+            "desc": "Семейный фотоснимок № 153",
             "personIds": []
       },
       {
@@ -20186,11 +20011,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00154_front.jpeg",
+            "imgFront": "assets/photos/photo_00154.jpeg",
             "imgBack": "assets/photos/photo_00154_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_154).",
+            "desc": "Семейный фотоснимок № 154",
             "personIds": []
       },
       {
@@ -20201,11 +20026,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00155_front.jpeg",
+            "imgFront": "assets/photos/photo_00155.jpeg",
             "imgBack": "assets/photos/photo_00155_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_155).",
+            "desc": "Семейный фотоснимок № 155",
             "personIds": []
       },
       {
@@ -20216,11 +20041,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00156_front.jpeg",
+            "imgFront": "assets/photos/photo_00156.jpeg",
             "imgBack": "assets/photos/photo_00156_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_156).",
+            "desc": "Семейный фотоснимок № 156",
             "personIds": []
       },
       {
@@ -20231,11 +20056,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00157_front.jpeg",
+            "imgFront": "assets/photos/photo_00157.jpeg",
             "imgBack": "assets/photos/photo_00157_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_157).",
+            "desc": "Семейный фотоснимок № 157",
             "personIds": []
       },
       {
@@ -20246,11 +20071,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00158_front.jpeg",
+            "imgFront": "assets/photos/photo_00158.jpeg",
             "imgBack": "assets/photos/photo_00158_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_158).",
+            "desc": "Семейный фотоснимок № 158",
             "personIds": []
       },
       {
@@ -20261,11 +20086,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00159_front.jpeg",
+            "imgFront": "assets/photos/photo_00159.jpeg",
             "imgBack": "assets/photos/photo_00159_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_159).",
+            "desc": "Семейный фотоснимок № 159",
             "personIds": []
       },
       {
@@ -20276,11 +20101,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00160_front.jpeg",
+            "imgFront": "assets/photos/photo_00160.jpeg",
             "imgBack": "assets/photos/photo_00160_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_160).",
+            "desc": "Семейный фотоснимок № 160",
             "personIds": []
       },
       {
@@ -20291,11 +20116,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00161_front.jpeg",
+            "imgFront": "assets/photos/photo_00161.jpeg",
             "imgBack": "assets/photos/photo_00161_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_161).",
+            "desc": "Семейный фотоснимок № 161",
             "personIds": []
       },
       {
@@ -20306,11 +20131,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00162_front.jpeg",
+            "imgFront": "assets/photos/photo_00162.jpeg",
             "imgBack": "assets/photos/photo_00162_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_162).",
+            "desc": "Семейный фотоснимок № 162",
             "personIds": []
       },
       {
@@ -20321,11 +20146,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00163_front.jpeg",
+            "imgFront": "assets/photos/photo_00163.jpeg",
             "imgBack": "assets/photos/photo_00163_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_163).",
+            "desc": "Семейный фотоснимок № 163",
             "personIds": []
       },
       {
@@ -20336,11 +20161,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00164_front.jpeg",
+            "imgFront": "assets/photos/photo_00164.jpeg",
             "imgBack": "assets/photos/photo_00164_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_164).",
+            "desc": "Семейный фотоснимок № 164",
             "personIds": []
       },
       {
@@ -20351,11 +20176,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00165_front.jpeg",
+            "imgFront": "assets/photos/photo_00165.jpeg",
             "imgBack": "assets/photos/photo_00165_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_165).",
+            "desc": "Семейный фотоснимок № 165",
             "personIds": []
       },
       {
@@ -20366,11 +20191,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00166_front.jpeg",
+            "imgFront": "assets/photos/photo_00166.jpeg",
             "imgBack": "assets/photos/photo_00166_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_166).",
+            "desc": "Семейный фотоснимок № 166",
             "personIds": []
       },
       {
@@ -20381,11 +20206,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00167_front.jpeg",
+            "imgFront": "assets/photos/photo_00167.jpeg",
             "imgBack": "assets/photos/photo_00167_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_167).",
+            "desc": "Семейный фотоснимок № 167",
             "personIds": []
       },
       {
@@ -20396,11 +20221,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00168_front.jpeg",
+            "imgFront": "assets/photos/photo_00168.jpeg",
             "imgBack": "assets/photos/photo_00168_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_168).",
+            "desc": "Семейный фотоснимок № 168",
             "personIds": []
       },
       {
@@ -20411,11 +20236,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00169_front.jpeg",
+            "imgFront": "assets/photos/photo_00169.jpeg",
             "imgBack": "assets/photos/photo_00169_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_169).",
+            "desc": "Семейный фотоснимок № 169",
             "personIds": []
       },
       {
@@ -20426,11 +20251,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00170_front.jpeg",
+            "imgFront": "assets/photos/photo_00170.jpeg",
             "imgBack": "assets/photos/photo_00170_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_170).",
+            "desc": "Семейный фотоснимок № 170",
             "personIds": []
       },
       {
@@ -20441,11 +20266,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00171_front.jpeg",
+            "imgFront": "assets/photos/photo_00171.jpeg",
             "imgBack": "assets/photos/photo_00171_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_171).",
+            "desc": "Семейный фотоснимок № 171",
             "personIds": []
       },
       {
@@ -20458,7 +20283,7 @@
             "cat": "portraits",
             "imgFront": "assets/photos/photo_00172_front.jpeg",
             "imgBack": "assets/photos/photo_00172_back.jpeg",
-            "hasBack": false,
+            "hasBack": true,
             "transcript": "",
             "desc": "портрет",
             "personIds": [
@@ -20474,11 +20299,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00173_front.jpeg",
+            "imgFront": "assets/photos/photo_00173.jpeg",
             "imgBack": "assets/photos/photo_00173_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_173).",
+            "desc": "Семейный фотоснимок № 173",
             "personIds": []
       },
       {
@@ -20489,11 +20314,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00174_front.jpeg",
+            "imgFront": "assets/photos/photo_00174.jpeg",
             "imgBack": "assets/photos/photo_00174_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_174).",
+            "desc": "Семейный фотоснимок № 174",
             "personIds": []
       },
       {
@@ -20504,11 +20329,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00175_front.jpeg",
+            "imgFront": "assets/photos/photo_00175.jpeg",
             "imgBack": "assets/photos/photo_00175_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_175).",
+            "desc": "Семейный фотоснимок № 175",
             "personIds": []
       },
       {
@@ -20519,11 +20344,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00176_front.jpeg",
+            "imgFront": "assets/photos/photo_00176.jpeg",
             "imgBack": "assets/photos/photo_00176_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_176).",
+            "desc": "Семейный фотоснимок № 176",
             "personIds": []
       },
       {
@@ -20534,11 +20359,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00177_front.jpeg",
+            "imgFront": "assets/photos/photo_00177.jpeg",
             "imgBack": "assets/photos/photo_00177_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_177).",
+            "desc": "Семейный фотоснимок № 177",
             "personIds": []
       },
       {
@@ -20549,11 +20374,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00178_front.jpeg",
+            "imgFront": "assets/photos/photo_00178.jpeg",
             "imgBack": "assets/photos/photo_00178_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_178).",
+            "desc": "Семейный фотоснимок № 178",
             "personIds": []
       },
       {
@@ -20564,11 +20389,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00179_front.jpeg",
+            "imgFront": "assets/photos/photo_00179.jpeg",
             "imgBack": "assets/photos/photo_00179_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_179).",
+            "desc": "Семейный фотоснимок № 179",
             "personIds": []
       },
       {
@@ -20579,11 +20404,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00180_front.jpeg",
+            "imgFront": "assets/photos/photo_00180.jpeg",
             "imgBack": "assets/photos/photo_00180_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_180).",
+            "desc": "Семейный фотоснимок № 180",
             "personIds": []
       },
       {
@@ -20594,11 +20419,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00181_front.jpeg",
+            "imgFront": "assets/photos/photo_00181.jpeg",
             "imgBack": "assets/photos/photo_00181_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_181).",
+            "desc": "Семейный фотоснимок № 181",
             "personIds": []
       },
       {
@@ -20609,11 +20434,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00182_front.jpeg",
+            "imgFront": "assets/photos/photo_00182.jpeg",
             "imgBack": "assets/photos/photo_00182_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_182).",
+            "desc": "Семейный фотоснимок № 182",
             "personIds": []
       },
       {
@@ -20624,11 +20449,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00183_front.jpeg",
+            "imgFront": "assets/photos/photo_00183.jpeg",
             "imgBack": "assets/photos/photo_00183_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_183).",
+            "desc": "Семейный фотоснимок № 183",
             "personIds": []
       },
       {
@@ -20639,11 +20464,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00184_front.jpeg",
+            "imgFront": "assets/photos/photo_00184.jpeg",
             "imgBack": "assets/photos/photo_00184_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_184).",
+            "desc": "Семейный фотоснимок № 184",
             "personIds": []
       },
       {
@@ -20654,11 +20479,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00185_front.jpeg",
+            "imgFront": "assets/photos/photo_00185.jpeg",
             "imgBack": "assets/photos/photo_00185_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_185).",
+            "desc": "Семейный фотоснимок № 185",
             "personIds": []
       },
       {
@@ -20669,11 +20494,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00186_front.jpeg",
+            "imgFront": "assets/photos/photo_00186.jpeg",
             "imgBack": "assets/photos/photo_00186_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_186).",
+            "desc": "Семейный фотоснимок № 186",
             "personIds": []
       },
       {
@@ -20683,15 +20508,14 @@
             "year": "ок. 1966",
             "place": "предположительно п.Малаховка",
             "lineage": "Щёлоковы",
-            "cat": "portraits",
+            "cat": "life",
             "imgFront": "assets/photos/photo_00187_front.jpeg",
             "imgBack": "assets/photos/photo_00187_back.jpeg",
             "hasBack": true,
             "transcript": "После забега. Федору от Щелкова",
             "desc": "Щёлков Сергей с товарищами",
             "personIds": [
-                  "I471",
-                  "I578"
+                  "I113"
             ]
       },
       {
@@ -20702,11 +20526,11 @@
             "place": "Поволжье / Оренбуржье",
             "lineage": "Семейный архив",
             "cat": "portraits",
-            "imgFront": "assets/photos/photo_00188_front.jpeg",
+            "imgFront": "assets/photos/photo_00188.jpeg",
             "imgBack": "assets/photos/photo_00188_back.jpeg",
             "hasBack": false,
             "transcript": "",
-            "desc": "Оцифрованный фотоснимок из семейного архива (код в хранилище: photo_188).",
+            "desc": "Семейный фотоснимок № 188",
             "personIds": []
       }
 ];
@@ -20744,36 +20568,37 @@
       const currentSrc = img.getAttribute('src') || '';
       let attempted = parseInt(img.dataset.attemptedCount || '0', 10);
       
-      const numMatch = currentSrc.match(/photo_(\d+)/i);
-      const sideMatch = currentSrc.match(/_(front|back)\b/i);
-      const side = sideMatch ? sideMatch[1].toLowerCase() : 'front';
-      
-      if (numMatch && attempted < 50) {
-        const num = parseInt(numMatch[1], 10);
-        const dirMatch = currentSrc.match(/^(.*\/)/);
-        const dir = dirMatch ? dirMatch[1] : 'assets/photos/';
+      const m = currentSrc.match(/photo_(\d+)(_front|_back)?\.(jpeg|jpg|png|webp|gif)/i);
+      if (m && attempted < 35) {
+        const numStr = m[1];
+        const num = parseInt(numStr, 10);
+        const side = m[2] || '';
+        const dir = currentSrc.substring(0, currentSrc.lastIndexOf('/') + 1) || 'assets/photos/';
         
-        const pad5 = String(num).padStart(5, '0');
-        const pad3 = String(num).padStart(3, '0');
-        const pad4 = String(num).padStart(4, '0');
-        const pad1 = String(num);
-        
-        const pads = [pad5, pad3, pad4, pad1];
-        const exts = ['.jpeg', '.jpg', '.png', '.JPG', '.JPEG', '.PNG'];
-        const sides = side === 'back' ? ['_back', ''] : ['_' + side, '', '_front'];
+        const pads = [
+          numStr,
+          String(num).padStart(5, '0'),
+          String(num).padStart(3, '0'),
+          String(num).padStart(4, '0'),
+          String(num)
+        ];
+        const uniquePads = [...new Set(pads)];
+        const sides = side ? [side, ''] : ['', '_front'];
+        const uniqueSides = [...new Set(sides)];
+        const exts = ['.jpeg', '.jpg', '.JPG', '.JPEG', '.png', '.PNG', '.webp'];
         
         const candidates = [];
-        for (const e of exts) {
-          for (const p of pads) {
-            for (const s of sides) {
+        for (const p of uniquePads) {
+          for (const s of uniqueSides) {
+            for (const e of exts) {
               candidates.push(`${dir}photo_${p}${s}${e}`);
+              candidates.push(`${dir}PHOTO_${p}${s}${e}`);
             }
           }
         }
         
         const tried = (img.dataset.tried || '').split('|');
         const nextSrc = candidates.find(v => v !== currentSrc && !tried.includes(v));
-        
         if (nextSrc) {
           img.dataset.attemptedCount = String(attempted + 1);
           img.dataset.tried = (img.dataset.tried || '') + '|' + nextSrc;
@@ -20921,90 +20746,46 @@
 
     let leafletMapInstance = null;
     let leafletMarkersGroup = null;
-    state.mapFilter = 'all';
-
-    function renderMapPlaces() {
-      const grid = document.getElementById('places-grid');
-      const countEl = document.getElementById('map-places-count');
-      if (!grid) return;
-
-      const filtered = MAP_PLACES.filter(p => state.mapFilter === 'all' || p.cat === state.mapFilter);
-      if (countEl) countEl.textContent = String(filtered.length);
-
-      grid.innerHTML = filtered.map(p => {
-        const lineageTags = p.lineages.map(l => `<span class="tag" style="font-size:0.75rem;">${l}</span>`).join(' ');
-        
-        const relLinks = (p.personIds || []).map(id => {
-          const person = PERSONS.find(x => x.id === id);
-          if (!person) return '';
-          return `<button type="button" class="person-tag" onclick="event.stopPropagation();navigateTo(event, 'tree');selectPerson('${person.id}')">👤 ${person.name}</button>`;
-        }).filter(Boolean).slice(0, 3).join(' ');
-
-        return `
-          <article class="photo-card-3d" style="background:var(--surface-container-low);border:1px solid var(--outline-variant);border-radius:var(--rounded);padding:var(--space-md);display:flex;flex-direction:column;justify-content:space-between;">
-            <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-xs);gap:var(--space-xs);">
-                <span class="label-voice">${p.code}</span>
-                <div style="display:flex;gap:4px;">${lineageTags}</div>
-              </div>
-              <h3 style="font-family:var(--font-headline);font-size:1.15rem;margin-bottom:4px;color:var(--primary);">📍 ${p.title}</h3>
-              <p class="muted" style="font-size:0.85rem;margin-bottom:var(--space-xs);">${p.region}</p>
-              <p style="font-size:0.9rem;line-height:1.45;margin-bottom:var(--space-sm);color:var(--on-surface);">${p.desc}</p>
-            </div>
-
-            <div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:var(--space-sm);">
-                ${relLinks}
-              </div>
-              <button type="button" class="btn btn-secondary" style="width:100%;font-size:0.85rem;padding:6px 12px;" onclick="zoomToPlace('${p.id}')">🎯 Показать на карте</button>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      updateLeafletMarkers();
-    }
-
-    function filterMapPoints(cat, btn) {
-      state.mapFilter = cat;
-      const tabs = document.querySelectorAll('[data-mapfilter]');
-      tabs.forEach(t => t.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      renderMapPlaces();
-    }
 
     function initLeafletMap() {
-      const mapBox = document.getElementById('map-leaflet');
-      if (!mapBox) return;
+      const mapEl = document.getElementById('map-leaflet');
+      const fallbackEl = document.getElementById('map-fallback');
+      if (!mapEl) return;
 
       if (typeof L === 'undefined') {
-        mapBox.innerHTML = `
-          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:var(--space-md);text-align:center;background:linear-gradient(135deg, var(--paper) 0%, var(--paper-deep) 100%);">
-            <span style="font-size:2.2rem;margin-bottom:8px;">🗺️</span>
-            <strong style="color:var(--primary);font-size:1.1rem;margin-bottom:4px;">Интерактивная карта готова к просмотру</strong>
-            <p class="muted" style="font-size:0.88rem;max-width:500px;">Используйте карточки мест ниже для просмотра подробных сведений о населённых пунктах родов.</p>
-          </div>
-        `;
+        if (fallbackEl) fallbackEl.style.display = 'flex';
+        setTimeout(initLeafletMap, 600);
         return;
       }
 
+      if (fallbackEl) fallbackEl.style.display = 'none';
+
       if (!leafletMapInstance) {
-        leafletMapInstance = L.map('map-leaflet', {
-          center: [53.2, 49.5],
-          zoom: 6,
-          scrollWheelZoom: false
-        });
+        try {
+          leafletMapInstance = L.map('map-leaflet', {
+            center: [53.2, 49.5],
+            zoom: 6,
+            scrollWheelZoom: false
+          });
 
-        const tileHost = 'https://' + '{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
-        L.tileLayer(tileHost, {
-          maxZoom: 18,
-          attribution: '&copy; OpenStreetMap'
-        }).addTo(leafletMapInstance);
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18,
+            attribution: '&copy; OpenStreetMap'
+          }).addTo(leafletMapInstance);
 
-        leafletMarkersGroup = L.layerGroup().addTo(leafletMapInstance);
+          leafletMarkersGroup = L.layerGroup().addTo(leafletMapInstance);
+        } catch(e) {
+          console.warn('Leaflet init error:', e);
+        }
       }
 
       updateLeafletMarkers();
+
+      setTimeout(() => {
+        if (leafletMapInstance) {
+          leafletMapInstance.invalidateSize();
+        }
+      }, 200);
     }
 
     function updateLeafletMarkers() {
