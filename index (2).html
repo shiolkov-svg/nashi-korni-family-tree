@@ -1291,7 +1291,89 @@
       transition: transform 0.2s ease;
     }
 
-  </style>
+  
+    /* MAP DIV-ICON POINTER BADGES */
+    .custom-map-pointer-wrapper {
+      background: transparent !important;
+      border: none !important;
+    }
+    .map-pointer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(251, 249, 245, 0.96);
+      border: 2px solid var(--primary, #6b1d2f);
+      border-radius: 20px;
+      padding: 4px 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      font-family: var(--font-headline, serif);
+    }
+    .map-pointer-badge:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 16px rgba(107,29,47,0.35);
+      background: #ffffff;
+      z-index: 1000;
+    }
+    .pointer-pin {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+    .pointer-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+    .pointer-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary, #6b1d2f);
+      line-height: 1.1;
+    }
+    .pointer-lineages {
+      font-size: 0.72rem;
+      color: var(--earth, #6b5a43);
+      font-family: sans-serif;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    /* HOME TREE SHOWCASE */
+    .home-tree-showcase-box {
+      margin-top: var(--space-xl);
+      margin-bottom: var(--space-2xl);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+    .lineage-tab-btn {
+      transition: all 0.2s ease;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .lineage-tab-btn.active {
+      background: var(--primary) !important;
+      color: #ffffff !important;
+      border-color: var(--primary) !important;
+      box-shadow: 0 2px 8px rgba(107,29,47,0.3);
+    }
+    .search-result-item {
+      padding: 10px 16px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--outline-variant);
+      transition: background 0.15s ease;
+    }
+    .search-result-item:hover {
+      background: var(--primary-container);
+      color: var(--primary);
+    }
+    
+</style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
@@ -1318,11 +1400,11 @@
           </button>
 
           <nav id="primary-nav" class="primary-nav" aria-label="Основная навигация сайта">
-            <a href="/" class="nav-item active" data-route="home" class="nav-item" onclick="navigateTo(event, 'home')">Главная</a>
+            <a href="/" class="nav-item" data-route="home" class="nav-item" onclick="navigateTo(event, 'home')">Главная</a>
             <span class="nav-middot" aria-hidden="true">·</span>
             <a href="/tree/" class="nav-item" data-route="tree" onclick="navigateTo(event, 'tree')">Родословная</a>
             <span class="nav-middot" aria-hidden="true">·</span>
-            <a href="/gallery/" class="nav-item" data-route="gallery" onclick="navigateTo(event, 'gallery')">Фотогалерея</a>
+            <a href="/gallery/" class="nav-item active" data-route="gallery" onclick="navigateTo(event, 'gallery')">Фотогалерея</a>
             <span class="nav-middot" aria-hidden="true">·</span>
             <a href="/archive/" class="nav-item" data-route="archive" onclick="navigateTo(event, 'archive')">Архив семьи</a>
             <span class="nav-middot" aria-hidden="true">·</span>
@@ -1359,7 +1441,7 @@
         <!-- =========================================================
              ГЛАВНАЯ СТРАНИЦА
              ========================================================= -->
-        <section id="view-gallery" class="view-panel active" aria-labelledby="home-title">
+        <section id="view-home" class="view-panel" aria-labelledby="home-title">
           <!-- Историческая фоновая заставка -->
           <div class="gilt-frame hero-backdrop-box">
             <svg class="hero-engraving-bg" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -1408,7 +1490,51 @@
             </div>
           </div>
 
-          <!-- Ключевые показатели хроники -->
+          
+          <!-- ИНТЕРАКТИВНОЕ ДРЕВО ПРЯМО НА ГЛАВНОЙ СТРАНИЦЕ (МОМЕНТАЛЬНЫЙ ДОСТУП) -->
+          <div class="home-tree-showcase-box" aria-label="Интерактивное Древо 8 родов">
+            <div class="section-title-rule">
+              <p class="label-voice">Мгновенная родословная · 8 семейных кланов</p>
+              <h2 id="home-tree-heading">Интерактивное Родословное Древо (1710–2026 гг.)</h2>
+              <p class="muted">
+                Выберите ветвь рода или начните вводить имя предка для моментального отображения семейных связей на экране
+              </p>
+            </div>
+
+            <!-- Быстрый выбор рода в 1 клик -->
+            <div class="lineage-quick-bar" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;justify-content:center;">
+              <button type="button" class="btn btn-subtle lineage-tab-btn active" data-lin="Щёлоковы" onclick="switchHomeTreeLineage('Щёлоковы', this)">🟢 Щёлоковы</button>
+              <button type="button" class="btn btn-subtle lineage-tab-btn" data-lin="Устиновы" onclick="switchHomeTreeLineage('Устиновы', this)">🔵 Устиновы</button>
+              <button type="button" class="btn btn-subtle lineage-tab-btn" data-lin="Семёновы" onclick="switchHomeTreeLineage('Семёновы', this)">🟣 Семёновы</button>
+              <button type="button" class="btn btn-subtle lineage-tab-btn" data-lin="Домнины" onclick="switchHomeTreeLineage('Домнины', this)">🔴 Домнины</button>
+              <button type="button" class="btn btn-subtle lineage-tab-btn" data-lin="Неверовы" onclick="switchHomeTreeLineage('Неверовы', this)">🟡 Неверовы</button>
+              <button type="button" class="btn btn-subtle lineage-tab-btn" data-lin="Суровикины" onclick="switchHomeTreeLineage('Суровикины', this)">🟠 Суровикины</button>
+              <button type="button" class="btn btn-subtle lineage-tab-btn" data-lin="Алексеевы" onclick="switchHomeTreeLineage('Алексеевы', this)">🟤 Алексеевы</button>
+              <button type="button" class="btn btn-subtle lineage-tab-btn" data-lin="Толкачёвы" onclick="switchHomeTreeLineage('Толкачёвы', this)">⚪ Толкачёвы</button>
+            </div>
+
+            <!-- Строка живого поиска предка -->
+            <div style="max-width:640px;margin:0 auto 20px auto;position:relative;">
+              <div style="position:relative;display:flex;align-items:center;">
+                <span style="position:absolute;left:16px;font-size:1.1rem;color:var(--muted);pointer-events:none;">🔍</span>
+                <input id="home-tree-search" type="search" class="field-input" placeholder="Введите имя предка (например: Николай Иванович, Прасковья, Домнин)..." style="padding-left:46px;height:48px;font-size:1rem;border-radius:24px;border:2px solid var(--primary);box-shadow:0 4px 12px rgba(107,29,47,0.12);background:var(--white);" oninput="handleHomeTreeSearch(this.value)" onfocus="handleHomeTreeSearch(this.value)">
+              </div>
+              <div id="home-search-dropdown" style="display:none;position:absolute;top:54px;left:0;right:0;z-index:100;background:var(--white);border:2px solid var(--primary);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.18);max-height:280px;overflow-y:auto;"></div>
+            </div>
+
+            <!-- Холст Древа прямо на Главной -->
+            <div class="tree-canvas-box" style="position:relative;width:100%;height:460px;background:linear-gradient(135deg, var(--paper) 0%, var(--paper-deep) 100%);border:2px solid var(--outline);border-radius:var(--rounded);overflow:hidden;box-shadow:inset 0 2px 8px rgba(0,0,0,0.06);" onmousedown="startTreePan(event)" onmousemove="doTreePan(event)" onmouseup="endTreePan()" onmouseleave="endTreePan()" onwheel="handleTreeWheel(event)">
+              <div id="home-tree-canvas" style="position:absolute;top:50%;left:50%;transform:translate(-50%, -50%) scale(1);transform-origin:center center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;min-width:1000px;"></div>
+            </div>
+            
+            <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <span class="muted" style="font-size:0.85rem;">💡 Кликните по любой карточке предка для перехода к его полной биографии</span>
+              <a href="/tree/" class="btn btn-secondary" style="font-size:0.85rem;padding:6px 16px;" onclick="navigateTo(event, 'tree')">🌳 Открыть полное древо со всеми 648 предками →</a>
+            </div>
+          </div>
+    
+
+<!-- Ключевые показатели хроники -->
           <div class="ruled figures-strip" aria-label="Масштаб исследования">
             <div class="figure-item">
               <div class="label-voice">Родовые линии</div>
@@ -1584,16 +1710,20 @@
           <!-- Быстрый фильтр по разделам монографии (I–VII) -->
           <div class="chapter-tabs-bar" style="margin-bottom:var(--space-md);">
             <p class="label-voice" style="margin-bottom:var(--space-xs);">Фильтр по разделам книги:</p>
-            <div class="pill-tabs" role="tablist" aria-label="Разделы книги" style="display:flex;gap:var(--space-xs);flex-wrap:wrap;overflow-x:auto;padding-bottom:4px;">
-              <button type="button" class="pill-tab active" data-chapter="all" onclick="filterByChapter('all', this)" style="font-size:0.82rem;padding:6px 12px;">Все разделы</button>
-              <button type="button" class="pill-tab" data-chapter="Щёлоковы" onclick="filterByChapter('Щёлоковы', this)" style="font-size:0.82rem;padding:6px 12px;">Раздел I · Щёлоковы</button>
-              <button type="button" class="pill-tab" data-chapter="Устиновы" onclick="filterByChapter('Устиновы', this)" style="font-size:0.82rem;padding:6px 12px;">Раздел II · Устиновы</button>
-              <button type="button" class="pill-tab" data-chapter="Семёновы" onclick="filterByChapter('Семёновы', this)" style="font-size:0.82rem;padding:6px 12px;">Раздел III · Семёновы</button>
-              <button type="button" class="pill-tab" data-chapter="Домнины" onclick="filterByChapter('Домнины', this)" style="font-size:0.82rem;padding:6px 12px;">Раздел IV · Домнины</button>
-              <button type="button" class="pill-tab" data-chapter="Неверовы" onclick="filterByChapter('Неверовы', this)" style="font-size:0.82rem;padding:6px 12px;">Раздел V · Неверовы</button>
-              <button type="button" class="pill-tab" data-chapter="Суровикины" onclick="filterByChapter('Суровикины', this)" style="font-size:0.82rem;padding:6px 12px;">Раздел VI · Суровикины</button>
-              <button type="button" class="pill-tab" data-chapter="Алексеевы" onclick="filterByChapter('Алексеевы', this)" style="font-size:0.82rem;padding:6px 12px;">Раздел VII · Алексеевы и Толкачёвы</button>
-            </div>
+            
+          <!-- Простые и понятные фильтры родов и эпох -->
+          <div class="pill-tabs" role="tablist" aria-label="Фильтр памятных мест" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:var(--space-md);">
+            <button type="button" class="pill-tab active" data-mapfilter="all" onclick="filterMapPoints('all', this)">📍 Все памятные места (11)</button>
+            <button type="button" class="pill-tab" data-mapfilter="Щёлоковы" onclick="filterMapPoints('Щёлоковы', this)">🟢 Щёлоковы</button>
+            <button type="button" class="pill-tab" data-mapfilter="Устиновы" onclick="filterMapPoints('Устиновы', this)">🔵 Устиновы</button>
+            <button type="button" class="pill-tab" data-mapfilter="Семёновы" onclick="filterMapPoints('Семёновы', this)">🟣 Семёновы</button>
+            <button type="button" class="pill-tab" data-mapfilter="Домнины" onclick="filterMapPoints('Домнины', this)">🔴 Домнины</button>
+            <button type="button" class="pill-tab" data-mapfilter="Неверовы" onclick="filterMapPoints('Неверовы', this)">🟡 Неверовы</button>
+            <button type="button" class="pill-tab" data-mapfilter="Суровикины" onclick="filterMapPoints('Суровикины', this)">🟠 Суровикины</button>
+            <button type="button" class="pill-tab" data-mapfilter="historical" onclick="filterMapPoints('historical', this)">🌾 До 1917 г.</button>
+            <button type="button" class="pill-tab" data-mapfilter="modern" onclick="filterMapPoints('modern', this)">🏙️ Современность</button>
+          </div>
+    
           </div>
 
 </div>
@@ -1701,12 +1831,20 @@
             </p>
           </div>
 
-          <div class="pill-tabs" role="tablist" aria-label="Категории фотографий">
-            <button type="button" class="pill-tab active" data-gal="all" onclick="filterGallery('all', this)">Все снимки</button>
-            <button type="button" class="pill-tab" data-gal="portraits" onclick="filterGallery('portraits', this)">Семейные портреты</button>
-            <button type="button" class="pill-tab" data-gal="life" onclick="filterGallery('life', this)">Труд, фронт и спорт</button>
-            <button type="button" class="pill-tab" data-gal="places" onclick="filterGallery('places', this)">Места и храмы</button>
+          
+          <!-- Простые и понятные фильтры родов и эпох -->
+          <div class="pill-tabs" role="tablist" aria-label="Фильтр памятных мест" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:var(--space-md);">
+            <button type="button" class="pill-tab active" data-mapfilter="all" onclick="filterMapPoints('all', this)">📍 Все памятные места (11)</button>
+            <button type="button" class="pill-tab" data-mapfilter="Щёлоковы" onclick="filterMapPoints('Щёлоковы', this)">🟢 Щёлоковы</button>
+            <button type="button" class="pill-tab" data-mapfilter="Устиновы" onclick="filterMapPoints('Устиновы', this)">🔵 Устиновы</button>
+            <button type="button" class="pill-tab" data-mapfilter="Семёновы" onclick="filterMapPoints('Семёновы', this)">🟣 Семёновы</button>
+            <button type="button" class="pill-tab" data-mapfilter="Домнины" onclick="filterMapPoints('Домнины', this)">🔴 Домнины</button>
+            <button type="button" class="pill-tab" data-mapfilter="Неверовы" onclick="filterMapPoints('Неверовы', this)">🟡 Неверовы</button>
+            <button type="button" class="pill-tab" data-mapfilter="Суровикины" onclick="filterMapPoints('Суровикины', this)">🟠 Суровикины</button>
+            <button type="button" class="pill-tab" data-mapfilter="historical" onclick="filterMapPoints('historical', this)">🌾 До 1917 г.</button>
+            <button type="button" class="pill-tab" data-mapfilter="modern" onclick="filterMapPoints('modern', this)">🏙️ Современность</button>
           </div>
+    
 
           <!-- Панель детального просмотра (Lightbox) -->
           <div id="gallery-lightbox" class="lightbox-panel" aria-live="polite">
@@ -1745,12 +1883,20 @@
           </div>
 
           <!-- Простые и понятные фильтры для всех возрастов -->
-          <div class="pill-tabs" role="tablist" aria-label="Фильтр памятных мест">
-            <button type="button" class="pill-tab active" data-mapfilter="all" onclick="filterMapPoints('all', this)">📍 Все памятные места</button>
-            <button type="button" class="pill-tab" data-mapfilter="historical" onclick="filterMapPoints('historical', this)">🌾 Истоки и хутора (до 1917 г.)</button>
-            <button type="button" class="pill-tab" data-mapfilter="soviet" onclick="filterMapPoints('soviet', this)">🚜 Совхоз «Ленинский» (1918–1960 гг.)</button>
-            <button type="button" class="pill-tab" data-mapfilter="modern" onclick="filterMapPoints('modern', this)">🏙️ Современность (1960–2026 гг.)</button>
+          
+          <!-- Простые и понятные фильтры родов и эпох -->
+          <div class="pill-tabs" role="tablist" aria-label="Фильтр памятных мест" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:var(--space-md);">
+            <button type="button" class="pill-tab active" data-mapfilter="all" onclick="filterMapPoints('all', this)">📍 Все памятные места (11)</button>
+            <button type="button" class="pill-tab" data-mapfilter="Щёлоковы" onclick="filterMapPoints('Щёлоковы', this)">🟢 Щёлоковы</button>
+            <button type="button" class="pill-tab" data-mapfilter="Устиновы" onclick="filterMapPoints('Устиновы', this)">🔵 Устиновы</button>
+            <button type="button" class="pill-tab" data-mapfilter="Семёновы" onclick="filterMapPoints('Семёновы', this)">🟣 Семёновы</button>
+            <button type="button" class="pill-tab" data-mapfilter="Домнины" onclick="filterMapPoints('Домнины', this)">🔴 Домнины</button>
+            <button type="button" class="pill-tab" data-mapfilter="Неверовы" onclick="filterMapPoints('Неверовы', this)">🟡 Неверовы</button>
+            <button type="button" class="pill-tab" data-mapfilter="Суровикины" onclick="filterMapPoints('Суровикины', this)">🟠 Суровикины</button>
+            <button type="button" class="pill-tab" data-mapfilter="historical" onclick="filterMapPoints('historical', this)">🌾 До 1917 г.</button>
+            <button type="button" class="pill-tab" data-mapfilter="modern" onclick="filterMapPoints('modern', this)">🏙️ Современность</button>
           </div>
+    
 
           <!-- Интерактивная карта -->
           <div id="family-map-box" style="position:relative;width:100%;height:480px;background:var(--surface-container);border:1px solid var(--outline-variant);border-radius:var(--rounded);overflow:hidden;margin-bottom:var(--space-lg);box-shadow:0 4px 12px rgba(0,0,0,0.05);">
@@ -1781,11 +1927,20 @@
             </p>
           </div>
 
-          <div class="pill-tabs" role="tablist" aria-label="Подразделы архива">
-            <button type="button" class="pill-tab active" data-arch="revisions" onclick="switchArchiveTab('revisions', this)">Ревизские сказки и списки</button>
-            <button type="button" class="pill-tab" data-arch="metrics" onclick="switchArchiveTab('metrics', this)">Метрики и прошения</button>
-            <button type="button" class="pill-tab" data-arch="geo" onclick="switchArchiveTab('geo', this)">География и указатели</button>
+          
+          <!-- Простые и понятные фильтры родов и эпох -->
+          <div class="pill-tabs" role="tablist" aria-label="Фильтр памятных мест" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:var(--space-md);">
+            <button type="button" class="pill-tab active" data-mapfilter="all" onclick="filterMapPoints('all', this)">📍 Все памятные места (11)</button>
+            <button type="button" class="pill-tab" data-mapfilter="Щёлоковы" onclick="filterMapPoints('Щёлоковы', this)">🟢 Щёлоковы</button>
+            <button type="button" class="pill-tab" data-mapfilter="Устиновы" onclick="filterMapPoints('Устиновы', this)">🔵 Устиновы</button>
+            <button type="button" class="pill-tab" data-mapfilter="Семёновы" onclick="filterMapPoints('Семёновы', this)">🟣 Семёновы</button>
+            <button type="button" class="pill-tab" data-mapfilter="Домнины" onclick="filterMapPoints('Домнины', this)">🔴 Домнины</button>
+            <button type="button" class="pill-tab" data-mapfilter="Неверовы" onclick="filterMapPoints('Неверовы', this)">🟡 Неверовы</button>
+            <button type="button" class="pill-tab" data-mapfilter="Суровикины" onclick="filterMapPoints('Суровикины', this)">🟠 Суровикины</button>
+            <button type="button" class="pill-tab" data-mapfilter="historical" onclick="filterMapPoints('historical', this)">🌾 До 1917 г.</button>
+            <button type="button" class="pill-tab" data-mapfilter="modern" onclick="filterMapPoints('modern', this)">🏙️ Современность</button>
           </div>
+    
 
           <!-- Подраздел 1: Ревизские сказки -->
           <div id="arch-revisions" class="arch-subview">
@@ -2007,7 +2162,7 @@
             <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start;">
               <a href="/" class="nav-item" style="min-height:36px;padding:4px 0;display:inline-block;" onclick="navigateTo(event, 'home')">Главная</a>
               <a href="/tree/" class="nav-item" style="min-height:36px;padding:4px 0;display:inline-block;" onclick="navigateTo(event, 'tree')">Родословная</a>
-              <a href="/gallery/" class="nav-item" style="min-height:36px;padding:4px 0;display:inline-block;" onclick="navigateTo(event, 'gallery')">Фотогалерея</a>
+              <a href="/gallery/" class="nav-item active" style="min-height:36px;padding:4px 0;display:inline-block;" onclick="navigateTo(event, 'gallery')">Фотогалерея</a>
               <a href="/archive/" class="nav-item" style="min-height:36px;padding:4px 0;display:inline-block;" onclick="navigateTo(event, 'archive')">Архив семьи</a>
               <a href="/maps/" class="nav-item" style="min-height:36px;padding:4px 0;display:inline-block;" onclick="navigateTo(event, 'maps')">Карты родов</a>
             <a href="/book/" class="nav-item" style="min-height:36px;padding:4px 0;display:inline-block;" onclick="navigateTo(event, 'book')">Семейная книга</a>
@@ -17615,6 +17770,7 @@
       filterPersons(true);
       persistAppState();
     }
+      try { syncTreeCanvasInnerHTML(); } catch(e) {}
 
     
     // =========================================================================
@@ -17694,7 +17850,83 @@
     }
 
 
-    function renderDynamicTree(p) {
+    
+    function switchHomeTreeLineage(lin, btn) {
+      const btns = document.querySelectorAll('.lineage-tab-btn');
+      btns.forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const lineageKeyPersons = {
+        'Щёлоковы': 'I378',
+        'Устиновы': 'I93',
+        'Семёновы': 'I581',
+        'Домнины': 'I429',
+        'Неверовы': 'I38',
+        'Алексеевы': 'I385',
+        'Толкачёвы': 'I436',
+        'Суровикины': 'I145'
+      };
+
+      const targetId = lineageKeyPersons[lin] || 'I378';
+      const person = PERSONS.find(p => p.id === targetId);
+      if (person) {
+        state.selectedPersonId = targetId;
+        renderDynamicTree(person);
+        renderDossier(person);
+      }
+    }
+
+    function handleHomeTreeSearch(q) {
+      const dropdown = document.getElementById('home-search-dropdown');
+      if (!dropdown) return;
+
+      const query = (q || '').trim().toLowerCase();
+      if (query.length < 2) {
+        dropdown.style.display = 'none';
+        dropdown.innerHTML = '';
+        return;
+      }
+
+      const words = query.replace(/ё/g, 'е').split(/\s+/).filter(Boolean);
+      const matches = PERSONS.filter(p => {
+        const hay = (p.name + ' ' + p.dates + ' ' + p.place + ' ' + p.lineage + ' ' + p.role).toLowerCase().replace(/ё/g, 'е');
+        return words.every(w => hay.includes(w));
+      }).slice(0, 10);
+
+      if (matches.length === 0) {
+        dropdown.style.display = 'block';
+        dropdown.innerHTML = '<div style="padding:12px;text-align:center;color:var(--muted);font-size:0.9rem;">Предков по заданным буквам не найдено</div>';
+        return;
+      }
+
+      dropdown.style.display = 'block';
+      dropdown.innerHTML = matches.map(p => '<div class="search-result-item" onclick="selectHomeSearchResult('' + p.id + '')"><div style="font-weight:700;color:var(--primary);font-size:0.95rem;">👤 ' + p.name + '</div><div style="font-size:0.8rem;color:var(--muted);">' + p.lineage + ' · ' + p.dates + ' · ' + p.place + '</div></div>').join('');
+    }
+
+    function selectHomeSearchResult(id) {
+      const dropdown = document.getElementById('home-search-dropdown');
+      if (dropdown) dropdown.style.display = 'none';
+
+      const searchInput = document.getElementById('home-tree-search');
+      const p = PERSONS.find(x => x.id === id);
+      if (p && searchInput) searchInput.value = p.name;
+
+      selectPerson(id);
+
+      const treeBox = document.querySelector('.home-tree-showcase-box');
+      if (treeBox) treeBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function syncTreeCanvasInnerHTML() {
+      const mainCanvas = document.getElementById('dynamic-tree-canvas');
+      const homeCanvas = document.getElementById('home-tree-canvas');
+      if (mainCanvas && homeCanvas && mainCanvas !== homeCanvas) {
+        homeCanvas.innerHTML = mainCanvas.innerHTML;
+      }
+    }
+    
+
+function renderDynamicTree(p) {
       const canvas = document.getElementById('dynamic-tree-canvas');
       if (!canvas) return;
 
@@ -18006,6 +18238,7 @@
       renderSavedList();
       persistAppState();
     }
+      try { syncTreeCanvasInnerHTML(); } catch(e) {}
 
     function toggleSavedDrawer() {
       const drawer = document.getElementById('saved-drawer');
@@ -20851,6 +21084,7 @@
       renderGallery();
       persistAppState();
     }
+      try { syncTreeCanvasInnerHTML(); } catch(e) {}
 
     
     function getAssetPath(path) {
@@ -21160,25 +21394,45 @@
       }, 200);
     }
 
+    
     function updateLeafletMarkers() {
       if (!leafletMapInstance || !leafletMarkersGroup || typeof L === 'undefined') return;
 
       leafletMarkersGroup.clearLayers();
-      const filtered = MAP_PLACES.filter(p => state.mapFilter === 'all' || p.cat === state.mapFilter);
+      const filterVal = state.mapFilter || 'all';
+      const filtered = MAP_PLACES.filter(p => {
+        if (filterVal === 'all') return true;
+        if (filterVal === p.cat) return true;
+        if (p.lineages && p.lineages.includes(filterVal)) return true;
+        return false;
+      });
 
       filtered.forEach(p => {
-        const marker = L.marker([p.lat, p.lng]).addTo(leafletMarkersGroup);
-        const popupContent = `
-          <div style="font-family:sans-serif;max-width:240px;padding:4px;">
-            <strong style="font-size:1rem;color:#6b1d2f;display:block;margin-bottom:4px;">📍 ${p.title}</strong>
-            <div style="font-size:0.8rem;color:#666;margin-bottom:6px;">${p.region}</div>
-            <p style="font-size:0.85rem;line-height:1.3;margin-bottom:8px;">${p.desc}</p>
-            <button type="button" onclick="navigateTo(event, 'tree')" style="background:#6b1d2f;color:#fff;border:none;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:0.75rem;">🌳 Перейти в Древо</button>
-          </div>
-        `;
+        const lineageStr = (p.lineages || []).join(' · ');
+        const badgeHtml = '<div class="map-pointer-badge" onclick="zoomToPlace('' + p.id + '')"><span class="pointer-pin">📍</span><div class="pointer-info"><span class="pointer-title">' + p.title + '</span><span class="pointer-lineages">' + lineageStr + '</span></div></div>';
+        
+        const customIcon = L.divIcon({
+          html: badgeHtml,
+          className: 'custom-map-pointer-wrapper',
+          iconSize: [180, 48],
+          iconAnchor: [90, 24]
+        });
+
+        const marker = L.marker([p.lat, p.lng], { icon: customIcon }).addTo(leafletMarkersGroup);
+        const popupContent = '<div style="font-family:sans-serif;max-width:260px;padding:6px;"><strong style="font-size:1.05rem;color:#6b1d2f;display:block;margin-bottom:4px;">📍 ' + p.title + '</strong><div style="font-size:0.82rem;color:#6b5a43;margin-bottom:6px;font-weight:700;">Роды: ' + lineageStr + '</div><div style="font-size:0.8rem;color:#666;margin-bottom:6px;">' + p.region + '</div><p style="font-size:0.85rem;line-height:1.35;margin-bottom:10px;">' + p.desc + '</p><button type="button" onclick="navigateTo(event, 'tree')" style="background:#6b1d2f;color:#fff;border:none;padding:6px 12px;border-radius:4px;cursor:pointer;font-size:0.8rem;font-weight:600;">🌳 Перейти к родам в Древе</button></div>';
         marker.bindPopup(popupContent);
       });
+
+      if (filtered.length > 0 && leafletMapInstance) {
+        try {
+          const group = new L.featureGroup(leafletMarkersGroup.getLayers());
+          if (group.getLayers().length > 0) {
+            leafletMapInstance.fitBounds(group.getBounds().pad(0.25));
+          }
+        } catch(e) {}
+      }
     }
+    
 
     function zoomToPlace(placeId) {
       const p = MAP_PLACES.find(x => x.id === placeId);
