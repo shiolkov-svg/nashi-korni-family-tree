@@ -1318,7 +1318,7 @@
           </button>
 
           <nav id="primary-nav" class="primary-nav" aria-label="Основная навигация сайта">
-            <a href="/" class="nav-item" data-route="home" class="nav-item" onclick="navigateTo(event, 'home')">Главная</a>
+            <a href="/" class="nav-item active" data-route="home" class="nav-item" onclick="navigateTo(event, 'home')">Главная</a>
             <span class="nav-middot" aria-hidden="true">·</span>
             <a href="/tree/" class="nav-item" data-route="tree" onclick="navigateTo(event, 'tree')">Родословная</a>
             <span class="nav-middot" aria-hidden="true">·</span>
@@ -1359,7 +1359,7 @@
         <!-- =========================================================
              ГЛАВНАЯ СТРАНИЦА
              ========================================================= -->
-        <section id="view-home" class="view-panel" aria-labelledby="home-title">
+        <section id="view-gallery" class="view-panel active" aria-labelledby="home-title">
           <!-- Историческая фоновая заставка -->
           <div class="gilt-frame hero-backdrop-box">
             <svg class="hero-engraving-bg" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -1560,7 +1560,7 @@
 
         </section>
 
-        <section id="view-tree" class="view-panel active" aria-labelledby="tree-title">
+        <section id="view-tree" class="view-panel" aria-labelledby="tree-title">
           <div class="section-title-rule">
             <p class="label-voice">Раздел 01 · Родословная</p>
             <h1 id="tree-title">Интерактивное родословное древо</h1>
@@ -1692,7 +1692,7 @@
           </div>
         </section>
 
-        <section id="view-gallery" class="view-panel" aria-labelledby="gallery-title">
+        <section id="view-gallery" class="view-panel active" aria-labelledby="gallery-title">
           <div class="section-title-rule">
             <p class="label-voice">Раздел 02 · Фотогалерея</p>
             <h1 id="gallery-title">Фотолетопись семьи</h1>
@@ -17781,6 +17781,18 @@
       const era = eraEl ? eraEl.value : 'all';
       const sex = sexEl ? sexEl.value : 'all';
 
+      // Build person-photo map
+      const personPhotoMap = {};
+      if (typeof PHOTOS !== 'undefined' && Array.isArray(PHOTOS)) {
+        PHOTOS.forEach(ph => {
+          if (ph.imgFront && Array.isArray(ph.personIds)) {
+            ph.personIds.forEach(pid => {
+              if (!personPhotoMap[pid]) personPhotoMap[pid] = ph.imgFront;
+            });
+          }
+        });
+      }
+
       const filtered = PERSONS.filter(p => {
         if (state.treeDisplayMode === 'book' && !p.isBookMain) return false;
         if (lin !== 'all' && p.lineage !== lin) return false;
@@ -17809,30 +17821,80 @@
         return;
       }
 
-      const currentLimit = state.treeCurrentPage * state.treePageSize;
-      const visiblePersons = filtered.slice(0, currentLimit);
-      if (shownEl) shownEl.textContent = String(visiblePersons.length);
+      // If shuffle / featured mode active
+      let displayItems = filtered;
+      if (state.treeShuffleSeed && !q && lin === 'all' && era === 'all' && sex === 'all' && state.treeDisplayMode === 'featured') {
+        displayItems = state.treeShuffledList || filtered.slice(0, 15);
+      } else {
+        const currentLimit = state.treeCurrentPage * state.treePageSize;
+        displayItems = filtered.slice(0, currentLimit);
+      }
 
-      grid.innerHTML = visiblePersons.map(p => {
+      if (shownEl) shownEl.textContent = String(displayItems.length);
+
+      grid.innerHTML = displayItems.map(p => {
         const isSelected = p.id === state.selectedPersonId;
-        const isSaved = state.savedPersonIds.includes(p.id);
+        const photoPath = personPhotoMap[p.id] ? getAssetPath(personPhotoMap[p.id]) : '';
+        const photoBadge = photoPath ? `<div style="width:48px;height:48px;border-radius:50%;overflow:hidden;border:2px solid var(--primary);flex-shrink:0;background:var(--surface-container);display:flex;align-items:center;justify-content:center;"><img src="${photoPath}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';"></div>` : `<div style="width:48px;height:48px;border-radius:50%;border:1px dashed var(--outline);flex-shrink:0;background:var(--surface-container);display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--primary);">👤</div>`;
+        
         const bookBadge = p.isBookMain ? `<span class="tag" style="background:var(--primary-container);color:var(--primary);border:1px solid var(--primary);font-size:0.7rem;margin-left:auto;">🌟 Герой книги</span>` : '';
+        const roleText = p.role ? `<div class="role" style="font-size:0.825rem;color:var(--primary);font-weight:600;margin-top:2px;">${p.role}</div>` : '';
+        const bioSnippet = p.bio ? `<p class="muted" style="font-size:0.8rem;line-height:1.3;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${p.bio}</p>` : '';
+
         return `
-          <button type="button" class="person-card ${isSelected ? 'selected' : ''}" onclick="selectPerson('${p.id}')">
-            <div class="person-card-top">
-              <span class="tag">${p.lineage}</span>
-              ${bookBadge}
+          <button type="button" class="person-card ${isSelected ? 'selected' : ''}" onclick="selectPerson('${p.id}')" style="display:flex;flex-direction:column;gap:8px;text-align:left;padding:var(--space-md);background:var(--surface-container-low);border:1px solid var(--outline-variant);border-radius:var(--rounded);cursor:pointer;transition:transform 0.15s ease, box-shadow 0.15s ease;">
+            <div style="display:flex;align-items:center;gap:12px;width:100%;">
+              ${photoBadge}
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
+                  <span class="tag" style="font-size:0.7rem;">${p.lineage}</span>
+                  ${bookBadge}
+                </div>
+                <h3 style="font-family:var(--font-headline);font-size:1.05rem;margin:4px 0 2px 0;color:var(--on-surface);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</h3>
+                <div class="dates" style="font-size:0.8rem;color:var(--muted);">${p.dates || 'Семейная хроника'}</div>
+              </div>
             </div>
-            <h3>${p.name}</h3>
-            <div class="dates">${p.dates}</div>
-            <div class="place">${p.place}</div>
-            ${p.role ? `<div class="role">${p.role}</div>` : ''}
+            ${roleText}
+            ${p.place ? `<div class="place" style="font-size:0.8rem;color:var(--muted);">📍 ${p.place}</div>` : ''}
+            ${bioSnippet}
+            <div style="display:flex;gap:6px;margin-top:auto;padding-top:4px;">
+              <span class="tag" style="font-size:0.725rem;background:var(--primary);color:#fff;border:none;">🌳 В Древо</span>
+              ${photoPath ? `<span class="tag" style="font-size:0.725rem;background:var(--surface-container);color:var(--primary);border:1px solid var(--primary);">📸 Есть фото</span>` : ''}
+            </div>
           </button>`;
       }).join('');
 
       if (paginBtn) {
-        paginBtn.style.display = visiblePersons.length < totalCount ? 'block' : 'none';
+        paginBtn.style.display = (state.treeDisplayMode !== 'featured' && visiblePersons.length < totalCount) ? 'block' : 'none';
       }
+    }
+
+    function shuffleFeaturedPersons() {
+      // Pick 15 random persons with rich bio or photos
+      const personPhotoMap = {};
+      if (typeof PHOTOS !== 'undefined' && Array.isArray(PHOTOS)) {
+        PHOTOS.forEach(ph => {
+          if (ph.imgFront && Array.isArray(ph.personIds)) {
+            ph.personIds.forEach(pid => { personPhotoMap[pid] = ph.imgFront; });
+          }
+        });
+      }
+
+      const pool = PERSONS.filter(p => p.isBookMain && (personPhotoMap[p.id] || (p.role && p.role.length > 5) || (p.bio && p.bio.length > 15)));
+      const shuffled = [...pool].sort(() => 0.5 - Math.random());
+      state.treeShuffledList = shuffled.slice(0, 15);
+      state.treeShuffleSeed = Date.now();
+      state.treeDisplayMode = 'featured';
+
+      const btnFeat = document.getElementById('btn-mode-featured');
+      const btnBook = document.getElementById('btn-mode-book');
+      const btnAll = document.getElementById('btn-mode-all');
+
+      if (btnFeat) btnFeat.classList.add('active');
+      if (btnBook) btnBook.classList.remove('active');
+      if (btnAll) btnAll.classList.remove('active');
+
+      filterPersons();
     }
 
     function loadMorePersons() {
