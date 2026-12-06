@@ -1370,7 +1370,7 @@
           </button>
 
           <nav id="primary-nav" class="primary-nav" aria-label="Основная навигация сайта">
-            <a href="/" class="nav-item active" data-route="home" class="nav-item" onclick="navigateTo(event, 'home')">Главная</a>
+            <a href="/" class="nav-item active" data-route="home" onclick="navigateTo(event, 'home')">Главная</a>
             <span class="nav-middot" aria-hidden="true">·</span>
             <a href="/tree/" class="nav-item" data-route="tree" onclick="navigateTo(event, 'tree')">Родословная</a>
             <span class="nav-middot" aria-hidden="true">·</span>
@@ -1411,7 +1411,7 @@
         <!-- =========================================================
              ГЛАВНАЯ СТРАНИЦА
              ========================================================= -->
-        <section id="view-<section id="view-home" class="view-panel active"" class="view-panel" aria-labelledby="home-title">
+        <section class="view-panel active" id="view-home" aria-labelledby="home-title">
           <!-- Историческая фоновая заставка -->
           <div class="gilt-frame hero-backdrop-box">
             <svg class="hero-engraving-bg" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -1451,7 +1451,7 @@
                 Семейная хроника родов <strong>Щёлоковых, Устиновых, Семёновых, Домниных, Неверовых, Суровикиных, Алексеевых и Толкачёвых</strong> — от казачьих застав Причаганья и крестьянских сёл Поволжья до Псковской земли.
               </p>
               <div class="hero-actions">
-                <a href="/tree/" class="btn btn-primary btn-cta-light" onclick="navigateTo(event, 'tree')" style="background-color:#fbf9f5;color:#6b1424;border:2px solid #6b1424;font-weight:700;box-shadow:0 4px 12px rgba(107,20,36,0.15);">Открыть родословное древо</a>
+                <a href="/tree/" class="btn btn-primary" onclick="navigateTo(event, 'tree')" style="background-color:#6b1424;color:#ffffff;border:1px solid #c8a251;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,0.25);">Открыть родословное древо</a>
                 <a href="/book/" class="btn btn-secondary" onclick="navigateTo(event, 'book')">О печатной книге</a>
               </div>
               <div class="backdrop-caption">
@@ -1662,7 +1662,7 @@
 
         </section>
 
-        <section id="view-tree" class="view-panel" aria-labelledby="tree-title">
+        <section class="view-panel" id="view-tree" aria-labelledby="tree-title">
           <div class="section-title-rule">
             <p class="label-voice">Раздел 01 · Родословная</p>
             <h1 id="tree-title">Интерактивное родословное древо</h1>
@@ -1794,7 +1794,7 @@
           </div>
         </section>
 
-        <section id="view-gallery" class="view-panel" aria-labelledby="gallery-title">
+        <section class="view-panel" id="view-gallery" aria-labelledby="gallery-title">
           <div class="section-title-rule">
             <p class="label-voice">Раздел 02 · Фотогалерея</p>
             <h1 id="gallery-title">Фотолетопись семьи</h1>
@@ -1837,7 +1837,7 @@
         <!-- =========================================================
              КАРТЫ РОДОВ (ГЕОГРАФИЯ И ПАМЯТНЫЕ МЕСТА)
              ========================================================= -->
-        <section id="view-maps" class="view-panel" aria-labelledby="maps-title">
+        <section class="view-panel" id="view-maps" aria-labelledby="maps-title">
           <div class="section-title-rule">
             <p class="label-voice">Раздел 03 · География родов</p>
             <h1 id="maps-title">Карта памятных мест семьи</h1>
@@ -1874,7 +1874,7 @@
         </section>
 
 
-        <section id="view-archive" class="view-panel" aria-labelledby="archive-title">
+        <section class="view-panel" id="view-archive" aria-labelledby="archive-title">
           <div class="section-title-rule">
             <p class="label-voice">Раздел 03 · Архив семьи</p>
             <h1 id="archive-title">Архив документов и указатели</h1>
@@ -1991,7 +1991,7 @@
         <!-- =========================================================
              СЕМЕЙНАЯ КНИГА
              ========================================================= -->
-        <section id="view-book" class="view-panel" aria-labelledby="book-title">
+        <section class="view-panel" id="view-book" aria-labelledby="book-title">
           <div class="section-title-rule">
             <p class="label-voice">Раздел 04 · Семейная книга</p>
             <h1 id="book-title">Печатное издание книги</h1>
