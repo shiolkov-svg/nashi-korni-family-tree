@@ -1338,8 +1338,14 @@
     }
     
 </style>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+  <script>
+    if (typeof L === 'undefined') {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"><\/script>');
+      document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">');
+    }
+  </script>
 </head>
 <body>
   <div class="site-shell">
@@ -1405,7 +1411,7 @@
         <!-- =========================================================
              ГЛАВНАЯ СТРАНИЦА
              ========================================================= -->
-        <section id="view-home" class="view-panel" aria-labelledby="home-title">
+        <section id="view-<section id="view-home" class="view-panel"" class="view-panel" aria-labelledby="home-title">
           <!-- Историческая фоновая заставка -->
           <div class="gilt-frame hero-backdrop-box">
             <svg class="hero-engraving-bg" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -18118,2772 +18124,2494 @@
     // ИНТЕРАКТИВНАЯ ФОТОГАЛЕРЕЯ С ДВУХСТОРОННИМИ СНИМКАМИ (3D Flip & Lightbox)
     // =========================================================================
     const PHOTOS = [
-      {
-            "id": "ph_00001",
-            "code": "ФОТО-00001",
-            "title": "Слепцов Иван Николаевич",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Слепцовы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00001.jpeg",
-            "imgBack": "assets/photos/photo_00001_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Слепцов Иван Николаевич",
-            "personIds": [
-                  "I413"
-            ]
-      },
-      {
-            "id": "ph_00002",
-            "code": "ФОТО-00002",
-            "title": "отсутствует",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00002_front.jpeg",
-            "imgBack": "assets/photos/photo_00002_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Отсутствует",
-            "personIds": []
-      },
-      {
-            "id": "ph_00003",
-            "code": "ФОТО-00003",
-            "title": "Степанова Мария Алексеевна (слева) с подругами",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Алексеевы/ Степановы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00003.jpeg",
-            "imgBack": "assets/photos/photo_00003_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Степанова Мария Алексеевна (слева) с подругами",
-            "personIds": []
-      },
-      {
-            "id": "ph_00004",
-            "code": "ФОТО-00004",
-            "title": "Домнин Александр Николаевич и Ерёмкина (Домнина) Вера Николаевна",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Домнины/ Ерёмкины",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00004.jpeg",
-            "imgBack": "assets/photos/photo_00004_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Домнин Александр Николаевич и Еремкина (Домнина) Вера Николаевна",
-            "personIds": [
-                  "I482",
-                  "I613"
-            ]
-      },
-      {
-            "id": "ph_00005",
-            "code": "ФОТО-00005",
-            "title": "Удалено",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00005_front.jpeg",
-            "imgBack": "assets/photos/photo_00005_back.jpeg",
-            "hasBack": true,
-            "transcript": "",
-            "desc": "Удалено",
-            "personIds": []
-      },
-      {
-            "id": "ph_00006",
-            "code": "ФОТО-00006",
-            "title": "Щёлков Николай Иванович",
-            "year": "1963",
-            "place": "г.Куйбышев",
-            "lineage": "Щёлоковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00006_front.jpeg",
-            "imgBack": "assets/photos/photo_00006_back.jpeg",
-            "hasBack": true,
-            "transcript": "На память брату Сережи от брата Николая в дни нашей службы.",
-            "desc": "армейское фото",
-            "personIds": [
-                  "I450",
-                  "I457"
-            ]
-      },
-      {
-            "id": "ph_00007",
-            "code": "ФОТО-00007",
-            "title": "Степанова Мария Алексеевна (слева) с подругой",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семёновы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00008.jpeg",
-            "imgBack": "assets/photos/photo_00007_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Степанова Мария Алексеевна (слева) с подругой",
-            "personIds": []
-      },
-      {
-            "id": "ph_00008",
-            "code": "ФОТО-00008",
-            "title": "Щелков Юрий Николаевич",
-            "year": "1966",
-            "place": "п.Ленинский",
-            "lineage": "Щёлоковы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00009.jpeg",
-            "imgBack": "assets/photos/photo_00008_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щелков Юрий Николаевич",
-            "personIds": [
-                  "I543"
-            ]
-      },
-      {
-            "id": "ph_00009",
-            "code": "ФОТО-00009",
-            "title": "Зерновы: (слева направо) Михаил, Галина, Валентина",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Зерновы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00010.jpeg",
-            "imgBack": "assets/photos/photo_00009_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Зерновы Михаил, Галина, Валентина",
-            "personIds": []
-      },
-      {
-            "id": "ph_00010",
-            "code": "ФОТО-00010",
-            "title": "Крятова Антонина Егоровна, Щёлкова (Устинова) Прасковья Алексеевна, Крятова  (Устинова)  Анна Алексеевна",
-            "year": "Семейный архив",
-            "place": "п. Грязной",
-            "lineage": "Щёлковы/ Крятовы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00011.jpeg",
-            "imgBack": "assets/photos/photo_00010_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Крятова Антонина Егоровна, Щёлкова (Устинова) Прасковья Алексеевна, Крятова  (Устинова)  Анна Алексеевна",
-            "personIds": [
-                  "I287",
-                  "I459",
-                  "I501",
-                  "I598",
-                  "I638"
-            ]
-      },
-      {
-            "id": "ph_00011",
-            "code": "ФОТО-00011",
-            "title": "Щёлков Александр Иванович с армейскими товарищами",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлоковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00012_front.jpeg",
-            "imgBack": "assets/photos/photo_00012_back.jpeg",
-            "hasBack": true,
-            "transcript": "На память супруге Маше и сыну Владимиру от вашего Саши в дни службы в городе Приозерске-4. 12.04.1966 г.",
-            "desc": "Щёлков Александр Иванович с армейскими товарищами",
-            "personIds": [
-                  "I442"
-            ]
-      },
-      {
-            "id": "ph_00012",
-            "code": "ФОТО-00012",
-            "title": "Домнин Александр Николаевич",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Домнины",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00013.jpeg",
-            "imgBack": "assets/photos/photo_00012_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Домнин Александр Николаевич в армейской форме",
-            "personIds": [
-                  "I482"
-            ]
-      },
-      {
-            "id": "ph_00013",
-            "code": "ФОТО-00013",
-            "title": "Неверова Валентина с внучкой Дианой",
-            "year": "1983",
-            "place": "п. Первомайский",
-            "lineage": "Неверовы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00024.jpeg",
-            "imgBack": "assets/photos/photo_00013_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Неверова Валентина с внучкой Дианой",
-            "personIds": [
-                  "I88"
-            ]
-      },
-      {
-            "id": "ph_00014",
-            "code": "ФОТО-00014",
-            "title": "Щёлков Николай Николаевич, Копылова Наталья Васильевна, Щёлков Юрий Николаевич, Щёлков Владимир Юрьевич, Щёлков Игорь Николаевич",
-            "year": "1983",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлоковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00015_front.jpeg",
-            "imgBack": "assets/photos/photo_00015_back.jpeg",
-            "hasBack": true,
-            "transcript": "1983 г, лето",
-            "desc": "семейное фото",
-            "personIds": [
-                  "I450",
-                  "I457",
-                  "I536",
-                  "I543",
-                  "I582",
-                  "I625"
-            ]
-      },
-      {
-            "id": "ph_00015",
-            "code": "ФОТО-00015",
-            "title": "Щелкова (Домнина) Надежда Николаевна",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлоковы / Домнины",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00016_front.jpeg",
-            "imgBack": "assets/photos/photo_00016_back.jpeg",
-            "hasBack": true,
-            "transcript": "23.10.77, 12,10 лет, 7 кл",
-            "desc": "Щелкова (Домнина) Надежда Николаевна",
-            "personIds": [
-                  "I200",
-                  "I509"
-            ]
-      },
-      {
-            "id": "ph_00017",
-            "code": "ФОТО-00017",
-            "title": "Щёлкова Галина Ивановна с сыном Сергеем Сергеевичем",
-            "year": "04.04.1967",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлоковы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_000110_front.jpeg",
-            "imgBack": "assets/photos/photo_000110_back.jpeg",
-            "hasBack": true,
-            "transcript": "На память дедушке и бабушке от внука Сергея Сергеевича 4/IV-67 г.",
-            "desc": "Щёлкова Галина Ивановна с сыном Сергеем Сергеевичем",
-            "personIds": []
-      },
-      {
-            "id": "ph_00018",
-            "code": "ФОТО-00018",
-            "title": "предположительно Аким Григорьевич Щёлоков",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлоковы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00018.jpeg",
-            "imgBack": "assets/photos/photo_00018_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "казак в военной форме",
-            "personIds": [
-                  "I346"
-            ]
-      },
-      {
-            "id": "ph_00019",
-            "code": "ФОТО-00019",
-            "title": "Щёлкова (Банникова) Вера Григорьевна и Щёлков Сергей Иванович",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлоковы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00019.jpeg",
-            "imgBack": "assets/photos/photo_00019_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлкова (Банникова) Вера Григорьевна и Щёлков Сергей Иванович",
-            "personIds": [
-                  "I113",
-                  "I439",
-                  "I471",
-                  "I600"
-            ]
-      },
-      {
-            "id": "ph_00020",
-            "code": "ФОТО-00020",
-            "title": "Щёлков Владимир Юрьевич",
-            "year": "1983",
-            "place": "п. Первомайский",
-            "lineage": "Щёлоковы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00020.jpeg",
-            "imgBack": "assets/photos/photo_00020_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлков Владимир Юрьевич",
-            "personIds": [
-                  "I625"
-            ]
-      },
-      {
-            "id": "ph_00021",
-            "code": "ФОТО-00021",
-            "title": "Щёлков Юрий Николаевич",
-            "year": "1982",
-            "place": "п. Первомайский",
-            "lineage": "Щёлоковы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00021_front.jpeg",
-            "imgBack": "assets/photos/photo_00021_back.jpeg",
-            "hasBack": true,
-            "transcript": "Юра 17 лет",
-            "desc": "Щёлков Юрий Николаевич",
-            "personIds": [
-                  "I543"
-            ]
-      },
-      {
-            "id": "ph_00022",
-            "code": "ФОТО-00022",
-            "title": "Щёлков Сергей Иванович",
-            "year": "1959",
-            "place": "г. Белогорск",
-            "lineage": "Щёлоковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00022.jpeg",
-            "imgBack": "assets/photos/photo_00022_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлков Сергей Иванович в армейской форме",
-            "personIds": [
-                  "I113",
-                  "I439",
-                  "I471"
-            ]
-      },
-      {
-            "id": "ph_00023",
-            "code": "ФОТО-00023",
-            "title": "Суровикин Кузьма Иванович",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Суровикины",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00023.jpeg",
-            "imgBack": "assets/photos/photo_00023_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Суровикин Кузьма Иванович",
-            "personIds": [
-                  "I554"
-            ]
-      },
-      {
-            "id": "ph_00024",
-            "code": "ФОТО-00024",
-            "title": "Зернов Михаил",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Зерновы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00025.jpeg",
-            "imgBack": "assets/photos/photo_00024_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Зернов Михаил",
-            "personIds": [
-                  "I370"
-            ]
-      },
-      {
-            "id": "ph_00025",
-            "code": "ФОТО-00025",
-            "title": "Щёлковы Сергей Иванович и Галина Ивановна (Кулебякина)",
-            "year": "1962",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлоковы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00027.jpeg",
-            "imgBack": "assets/photos/photo_00025_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлковы Сергей Иванович и Галина Ивановна (Кулебякина)",
-            "personIds": []
-      },
-      {
-            "id": "ph_00026",
-            "code": "ФОТО-00026",
-            "title": "Щёлков Николай Иванович, Крятов Алексей, Щёлкова Прасковья Алексеевна, Щёлков Игорь, Щёлкова Лилия Павловна",
-            "year": "Семейный архив",
-            "place": "п. Ленинский",
-            "lineage": "Щёлоковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00028.jpeg",
-            "imgBack": "assets/photos/photo_00026_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлков Николай Иванович, Крятов Алексей, Щёлкова Прасковья Алексеевна, Щёлков Игорь, Щёлкова Лилия Павловна",
-            "personIds": [
-                  "I104",
-                  "I114",
-                  "I450",
-                  "I457",
-                  "I582"
-            ]
-      },
-      {
-            "id": "ph_00029",
-            "code": "ФОТО-00029",
-            "title": "Степанов Иван Егорович/ Щёлкова Надежда Николаевна и другие",
-            "year": "Семейный архив",
-            "place": "п.Ленинский",
-            "lineage": "Степановы/ Щёлоковы",
-            "cat": "places",
-            "imgFront": "assets/photos/photo_00030.jpeg",
-            "imgBack": "assets/photos/photo_00029_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Степанов Иван Егорович/ Щёлкова Надежда Николаевна и другие",
-            "personIds": [
-                  "I375"
-            ]
-      },
-      {
-            "id": "ph_00033",
-            "code": "ФОТО-00033",
-            "title": "Семья Щёлковых: Игорь Николаевич и Аида Ивановна с детьми Лилей и Ангелиной",
-            "year": "апрель, 1994 г.",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлоковы",
-            "cat": "places",
-            "imgFront": "assets/photos/photo_00033_front.jpeg",
-            "imgBack": "assets/photos/photo_00033_back.jpeg",
-            "hasBack": true,
-            "transcript": "1994, апрель",
-            "desc": "Семья Щёлковых: Игорь Николаевич и Аида Ивановна с детьми Лилей и Ангелиной",
-            "personIds": []
-      },
-      {
-            "id": "ph_00035",
-            "code": "ФОТО-00035",
-            "title": "Щёлоков Юрий Николаевич",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлоковы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00035.jpeg",
-            "imgBack": "assets/photos/photo_00035_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлоков Юрий Николаевич",
-            "personIds": []
-      },
-      {
-            "id": "ph_00036",
-            "code": "ФОТО-00036",
-            "title": "Неизвестные лица в военной форме",
-            "year": "1942-1944?",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00036.jpeg",
-            "imgBack": "assets/photos/photo_00036_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "трое мужчин в военной форме",
-            "personIds": []
-      },
-      {
-            "id": "ph_00038",
-            "code": "ФОТО-00038",
-            "title": "Щёлкова (Домнина) Надежда Николаевна с подругами",
-            "year": "1983",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлоковы",
-            "cat": "places",
-            "imgFront": "assets/photos/photo_00038.jpeg",
-            "imgBack": "assets/photos/photo_00038_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлкова (Домнина) Надежда Николаевна с подругами.\nМое любимое фото в детстве!",
-            "personIds": [
-                  "I200",
-                  "I509"
-            ]
-      },
-      {
-            "id": "ph_00040",
-            "code": "ФОТО-00040",
-            "title": "Щёлков Юрий Николаевич",
-            "year": "1972",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00040.jpeg",
-            "imgBack": "assets/photos/photo_00040_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлков Юрий Николаевич",
-            "personIds": [
-                  "I543"
-            ]
-      },
-      {
-            "id": "ph_00041",
-            "code": "ФОТО-00041",
-            "title": "Устинов Алексей Иванович",
-            "year": "1908 г",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Устиновы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00041.jpeg",
-            "imgBack": "assets/photos/photo_00041_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Устинов Алексей Иванович с товарищами курсантами",
-            "personIds": [
-                  "I518"
-            ]
-      },
-      {
-            "id": "ph_00042",
-            "code": "ФОТО-00042",
-            "title": "Щёлков Владимир и Щёлков Николай",
-            "year": "1984 г",
-            "place": "п. Ленинский (детский сад)",
-            "lineage": "Щёлоковы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00042_front.jpeg",
-            "imgBack": "assets/photos/photo_00042_back.jpeg",
-            "hasBack": true,
-            "transcript": "4,5 года и 1 год 5 месяцев, 1984 г.",
-            "desc": "Щёлков Владимир Юрьевич и Щёлков Николай Николаевич",
-            "personIds": [
-                  "I450",
-                  "I457",
-                  "I625"
-            ]
-      },
-      {
-            "id": "ph_00044",
-            "code": "ФОТО-00044",
-            "title": "Щёлков Иван Сергеевич, Щёлков Николай Иванович, Щёлков Александр Иванович, Федотов Дмитрий Иванович, Щёлкова Праскья Алексеевна и другие",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлоковы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00098.jpeg",
-            "imgBack": "assets/photos/photo_00044_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "застолье",
-            "personIds": [
-                  "I368",
-                  "I442",
-                  "I450",
-                  "I457",
-                  "I489",
-                  "I546",
-                  "I597"
-            ]
-      },
-      {
-            "id": "ph_00046",
-            "code": "ФОТО-00046",
-            "title": "Щёлков Фёдор Иванович",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлоковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00046.jpeg",
-            "imgBack": "assets/photos/photo_00046_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлков Фёдор - чемпион и рекордсмен области в толкании ядра.",
-            "personIds": [
-                  "I578"
-            ]
-      },
-      {
-            "id": "ph_00047",
-            "code": "ФОТО-00047",
-            "title": "Щёлков Фёдор Иванович",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлоковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00047.jpeg",
-            "imgBack": "assets/photos/photo_00047_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "экипаж машины боевой. Командир танка - сержант Щёлков Фёдор",
-            "personIds": [
-                  "I578"
-            ]
-      },
-      {
-            "id": "ph_00048",
-            "code": "ФОТО-00048",
-            "title": "Крятов Алексей Владимирович",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Крятовы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00048.jpeg",
-            "imgBack": "assets/photos/photo_00048_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Крятов Алексей Владимирович",
-            "personIds": [
-                  "I604",
-                  "I641"
-            ]
-      },
-      {
-            "id": "ph_00049",
-            "code": "ФОТО-00049",
-            "title": "Семья Щёлковых: Фёдор Иванович с супругой Верой Григорьевной и дочерью Ольгой, матерью Прасковьей Алексеевной и сестрой Любовью Ивановной",
-            "year": "1969 г.",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлоковы",
-            "cat": "places",
-            "imgFront": "assets/photos/photo_00049.jpeg",
-            "imgBack": "assets/photos/photo_00049_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Семья Щёлковых...",
-            "personIds": [
-                  "I578"
-            ]
-      },
-      {
-            "id": "ph_00050",
-            "code": "ФОТО-00050",
-            "title": "Щёлков Николай Иванович, Щёлкова (Устинова) Прасковья Алексеевна, Щёлков Александр Иванович, Щёлкова (Семёнова) Лилия Павловна, Щёлкова Мария Кузьминична",
-            "year": "Семейный архив",
-            "place": "п.Ленинский, дом и двор Щёлковой Прасковьи Алексеевны",
-            "lineage": "Щёлоковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00050.jpeg",
-            "imgBack": "assets/photos/photo_00050_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлков Николай Иванович, Щёлкова (Устинова) Прасковья Алексеевна...",
-            "personIds": [
-                  "I296",
-                  "I324",
-                  "I352",
-                  "I434",
-                  "I442",
-                  "I450",
-                  "I457",
-                  "I501"
-            ]
-      },
-      {
-            "id": "ph_00051",
-            "code": "ФОТО-00051",
-            "title": "Щёлков Иван Сергеевич, Крятова Антонина Егоровна, Крятов Алексей, Пивцов Виктор, Крятов Анатолий Егорович, Щёлков Сергей Иванович, Крятова Анна Алексеевна...",
-            "year": "Семейный архив",
-            "place": "п. Грязной",
-            "lineage": "Щёлоковы / Устиновы/ Крятовы/Толкачёвы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00051.jpeg",
-            "imgBack": "assets/photos/photo_00051_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "долгожданная встреча",
-            "personIds": [
-                  "I104",
-                  "I113",
-                  "I114",
-                  "I368",
-                  "I439",
-                  "I445",
-                  "I450",
-                  "I457",
-                  "I459",
-                  "I471",
-                  "I489",
-                  "I546",
-                  "I597",
-                  "I638",
-                  "I640"
-            ]
-      },
-      {
-            "id": "ph_00053",
-            "code": "ФОТО-00053",
-            "title": "Щёлков Сергей Иванович",
-            "year": "Семейный архив",
-            "place": "г. Белогорск",
-            "lineage": "Щёлоковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00053.jpeg",
-            "imgBack": "assets/photos/photo_00053_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "армейское фото",
-            "personIds": [
-                  "I113",
-                  "I439",
-                  "I471"
-            ]
-      },
-      {
-            "id": "ph_00055",
-            "code": "ФОТО-00055",
-            "title": "Щёлков Игорь Николаевич с товарищами",
-            "year": "Семейный архив",
-            "place": "г.Электросталь",
-            "lineage": "Щёлоковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00055.jpeg",
-            "imgBack": "assets/photos/photo_00055_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "студенческие годы",
-            "personIds": [
-                  "I582"
-            ]
-      },
-      {
-            "id": "ph_00056",
-            "code": "ФОТО-00056",
-            "title": "Семёнов Василий Семенович",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семёновы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00056.jpeg",
-            "imgBack": "assets/photos/photo_00056_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Семёнов Василий Семенович",
-            "personIds": [
-                  "I515"
-            ]
-      },
-      {
-            "id": "ph_00058",
-            "code": "ФОТО-00058",
-            "title": "Щёлков Сергей Иванович (стоит) и Щёлков Николай Иванович (сидит)",
-            "year": "1941",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлоковы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00058.jpeg",
-            "imgBack": "assets/photos/photo_00058_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлков Сергей Иванович (стоит) и Щёлков Николай Иванович (сидит)",
-            "personIds": [
-                  "I113",
-                  "I439",
-                  "I450",
-                  "I457",
-                  "I471"
-            ]
-      },
-      {
-            "id": "ph_00059",
-            "code": "ФОТО-00059",
-            "title": "Щёлков Николай Иванович",
-            "year": "24.04.1960",
-            "place": "г. Куйбышев",
-            "lineage": "Щёлоковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00059_front.jpeg",
-            "imgBack": "assets/photos/photo_00059_back.jpeg",
-            "hasBack": true,
-            "transcript": "На память папи и мами от сына Коли в дни моей службы. Фотографировался любительским в детском садике на вокзале. 24.4-60",
-            "desc": "армейское фото",
-            "personIds": [
-                  "I450",
-                  "I457"
-            ]
-      },
-      {
-            "id": "ph_00060",
-            "code": "ФОТО-00060",
-            "title": "Щёлков Владимир Александрович",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлоковы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00060.jpeg",
-            "imgBack": "assets/photos/photo_00060_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлков Владимир Александрович",
-            "personIds": [
-                  "I474"
-            ]
-      },
-      {
-            "id": "ph_00061",
-            "code": "ФОТО-00061",
-            "title": "Ерёмкин Иван Васильевич",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Ерёмкины",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00061.jpeg",
-            "imgBack": "assets/photos/photo_00061_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Ерёмкин Иван Васильевич на службе",
-            "personIds": [
-                  "I497",
-                  "I567"
-            ]
-      },
-      {
-            "id": "ph_00062",
-            "code": "ФОТО-00062",
-            "title": "Щёлкова Марина Александровна",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлоковы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00062.jpeg",
-            "imgBack": "assets/photos/photo_00062_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлкова Марина Александровна",
-            "personIds": [
-                  "I430"
-            ]
-      },
-      {
-            "id": "ph_00063",
-            "code": "ФОТО-00063",
-            "title": "Степанов Иван Егорович (первый слева)",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Степановы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00063.jpeg",
-            "imgBack": "assets/photos/photo_00063_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Степанов с товарищами",
-            "personIds": [
-                  "I375"
-            ]
-      },
-      {
-            "id": "ph_00064",
-            "code": "ФОТО-00064",
-            "title": "Голубков Анатолий Георгиевич",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Голубковы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00064.jpeg",
-            "imgBack": "assets/photos/photo_00064_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Голубков Анатолий Георгиевич",
-            "personIds": [
-                  "I418"
-            ]
-      },
-      {
-            "id": "ph_00065",
-            "code": "ФОТО-00065",
-            "title": "Щёлкова (Домнина) Надежда Николаевна",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлоковы / Домнины",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00065.jpeg",
-            "imgBack": "assets/photos/photo_00065_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлкова (Домнина) Надежда Николаевна",
-            "personIds": [
-                  "I200",
-                  "I509"
-            ]
-      },
-      {
-            "id": "ph_00066",
-            "code": "ФОТО-00066",
-            "title": "Щёлкова Лилия Павловна держит на руках Виталия Щёлкова, Крятова Антонина Егоровна, Щёлков Фёдор Иванович, Голубкова Анна Павловна, Щёлкова Мария Кузьминична, Щёлкова Вера Григорьевна. Дети: Крятова Елена Анатольевна, Щёлкова Марина Александровна, Голубков Вячеслав(?)",
-            "year": "Семейный архив",
-            "place": "п. Ленинский",
-            "lineage": "Щёлоковы /Семёновы/ Голубковы / Крятовы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00066.jpeg",
-            "imgBack": "assets/photos/photo_00066_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлкова Лилия Павловна держит на руках, Крятова Антонина Егоровна, Щёлков Фёдор Иванович, Голубкова Анна Павловна, Щёлкова Мария Кузьминична, Щёлкова Вера Григорьевна. Дети: Щёлкова Ольга Федоровна, Щёлкова Марина Александровна, Владимир Александрович Щёлков,",
-            "personIds": [
-                  "I185",
-                  "I369",
-                  "I426",
-                  "I430",
-                  "I459",
-                  "I474",
-                  "I502",
-                  "I531",
-                  "I578",
-                  "I638",
-                  "I643",
-                  "I644"
-            ]
-      },
-      {
-            "id": "ph_00067",
-            "code": "ФОТО-00067",
-            "title": "Щелкова (Семенова) Лилия Павловна с сестрой Голубковой (Семеновой) Анной Павловной",
-            "year": "Семейный архив",
-            "place": "п. Ленинский",
-            "lineage": "Щёлоковы /Семёновы/ Голубковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00067.jpeg",
-            "imgBack": "assets/photos/photo_00067_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щелкова (Семенова) Лилия Павловна с сестрой Голубковой (Семеновой) Анной Павловной",
-            "personIds": [
-                  "I434"
-            ]
-      },
-      {
-            "id": "ph_00069",
-            "code": "ФОТО-00069",
-            "title": "Крятова Антонина Егоровна",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Крятовы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00069.jpeg",
-            "imgBack": "assets/photos/photo_00069_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Крятова Антонина Егоровна",
-            "personIds": [
-                  "I459",
-                  "I638"
-            ]
-      },
-      {
-            "id": "ph_00070",
-            "code": "ФОТО-00070",
-            "title": "Дом Семёновых в д. Малаховке (не сохранился)",
-            "year": "Семейный архив",
-            "place": "д. Малаховка",
-            "lineage": "Семёновы",
-            "cat": "places",
-            "imgFront": "assets/photos/photo_00070.jpeg",
-            "imgBack": "assets/photos/photo_00070_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "дом Семёновых в д. Малаховке",
-            "personIds": []
-      },
-      {
-            "id": "ph_00071",
-            "code": "ФОТО-00071",
-            "title": "Щёлкова (Домнина) Надежда Николаевна с сыном на руках",
-            "year": "Семейный архив",
-            "place": "п. Первомайский",
-            "lineage": "Щёлкова/ Домнины",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00071.jpeg",
-            "imgBack": "assets/photos/photo_00071_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлкова (Домнина) Надежда Николаевна с сыном (Владимир Юрьевич Щёлков) на руках",
-            "personIds": [
-                  "I200",
-                  "I509"
-            ]
-      },
-      {
-            "id": "ph_00072",
-            "code": "ФОТО-00072",
-            "title": "Суровикина Нина с внуками Еремкиной Ниной и Суровикиным Евгением",
-            "year": "Семейный архив",
-            "place": "п. Ленинский",
-            "lineage": "Суровикины/ Еремкины / Шкитовы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00072.jpeg",
-            "imgBack": "assets/photos/photo_00072_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Суровикина Нина с внуками Еремкиной Ниной и Суровикиным Евгением",
-            "personIds": [
-                  "I252"
-            ]
-      },
-      {
-            "id": "ph_00073",
-            "code": "ФОТО-00073",
-            "title": "п. Ленинский",
-            "year": "1965-1967",
-            "place": "п. Ленинский",
-            "lineage": "Семейный архив",
-            "cat": "places",
-            "imgFront": "assets/photos/photo_00073.jpeg",
-            "imgBack": "assets/photos/photo_00073_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "п. Ленинский",
-            "personIds": []
-      },
-      {
-            "id": "ph_00075",
-            "code": "ФОТО-00075",
-            "title": "Щёлкова (Устинова) Прасковья Алексеевна и Щёлкова (Семенова) Лилия Павловна",
-            "year": "Семейный архив",
-            "place": "п. Ленинский",
-            "lineage": "Щёлковы / Устиновы / Семеновы",
-            "cat": "places",
-            "imgFront": "assets/photos/photo_00075.jpeg",
-            "imgBack": "assets/photos/photo_00075_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлкова (Устинова) Прасковья Алексеевна и Щёлкова (Семенова) Лилия Павловна",
-            "personIds": [
-                  "I434",
-                  "I501"
-            ]
-      },
-      {
-            "id": "ph_00076",
-            "code": "ФОТО-00076",
-            "title": "Семенова (Алексеева) Матрена Иоакимовна",
-            "year": "1934",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семёновы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00076.jpeg",
-            "imgBack": "assets/photos/photo_00076_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Семенова (Алексеева) Матрена Иоакимовна",
-            "personIds": [
-                  "I455"
-            ]
-      },
-      {
-            "id": "ph_00077",
-            "code": "ФОТО-00077",
-            "title": "п. Ленинский",
-            "year": "1980-е",
-            "place": "п. Ленинский",
-            "lineage": "Семейный архив",
-            "cat": "places",
-            "imgFront": "assets/photos/photo_00077.jpeg",
-            "imgBack": "assets/photos/photo_00077_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "п. Ленинский",
-            "personIds": []
-      },
-      {
-            "id": "ph_00078",
-            "code": "ФОТО-00078",
-            "title": "Суровикина Нина и Ляшева (Суровикина) Лидия Александровна",
-            "year": "Семейный архив",
-            "place": "п. Пономарево",
-            "lineage": "Суровикины / Ляшевы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00078.jpeg",
-            "imgBack": "assets/photos/photo_00078_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Суровикина Нина и Ляшева Лидия Александровна",
-            "personIds": [
-                  "I252",
-                  "I262"
-            ]
-      },
-      {
-            "id": "ph_00079",
-            "code": "ФОТО-00079",
-            "title": "Щёлков Александр Иванович",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00079.jpeg",
-            "imgBack": "assets/photos/photo_00079_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлков Александр Иванович",
-            "personIds": [
-                  "I442"
-            ]
-      },
-      {
-            "id": "ph_00080",
-            "code": "ФОТО-00080",
-            "title": "Семейное фото у отчего дома. Щёлков Федор Иванович, Щёлкова Вера Григорьевна, Щёлкова Ольга, Щёлкова Прасковья Алексеевна, Щёлков Сергей Иванович, Щёлков Сергей, Щёлков Юрий, Щёлков Иван Сергеевич",
-            "year": "Семейный архив",
-            "place": "п. Ленинский",
-            "lineage": "Щёлоковы",
-            "cat": "places",
-            "imgFront": "assets/photos/photo_00080.jpeg",
-            "imgBack": "assets/photos/photo_00080_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "семейное фото у отчего дома",
-            "personIds": [
-                  "I113",
-                  "I368",
-                  "I439",
-                  "I471",
-                  "I489",
-                  "I543",
-                  "I546",
-                  "I578",
-                  "I597"
-            ]
-      },
-      {
-            "id": "ph_00081",
-            "code": "ФОТО-00081",
-            "title": "Щёлковы: Сергей Иванович с сыном Сергеем, Николай Иванович с сыновьями: Игорем и Юрием",
-            "year": "Семейный архив",
-            "place": "п. Ленинский",
-            "lineage": "Щёлоковы",
-            "cat": "places",
-            "imgFront": "assets/photos/photo_00081.jpeg",
-            "imgBack": "assets/photos/photo_00081_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлковы: Сергей Иванович с сыном Сергеем, Николай Иванович с сыновьями: Игорем и Юрием",
-            "personIds": []
-      },
-      {
-            "id": "ph_00083",
-            "code": "ФОТО-00083",
-            "title": "Копылова (Щёлкова) Любовь Ивановна",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлоковы / Копыловы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00083.jpeg",
-            "imgBack": "assets/photos/photo_00083_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Копылова (Щёлкова) Любовь Ивановна",
-            "personIds": [
-                  "I570"
-            ]
-      },
-      {
-            "id": "ph_00085",
-            "code": "ФОТО-00085",
-            "title": "Щёлковы: Николай Иванович, Иван Сергеевич, Александр Иванович с дочерью Мариной",
-            "year": "Семейный архив",
-            "place": "п. Ленинский",
-            "lineage": "Щёлоковы",
-            "cat": "places",
-            "imgFront": "assets/photos/photo_00085.jpeg",
-            "imgBack": "assets/photos/photo_00085_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлковы: Николай Иванович, Иван Сергеевич, Александр Иванович с дочерью Мариной",
-            "personIds": []
-      },
-      {
-            "id": "ph_00088",
-            "code": "ФОТО-00088",
-            "title": "Щёлков Николай Иванович",
-            "year": "Семейный архив",
-            "place": "г. Куйбышев",
-            "lineage": "Щёлоковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00088.jpeg",
-            "imgBack": "assets/photos/photo_00088_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлков Николай Иванович",
-            "personIds": [
-                  "I450",
-                  "I457"
-            ]
-      },
-      {
-            "id": "ph_00089",
-            "code": "ФОТО-00089",
-            "title": "Щёлковы Николай Иванович и Лилия Павловна (Семенова)",
-            "year": "Семейный архив",
-            "place": "п. Ленинский",
-            "lineage": "Щёлоковы / Семеновы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00089.jpeg",
-            "imgBack": "assets/photos/photo_00089_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлковы Николай Иванович и Лилия Павловна (Семенова)",
-            "personIds": []
-      },
-      {
-            "id": "ph_00091",
-            "code": "ФОТО-00091",
-            "title": "Копыловы (слева направо): Любовь Ивановна (Щёлкова), Наталья, Григорий, Василий Григорьевич",
-            "year": "1986",
-            "place": "г.Оренбург",
-            "lineage": "Копыловы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00091.jpeg",
-            "imgBack": "assets/photos/photo_00091_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Копыловы (слева направо): Любовь Ивановна (Щёлкова), Наталья, Григорий, Василий Григорьевич",
-            "personIds": []
-      },
-      {
-            "id": "ph_00092",
-            "code": "ФОТО-00092",
-            "title": "Копылова (Щёлкова) Любовь Ивановна и Щёлков Сергей Иванович",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Копыловы / Щёлковы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00092.jpeg",
-            "imgBack": "assets/photos/photo_00092_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Копылова (Щёлкова) Любовь Ивановна и Щёлков Сергей Иванович",
-            "personIds": [
-                  "I113",
-                  "I439",
-                  "I471",
-                  "I570"
-            ]
-      },
-      {
-            "id": "ph_00093",
-            "code": "ФОТО-00093",
-            "title": "Крятовы: Анатолий Егорович, Анна Алексеевна (Устинова), Антонина Егоровна",
-            "year": "Семейный архив",
-            "place": "п. Ленинский",
-            "lineage": "Крятовы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00093.jpeg",
-            "imgBack": "assets/photos/photo_00093_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Крятовы: Анатолий Егорович, Анна Алексеевна (Устинова), Антонина Егоровна",
-            "personIds": [
-                  "I287",
-                  "I598"
-            ]
-      },
-      {
-            "id": "ph_00094",
-            "code": "ФОТО-00094",
-            "title": "Колхозники",
-            "year": "Семейный архив",
-            "place": "п. Ленинский",
-            "lineage": "Щёлоковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00094.jpeg",
-            "imgBack": "assets/photos/photo_00094_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлковы: Иван Сергеевич, Николай Иванович, Фёдор Иванович и другие",
-            "personIds": []
-      },
-      {
-            "id": "ph_00095",
-            "code": "ФОТО-00095",
-            "title": "Щёлков Фёдор Иванович с дочерью",
-            "year": "Семейный архив",
-            "place": "п. Ленинский",
-            "lineage": "Щёлоковы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00095.jpeg",
-            "imgBack": "assets/photos/photo_00095_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлков Фёдор Иванович с дочерью",
-            "personIds": [
-                  "I578"
-            ]
-      },
-      {
-            "id": "ph_00096",
-            "code": "ФОТО-00096",
-            "title": "Слева направо: Щелков Сергей, Чичкин Владимир, Щелков Игорь, Щелкова Марина, Щелков Юрий",
-            "year": "Семейный архив",
-            "place": "п. Ленинский",
-            "lineage": "Щёлоковы",
-            "cat": "places",
-            "imgFront": "assets/photos/photo_00097.jpeg",
-            "imgBack": "assets/photos/photo_00096_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щелков Сергей Сергеевич, Чичкин Владимир, Щелков Игорь Николаевич, Щелкова Марина Александровна, Щелков Юрий Николаевич",
-            "personIds": [
-                  "I113",
-                  "I430",
-                  "I439",
-                  "I471",
-                  "I543",
-                  "I582"
-            ]
-      },
-      {
-            "id": "ph_00099",
-            "code": "ФОТО-00099",
-            "title": "Слева направо: Щелков Николай, Щелков Иван Сергеевич, Щелков Александр, Щелкова Прасковья Алексеевна, сидят: Щелкова Лилия,  \nМорковцев Владимир Константинович, Щелкова Марина, Морковцева Валентина, на руках Морковцев Сергей",
-            "year": "Семейный архив",
-            "place": "п. Ленинский",
-            "lineage": "Щёлковы / Морковцевы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00099.jpeg",
-            "imgBack": "assets/photos/photo_00099_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Слева направо: Щелков Николай, Щелков Иван Сергеевич, Щелков Александр, Щелкова Прасковья Алексеевна, сидят: Щелкова Лилия,  \nМорковцев Владимир Константинович, Щелкова Марина, Морковцева Валентина, на руках Морковцев Сергей",
-            "personIds": [
-                  "I113",
-                  "I368",
-                  "I430",
-                  "I439",
-                  "I442",
-                  "I450",
-                  "I457",
-                  "I471",
-                  "I489",
-                  "I546",
-                  "I597"
-            ]
-      },
-      {
-            "id": "ph_00100",
-            "code": "ФОТО-00100",
-            "title": "Слева направо: [1] Василий Васильевич Расстрыгин, [2] Андрей.Н. Коноваленко (?),[3] Андрей Григорьевич Чернов,  [4] Яков Морковцев, [5] Григорий Зверев; [6] Григорий Васильевич Тюляев - полный кавалер ордена Славы, [7] Николай Филиппович Карцев, [8] Ольга Павловна Карцева; [10] Рудаков Сергей, [13] Кулаков Александр Иванович. [9, 11,12?]",
-            "year": "Семейный архив",
-            "place": "п. Ленинский",
-            "lineage": "Семейный архив",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00101.jpeg",
-            "imgBack": "assets/photos/photo_00100_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Слева направо: [1] Василий Васильевич Расстрыгин, [2] Андрей.Н. Коноваленко (?),[3] Андрей Григорьевич Чернов,  [4] Яков Морковцев, [5] Григорий Зверев; [6] Григорий Васильевич Тюляев - полный кавалер ордена Славы, [7] Николай Филиппович Карцев, [8] Ольга Павловна Карцева; [10] Рудаков Сергей, [13] Кулаков Александр Иванович. [9, 11,12?]",
-            "personIds": [
-                  "I423"
-            ]
-      },
-      {
-            "id": "ph_00102",
-            "code": "ФОТО-00102",
-            "title": "Чернов Александр",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Черновы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00102.jpeg",
-            "imgBack": "assets/photos/photo_00102_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Чернов Александр",
-            "personIds": [
-                  "I423"
-            ]
-      },
-      {
-            "id": "ph_00103",
-            "code": "ФОТО-00103",
-            "title": "Щёлков Сергей Сергеевич и Слепцов Иван Николаевич",
-            "year": "1939",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлковы / Слепцовы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00103.jpeg",
-            "imgBack": "assets/photos/photo_00103_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлков Сергей Сергеевич и Слепцов Иван Николаевич",
-            "personIds": [
-                  "I113",
-                  "I368",
-                  "I413",
-                  "I439",
-                  "I471",
-                  "I489",
-                  "I546",
-                  "I597"
-            ]
-      },
-      {
-            "id": "ph_00104",
-            "code": "ФОТО-00104",
-            "title": "Щёлковы: Сергей Иванович, Вера Григорьевна (Банникова), Федор Иванович, Прасковья Алексеевна",
-            "year": "Семейный архив",
-            "place": "п. Ленинский",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00104.jpeg",
-            "imgBack": "assets/photos/photo_00104_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлковы: Сергей Иванович, Вера Григорьевна (Банникова), Федор Иванович, Прасковья Алексеевна",
-            "personIds": []
-      },
-      {
-            "id": "ph_00105",
-            "code": "ФОТО-00105",
-            "title": "Чернова Ольга Павловна",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Черновы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00105.jpeg",
-            "imgBack": "assets/photos/photo_00105_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Чернова (Семенова) Ольга Павловна",
-            "personIds": []
-      },
-      {
-            "id": "ph_00106",
-            "code": "ФОТО-00106",
-            "title": "Суровикина Нина с внуками Федором и Ларисой (Шкитовы)",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00106.jpeg",
-            "imgBack": "assets/photos/photo_00106_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Суровикина Нина с внуками Федором и Ларисой (Шкитовы)",
-            "personIds": [
-                  "I252"
-            ]
-      },
-      {
-            "id": "ph_00107",
-            "code": "ФОТО-00107",
-            "title": "Голубкова (Семенова) Анна Павловна",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Голубковы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00107.jpeg",
-            "imgBack": "assets/photos/photo_00107_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Голубкова (Семенова) Анна Павловна",
-            "personIds": [
-                  "I351",
-                  "I417",
-                  "I588"
-            ]
-      },
-      {
-            "id": "ph_00108",
-            "code": "ФОТО-00108",
-            "title": "Щёлковы: Николай Иванович, Прасковья Алексеевна, Мария Кузьминична, Александр Иванович, Лилия Павловна",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00108.jpeg",
-            "imgBack": "assets/photos/photo_00108_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлковы: Николай Иванович, Прасковья Алексеевна, Мария Кузьминична, Александр Иванович, Лилия Павловна",
-            "personIds": []
-      },
-      {
-            "id": "ph_00109",
-            "code": "ФОТО-00109",
-            "title": "Семенов Павел Васильевич",
-            "year": "1945",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семеновы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00109.jpeg",
-            "imgBack": "assets/photos/photo_00109_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Семенов Павел Васильевич",
-            "personIds": [
-                  "I581"
-            ]
-      },
-      {
-            "id": "ph_00111",
-            "code": "ФОТО-00111",
-            "title": "Щелкова Надежда Николаевна",
-            "year": "1981",
-            "place": "п. Ленинский",
-            "lineage": "Щёлковы/ Домнины",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00111_front.jpeg",
-            "imgBack": "assets/photos/photo_000111_back.jpeg",
-            "hasBack": true,
-            "transcript": "На память Вале от Нади. Вспомни иногда, чем никогда. В дни нашей переписке\nфевраль 1981 год 16 лет.",
-            "desc": "Щелкова Надежда Николаевна",
-            "personIds": []
-      },
-      {
-            "id": "ph_00112",
-            "code": "ФОТО-00112",
-            "title": "Семейный фотоснимок № 112",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00112.jpeg",
-            "imgBack": "assets/photos/photo_00112_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00113",
-            "code": "ФОТО-00113",
-            "title": "Семейный фотоснимок № 113",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00113.jpeg",
-            "imgBack": "assets/photos/photo_00113_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00114",
-            "code": "ФОТО-00114",
-            "title": "Щёлков Сергей Иванович",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлковы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00114.jpeg",
-            "imgBack": "assets/photos/photo_00114_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлков Сергей Иванович",
-            "personIds": [
-                  "I113",
-                  "I439",
-                  "I471"
-            ]
-      },
-      {
-            "id": "ph_00115",
-            "code": "ФОТО-00115",
-            "title": "Степанова Мария Алексеевна, Степанов Иван Егорович и другие",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Степановы/  Алексеевы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00117.jpeg",
-            "imgBack": "assets/photos/photo_00115_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Степанова Мария Алексеевна, Степанов Иван Егорович и другие",
-            "personIds": [
-                  "I375"
-            ]
-      },
-      {
-            "id": "ph_00116",
-            "code": "ФОТО-00116",
-            "title": "Семейный фотоснимок № 116",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00116.jpeg",
-            "imgBack": "assets/photos/photo_00116_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00117",
-            "code": "ФОТО-00117",
-            "title": "Семейный фотоснимок № 117",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00117.jpeg",
-            "imgBack": "assets/photos/photo_00117_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00118",
-            "code": "ФОТО-00118",
-            "title": "Семейный фотоснимок № 118",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00118.jpeg",
-            "imgBack": "assets/photos/photo_00118_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00119",
-            "code": "ФОТО-00119",
-            "title": "Устинов Алексей Иванович в форме юнкера",
-            "year": "1906",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Устиновы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00119.jpeg",
-            "imgBack": "assets/photos/photo_00119_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Устинов Алексей Иванович в форме юнкера",
-            "personIds": [
-                  "I518"
-            ]
-      },
-      {
-            "id": "ph_00120",
-            "code": "ФОТО-00120",
-            "title": "Кулаков Александр Иванович, Пысларь Вера Григорьевна, Щёлкова (Копылова) Любовь Ивановна и другие",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлковы/ Копыловы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00120.jpeg",
-            "imgBack": "assets/photos/photo_00120_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Кулаков Александр Иванович, Пысларь Вера Григорьевна, Щёлкова (Копылова) Любовь Ивановна и другие",
-            "personIds": [
-                  "I570"
-            ]
-      },
-      {
-            "id": "ph_00121",
-            "code": "ФОТО-00121",
-            "title": "Семейный фотоснимок № 121",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00121.jpeg",
-            "imgBack": "assets/photos/photo_00121_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00122",
-            "code": "ФОТО-00122",
-            "title": "Семейный фотоснимок № 122",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00122.jpeg",
-            "imgBack": "assets/photos/photo_00122_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00123",
-            "code": "ФОТО-00123",
-            "title": "Щёлков Фёдор Иванович",
-            "year": "1964",
-            "place": "г.Таллин",
-            "lineage": "Щёлковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00123.jpeg",
-            "imgBack": "assets/photos/photo_00123_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлков Фёдор Иванович",
-            "personIds": [
-                  "I578"
-            ]
-      },
-      {
-            "id": "ph_00124",
-            "code": "ФОТО-00124",
-            "title": "Крятова Антонина Егоровна",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Крятовы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00124.jpeg",
-            "imgBack": "assets/photos/photo_00124_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Крятова Антонина Егоровна",
-            "personIds": [
-                  "I459",
-                  "I638"
-            ]
-      },
-      {
-            "id": "ph_00125",
-            "code": "ФОТО-00125",
-            "title": "Щёлковы: Юрий Николаевич, Надежда Николаевна, Владимир Юрьевич",
-            "year": "1983",
-            "place": "п. Ленинский",
-            "lineage": "Щёлковы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00125.jpeg",
-            "imgBack": "assets/photos/photo_00125_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлковы: Юрий Николаевич, Надежда Николаевна, Владимир Юрьевич",
-            "personIds": []
-      },
-      {
-            "id": "ph_00126",
-            "code": "ФОТО-00126",
-            "title": "Щёлковы: Владимир Юрьевич и Наталья Юрьевна",
-            "year": "1990",
-            "place": "п. Первомайский",
-            "lineage": "Щёлковы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00127.jpeg",
-            "imgBack": "assets/photos/photo_00126_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлковы: Владимир Юрьевич и Наталья Юрьевна",
-            "personIds": []
-      },
-      {
-            "id": "ph_00127",
-            "code": "ФОТО-00127",
-            "title": "Щелков Иван Сергеевич и Николай Иванович",
-            "year": "Семейный архив",
-            "place": "п. Ленинский",
-            "lineage": "Щёлковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00134.jpeg",
-            "imgBack": "assets/photos/photo_00127_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щелков Иван Сергеевич и Николай Иванович",
-            "personIds": [
-                  "I368",
-                  "I450",
-                  "I457",
-                  "I489",
-                  "I546",
-                  "I597"
-            ]
-      },
-      {
-            "id": "ph_00128",
-            "code": "ФОТО-00128",
-            "title": "Семейный фотоснимок № 128",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00128.jpeg",
-            "imgBack": "assets/photos/photo_00128_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00129",
-            "code": "ФОТО-00129",
-            "title": "Семейный фотоснимок № 129",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00129.jpeg",
-            "imgBack": "assets/photos/photo_00129_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00130",
-            "code": "ФОТО-00130",
-            "title": "Семейный фотоснимок № 130",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00130.jpeg",
-            "imgBack": "assets/photos/photo_00130_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00131",
-            "code": "ФОТО-00131",
-            "title": "Семейный фотоснимок № 131",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00131.jpeg",
-            "imgBack": "assets/photos/photo_00131_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00132",
-            "code": "ФОТО-00132",
-            "title": "Семейный фотоснимок № 132",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00132.jpeg",
-            "imgBack": "assets/photos/photo_00132_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00133",
-            "code": "ФОТО-00133",
-            "title": "Семейный фотоснимок № 133",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00133.jpeg",
-            "imgBack": "assets/photos/photo_00133_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00134",
-            "code": "ФОТО-00134",
-            "title": "Семейный фотоснимок № 134",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00134.jpeg",
-            "imgBack": "assets/photos/photo_00134_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00135",
-            "code": "ФОТО-00135",
-            "title": "Семейный фотоснимок № 135",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00135.jpeg",
-            "imgBack": "assets/photos/photo_00135_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00136",
-            "code": "ФОТО-00136",
-            "title": "Семейный фотоснимок № 136",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00136.jpeg",
-            "imgBack": "assets/photos/photo_00136_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00137",
-            "code": "ФОТО-00137",
-            "title": "Щёлков Сергей Иванович",
-            "year": "1958",
-            "place": "г.Белогорск",
-            "lineage": "Щёлковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00137_front.jpeg",
-            "imgBack": "assets/photos/photo_00137_back.jpeg",
-            "hasBack": true,
-            "transcript": "На память брату Саше от брата Сергея. 22.1.58. г. Белогорск",
-            "desc": "Щёлков Сергей Иванович",
-            "personIds": [
-                  "I113",
-                  "I439",
-                  "I471"
-            ]
-      },
-      {
-            "id": "ph_00138",
-            "code": "ФОТО-00138",
-            "title": "Щёлковы Сергей Иванович и Галина Ивановна (Кулебякина)",
-            "year": "1962",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлковы/ Кулебякины",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00138_front.jpeg",
-            "imgBack": "assets/photos/photo_00138_back.jpeg",
-            "hasBack": true,
-            "transcript": "4/VIII-62. На память родителям в день свадьбы от Гали и Сергея.",
-            "desc": "Щёлковы Сергей Иванович и Галина Ивановна (Кулебякина)",
-            "personIds": []
-      },
-      {
-            "id": "ph_00139",
-            "code": "ФОТО-00139",
-            "title": "Домнины: Николай Петрович и Мария Кузьминична (Суровикина)",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Домнины / Суровикины",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00139.jpeg",
-            "imgBack": "assets/photos/photo_00139_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Домнины: Николай Петрович и Мария Кузьминична (Суровикина)",
-            "personIds": [
-                  "I248",
-                  "I340",
-                  "I618"
-            ]
-      },
-      {
-            "id": "ph_00140",
-            "code": "ФОТО-00140",
-            "title": "Щёлковы: Николай Иванович и Прасковья Алексеевна (Устинова), рядом Александр Иванович",
-            "year": "Семейный архив",
-            "place": "п. Ленинский",
-            "lineage": "Щёлковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00140.jpeg",
-            "imgBack": "assets/photos/photo_00140_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлковы: Николай Иванович и Прасковья Алексеевна, рядом Александр Иванович",
-            "personIds": []
-      },
-      {
-            "id": "ph_00141",
-            "code": "ФОТО-00141",
-            "title": "п. Ленинский",
-            "year": "1965",
-            "place": "п. Ленинский",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00141.jpeg",
-            "imgBack": "assets/photos/photo_00141_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "п. Ленинский",
-            "personIds": []
-      },
-      {
-            "id": "ph_00142",
-            "code": "ФОТО-00142",
-            "title": "Щелковы Николай Николаевич и Владимир Юрьевич",
-            "year": "1985",
-            "place": "п. Ленинский",
-            "lineage": "Щёлковы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00142.jpeg",
-            "imgBack": "assets/photos/photo_00142_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щелковы Николай Николаевич и Владимир Юрьевич",
-            "personIds": []
-      },
-      {
-            "id": "ph_00143",
-            "code": "ФОТО-00143",
-            "title": "Слева направо: Крятова Антонина Егоровна, Щёлкова Прасковья Алексеевна, Щёлкова Лилия Павловна, Крятова Анна Алексеевна",
-            "year": "Семейный архив",
-            "place": "п. Ленинский",
-            "lineage": "Щёлковы/ Крятовы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00148.jpeg",
-            "imgBack": "assets/photos/photo_00143_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Слева направо: Крятова Антонина Егоровна, Щёлкова Прасковья Алексеевна, Щёлкова Лилия Павловна, Крятова Анна Алексеевна",
-            "personIds": [
-                  "I459",
-                  "I638"
-            ]
-      },
-      {
-            "id": "ph_00144",
-            "code": "ФОТО-00144",
-            "title": "Семейный фотоснимок № 144",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00144.jpeg",
-            "imgBack": "assets/photos/photo_00144_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00145",
-            "code": "ФОТО-00145",
-            "title": "Семейный фотоснимок № 145",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00145.jpeg",
-            "imgBack": "assets/photos/photo_00145_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00146",
-            "code": "ФОТО-00146",
-            "title": "Семейный фотоснимок № 146",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00146.jpeg",
-            "imgBack": "assets/photos/photo_00146_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00147",
-            "code": "ФОТО-00147",
-            "title": "Семейный фотоснимок № 147",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00147.jpeg",
-            "imgBack": "assets/photos/photo_00147_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00148",
-            "code": "ФОТО-00148",
-            "title": "Семейный фотоснимок № 148",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00148.jpeg",
-            "imgBack": "assets/photos/photo_00148_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00149",
-            "code": "ФОТО-00149",
-            "title": "Семейный фотоснимок № 149",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00149.jpeg",
-            "imgBack": "assets/photos/photo_00149_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00150",
-            "code": "ФОТО-00150",
-            "title": "Щёлковы Александр Иванович Лилия Павловна (Семенова) и Марина Александровна",
-            "year": "Семейный архив",
-            "place": "п. Ленинский",
-            "lineage": "Щёлковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00150.jpeg",
-            "imgBack": "assets/photos/photo_00150_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлковы Александр Иванович Лилия Павловна (Семенова) и Марина Александровна",
-            "personIds": []
-      },
-      {
-            "id": "ph_00151",
-            "code": "ФОТО-00151",
-            "title": "Семейный фотоснимок № 151",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00151.jpeg",
-            "imgBack": "assets/photos/photo_00151_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00152",
-            "code": "ФОТО-00152",
-            "title": "Щелков Иван Иванович",
-            "year": "1971",
-            "place": "г.Каменка",
-            "lineage": "Щёлковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00152_front.jpeg",
-            "imgBack": "assets/photos/photo_00152_back.jpeg",
-            "hasBack": true,
-            "transcript": "На долгую, добрую память папе и маме от сына Ивана 10 февраля 1971 года г. Каменка",
-            "desc": "Щелков Иван Иванович",
-            "personIds": [
-                  "I368",
-                  "I489",
-                  "I546",
-                  "I597"
-            ]
-      },
-      {
-            "id": "ph_00153",
-            "code": "ФОТО-00153",
-            "title": "Семейный фотоснимок № 153",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00153.jpeg",
-            "imgBack": "assets/photos/photo_00153_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00154",
-            "code": "ФОТО-00154",
-            "title": "Семейный фотоснимок № 154",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00154.jpeg",
-            "imgBack": "assets/photos/photo_00154_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00155",
-            "code": "ФОТО-00155",
-            "title": "Слепцов Иван Николаевич",
-            "year": "1958",
-            "place": "п. Ленинский",
-            "lineage": "Слепцовы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00155_front.jpeg",
-            "imgBack": "assets/photos/photo_00155_back.jpeg",
-            "hasBack": true,
-            "transcript": "На долгую память брату сережы от брата Вани 25 августа - 58 г.",
-            "desc": "Слепцов Иван Николаевич",
-            "personIds": [
-                  "I413"
-            ]
-      },
-      {
-            "id": "ph_00156",
-            "code": "ФОТО-00156",
-            "title": "Семейный фотоснимок № 156",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00156.jpeg",
-            "imgBack": "assets/photos/photo_00156_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00157",
-            "code": "ФОТО-00157",
-            "title": "Щёлкова (Устинова) Прасковья Алексеевна с внуками: Игорем и Мариной",
-            "year": "Семейный архив",
-            "place": "п. Ленинский",
-            "lineage": "Щёлковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00157.jpeg",
-            "imgBack": "assets/photos/photo_00157_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлкова Прасковья Алексеевна с внуками: Игорем и Мариной",
-            "personIds": [
-                  "I501"
-            ]
-      },
-      {
-            "id": "ph_00158",
-            "code": "ФОТО-00158",
-            "title": "Семья Зерновых: Валентина и Михаил, Щёлкова (Семенова) Лилия Павловна",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлковы/ Семеновы / Зерновы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00158.jpeg",
-            "imgBack": "assets/photos/photo_00158_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Семья Зерновых: Валентина и Михаил, Щёлкова (Семенова) Лилия Павловна",
-            "personIds": [
-                  "I434"
-            ]
-      },
-      {
-            "id": "ph_00159",
-            "code": "ФОТО-00159",
-            "title": "Щёлков Николай Николаевич",
-            "year": "2025",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00159.jpeg",
-            "imgBack": "assets/photos/photo_00159_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлков Николай Николаевич",
-            "personIds": [
-                  "I450",
-                  "I457"
-            ]
-      },
-      {
-            "id": "ph_00160",
-            "code": "ФОТО-00160",
-            "title": "Щёлков Сергей Иванович с товарищем",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00161.jpeg",
-            "imgBack": "assets/photos/photo_00160_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлков Сергей Иванович с товарищем",
-            "personIds": [
-                  "I113",
-                  "I439",
-                  "I471"
-            ]
-      },
-      {
-            "id": "ph_00161",
-            "code": "ФОТО-00161",
-            "title": "Семейный фотоснимок № 161",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00161.jpeg",
-            "imgBack": "assets/photos/photo_00161_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00162",
-            "code": "ФОТО-00162",
-            "title": "Семейный фотоснимок № 162",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00162.jpeg",
-            "imgBack": "assets/photos/photo_00162_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00163",
-            "code": "ФОТО-00163",
-            "title": "Щёлковы: Николай Иванович, Лилия Павловна и Любовь Ивановна",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00163.jpeg",
-            "imgBack": "assets/photos/photo_00163_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлковы: Николай Иванович, Лилия Павловна и Любовь Ивановна",
-            "personIds": []
-      },
-      {
-            "id": "ph_00164",
-            "code": "ФОТО-00164",
-            "title": "Щёлков Сергей Иванович с товарищем",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00164.jpeg",
-            "imgBack": "assets/photos/photo_00164_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлков Сергей Иванович с товарищем",
-            "personIds": [
-                  "I113",
-                  "I439",
-                  "I471"
-            ]
-      },
-      {
-            "id": "ph_00165",
-            "code": "ФОТО-00165",
-            "title": "Семейный фотоснимок № 165",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00165.jpeg",
-            "imgBack": "assets/photos/photo_00165_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00166",
-            "code": "ФОТО-00166",
-            "title": "Семенов Павел Васильевич",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00166.jpeg",
-            "imgBack": "assets/photos/photo_00166_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Семенов Павел Васильевич",
-            "personIds": [
-                  "I581"
-            ]
-      },
-      {
-            "id": "ph_00167",
-            "code": "ФОТО-00167",
-            "title": "предположительно Аким Григорьевич Щёлоков с супругой",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлковы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00171.jpeg",
-            "imgBack": "assets/photos/photo_00167_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "предположительно Аким Григорьевич Щёлоков с супругой",
-            "personIds": [
-                  "I346"
-            ]
-      },
-      {
-            "id": "ph_00168",
-            "code": "ФОТО-00168",
-            "title": "Семейный фотоснимок № 168",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00168.jpeg",
-            "imgBack": "assets/photos/photo_00168_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00169",
-            "code": "ФОТО-00169",
-            "title": "Семейный фотоснимок № 169",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00169.jpeg",
-            "imgBack": "assets/photos/photo_00169_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00170",
-            "code": "ФОТО-00170",
-            "title": "Семейный фотоснимок № 170",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00170.jpeg",
-            "imgBack": "assets/photos/photo_00170_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00171",
-            "code": "ФОТО-00171",
-            "title": "Семейный фотоснимок № 171",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00171.jpeg",
-            "imgBack": "assets/photos/photo_00171_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00172",
-            "code": "ФОТО-00172",
-            "title": "Щёлков Иван Сергеевич с супругой Щелковой (Устиновой) Прасковьей Алексеевной",
-            "year": "1934",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлоковы / Устиновы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00172.jpeg",
-            "imgBack": "assets/photos/photo_00172_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "портрет",
-            "personIds": [
-                  "I368",
-                  "I489",
-                  "I546",
-                  "I597"
-            ]
-      },
-      {
-            "id": "ph_00173",
-            "code": "ФОТО-00173",
-            "title": "Семейный фотоснимок № 173",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00173.jpeg",
-            "imgBack": "assets/photos/photo_00173_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00174",
-            "code": "ФОТО-00174",
-            "title": "Семейный фотоснимок № 174",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00174.jpeg",
-            "imgBack": "assets/photos/photo_00174_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00175",
-            "code": "ФОТО-00175",
-            "title": "Семейный фотоснимок № 175",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00175.jpeg",
-            "imgBack": "assets/photos/photo_00175_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00176",
-            "code": "ФОТО-00176",
-            "title": "Домнины: (слева направо) Вера Николаевна, Ксения Павловна и Александр Николаевич",
-            "year": "1976",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Домнины",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_000176.png",
-            "imgBack": "assets/photos/photo_00176_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Домнины: (слева направо) Вера Николаевна, Ксения Павловна и Александр Николаевич",
-            "personIds": []
-      },
-      {
-            "id": "ph_00177",
-            "code": "ФОТО-00177",
-            "title": "Семейный фотоснимок № 177",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00177.jpeg",
-            "imgBack": "assets/photos/photo_00177_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00178",
-            "code": "ФОТО-00178",
-            "title": "Щёлкова (Устинова) Прасковья Алексеевна",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлоковы / Устиновы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00178.jpeg",
-            "imgBack": "assets/photos/photo_00178_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлкова (Устинова) Прасковья Алексеевна",
-            "personIds": [
-                  "I501"
-            ]
-      },
-      {
-            "id": "ph_00179",
-            "code": "ФОТО-00179",
-            "title": "Семейный фотоснимок № 179",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00179.jpeg",
-            "imgBack": "assets/photos/photo_00179_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00180",
-            "code": "ФОТО-00180",
-            "title": "Семейный фотоснимок № 180",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00180.jpeg",
-            "imgBack": "assets/photos/photo_00180_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00181",
-            "code": "ФОТО-00181",
-            "title": "Щёлков Сергей Сергеевич",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлковы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00181_front.jpeg",
-            "imgBack": "assets/photos/photo_00181_back.jpeg",
-            "hasBack": true,
-            "transcript": "На память брату Юрию от Сергея.",
-            "desc": "Щёлков Сергей Сергеевич",
-            "personIds": [
-                  "I113",
-                  "I439",
-                  "I471"
-            ]
-      },
-      {
-            "id": "ph_00182",
-            "code": "ФОТО-00182",
-            "title": "Семейный фотоснимок № 182",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00182.jpeg",
-            "imgBack": "assets/photos/photo_00182_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00183",
-            "code": "ФОТО-00183",
-            "title": "Щёлков Сергей Иванович",
-            "year": "1959",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00183_front.jpeg",
-            "imgBack": "assets/photos/photo_00183_back.jpeg",
-            "hasBack": true,
-            "transcript": "На память! Брату Николаю от брата Сергея. В дни нашей службы. Г. Белогорск. Амурской обл. 16 декабря 1959 г.",
-            "desc": "Щёлков Сергей Иванович",
-            "personIds": [
-                  "I113",
-                  "I439",
-                  "I471"
-            ]
-      },
-      {
-            "id": "ph_00184",
-            "code": "ФОТО-00184",
-            "title": "Щёлков Игорь Николаевич",
-            "year": "1989",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Щёлковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00185_front.jpeg",
-            "imgBack": "assets/photos/photo_00185_back.jpeg",
-            "hasBack": true,
-            "transcript": "16.03.89 г ГДР",
-            "desc": "Щёлков Игорь Николаевич",
-            "personIds": [
-                  "I582"
-            ]
-      },
-      {
-            "id": "ph_00185",
-            "code": "ФОТО-00185",
-            "title": "Семейный фотоснимок № 185",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00185.jpeg",
-            "imgBack": "assets/photos/photo_00185_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00186",
-            "code": "ФОТО-00186",
-            "title": "Семейный фотоснимок № 186",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Семейный архив",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00186.jpeg",
-            "imgBack": "assets/photos/photo_00186_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Архивный семейный фотоснимок",
-            "personIds": []
-      },
-      {
-            "id": "ph_00187",
-            "code": "ФОТО-00187",
-            "title": "Щёлков Сергей Иванович с товарищами",
-            "year": "ок. 1966",
-            "place": "предположительно п.Малаховка",
-            "lineage": "Щёлоковы",
-            "cat": "life",
-            "imgFront": "assets/photos/photo_00187_front.jpeg",
-            "imgBack": "assets/photos/photo_00187_back.jpeg",
-            "hasBack": true,
-            "transcript": "После забега. Федору от Щелкова",
-            "desc": "Щёлков Сергей Иванович с товарищами",
-            "personIds": [
-                  "I113",
-                  "I439",
-                  "I471"
-            ]
-      },
-      {
-            "id": "ph_00188",
-            "code": "ФОТО-00188",
-            "title": "Щёлкова Евдокия Ивановна, Слепцовы: Мария Сергеевна (Щёлкова), Валентина Николаевна, Иван Николаевич, Александра Федоровна.",
-            "year": "Семейный архив",
-            "place": "Поволжье / Оренбуржье",
-            "lineage": "Слепцовы",
-            "cat": "portraits",
-            "imgFront": "assets/photos/photo_00189.jpeg",
-            "imgBack": "assets/photos/photo_00188_back.jpeg",
-            "hasBack": false,
-            "transcript": "",
-            "desc": "Щёлкова Евдокия Ивановна, Слепцовы: Мария Сергеевна (Щёлкова), Валентина Николаевна, Иван Николаевич, Александра Федоровна.",
-            "personIds": []
-      }
+  {
+    "id": "ph_00001",
+    "code": "ФОТО 00001",
+    "title": "Слепцов Иван Николаевич",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Слепцовы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00001.jpeg",
+    "imgBack": "assets/photos/photo_00001_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Слепцов Иван Николаевич",
+    "participants": "Слепцов Иван Николаевич",
+    "personIds": [
+      "I413"
+    ]
+  },
+  {
+    "id": "ph_00003",
+    "code": "ФОТО 00003",
+    "title": "Степанова Мария Алексеевна (слева) с подругами",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Алексеевы/ Степановы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00003.jpeg",
+    "imgBack": "assets/photos/photo_00003_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Степанова Мария Алексеевна (слева) с подругами",
+    "participants": "Степанова Мария Алексеевна (слева) с подругами",
+    "personIds": []
+  },
+  {
+    "id": "ph_00004",
+    "code": "ФОТО 00004",
+    "title": "Домнин Александр Николаевич и Ерёмкина (Домнина) Вера Николаевна",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Домнины/ Ерёмкины",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00004.jpeg",
+    "imgBack": "assets/photos/photo_00004_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Домнин Александр Николаевич и Еремкина (Домнина) Вера Николаевна",
+    "participants": "Домнин Александр Николаевич и Ерёмкина (Домнина) Вера Николаевна",
+    "personIds": [
+      "I482",
+      "I599",
+      "I613"
+    ]
+  },
+  {
+    "id": "ph_00006",
+    "code": "ФОТО 00006",
+    "title": "Щёлков Николай Иванович",
+    "year": "1963",
+    "place": "г.Куйбышев",
+    "lineage": "Щёлоковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00006_front.jpeg",
+    "imgBack": "assets/photos/photo_00006_back.jpeg",
+    "hasBack": true,
+    "transcript": "На память брату Сережи от брата Николая в дни нашей службы.",
+    "desc": "армейское фото",
+    "participants": "Щёлков Николай Иванович",
+    "personIds": [
+      "I368",
+      "I450",
+      "I457",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00007",
+    "code": "ФОТО 00007",
+    "title": "Степанова Мария Алексеевна (слева) с подругой",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Семёновы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00008.jpeg",
+    "imgBack": "assets/photos/photo_00008_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Степанова Мария Алексеевна (слева) с подругой",
+    "participants": "Степанова Мария Алексеевна (слева) с подругой",
+    "personIds": []
+  },
+  {
+    "id": "ph_00008",
+    "code": "ФОТО 00008",
+    "title": "Щелков Юрий Николаевич",
+    "year": "1966",
+    "place": "п.Ленинский",
+    "lineage": "Щёлоковы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00009.jpeg",
+    "imgBack": "assets/photos/photo_00009_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щелков Юрий Николаевич",
+    "participants": "Щелков Юрий Николаевич",
+    "personIds": [
+      "I543"
+    ]
+  },
+  {
+    "id": "ph_00009",
+    "code": "ФОТО 00009",
+    "title": "Зерновы: (слева направо) Михаил, Галина, Валентина",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Зерновы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00010.jpeg",
+    "imgBack": "assets/photos/photo_00010_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Зерновы Михаил, Галина, Валентина",
+    "participants": "Зерновы: (слева направо) Михаил, Галина, Валентина",
+    "personIds": [
+      "I370"
+    ]
+  },
+  {
+    "id": "ph_00010",
+    "code": "ФОТО 00010",
+    "title": "Крятова Антонина Егоровна, Щёлкова (Устинова) Прасковья Алексеевна, Крятова  (Устинова)  Анна Алексеевна",
+    "year": "Семейный архив",
+    "place": "п. Грязной",
+    "lineage": "Щёлковы/ Крятовы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00011.jpeg",
+    "imgBack": "assets/photos/photo_00011_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Крятова Антонина Егоровна, Щёлкова (Устинова) Прасковья Алексеевна, Крятова  (Устинова)  Анна Алексеевна",
+    "participants": "Крятова Антонина Егоровна, Щёлкова (Устинова) Прасковья Алексеевна, Крятова  (Устинова)  Анна Алексеевна",
+    "personIds": [
+      "I287",
+      "I293",
+      "I294",
+      "I298",
+      "I459",
+      "I491",
+      "I501",
+      "I598",
+      "I636",
+      "I638"
+    ]
+  },
+  {
+    "id": "ph_00011",
+    "code": "ФОТО 00011",
+    "title": "Щёлков Александр Иванович с армейскими товарищами",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлоковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00012_front.jpeg",
+    "imgBack": "assets/photos/photo_00012_back.jpeg",
+    "hasBack": true,
+    "transcript": "На память супруге Маше и сыну Владимиру от вашего Саши в дни службы в городе Приозерске-4. 12.04.1966 г.",
+    "desc": "Щёлков Александр Иванович с армейскими товарищами",
+    "participants": "Щёлков Александр Иванович с армейскими товарищами",
+    "personIds": [
+      "I368",
+      "I442",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00012",
+    "code": "ФОТО 00012",
+    "title": "Домнин Александр Николаевич",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Домнины",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00013.jpeg",
+    "imgBack": "assets/photos/photo_00013_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Домнин Александр Николаевич в армейской форме",
+    "participants": "Домнин Александр Николаевич в армейской форме",
+    "personIds": [
+      "I482"
+    ]
+  },
+  {
+    "id": "ph_00013",
+    "code": "ФОТО 00013",
+    "title": "Неверова Валентина с внучкой Дианой",
+    "year": "1983",
+    "place": "п. Первомайский",
+    "lineage": "Неверовы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00024.jpeg",
+    "imgBack": "assets/photos/photo_00024_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Неверова Валентина с внучкой Дианой",
+    "participants": "Неверова Валентина с внучкой Дианой",
+    "personIds": [
+      "I88"
+    ]
+  },
+  {
+    "id": "ph_00014",
+    "code": "ФОТО 00014",
+    "title": "Щёлков Николай Николаевич, Копылова Наталья Васильевна, Щёлков Юрий Николаевич, Щёлков Владимир Юрьевич, Щёлков Игорь Николаевич",
+    "year": "1983",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлоковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00015_front.jpeg",
+    "imgBack": "assets/photos/photo_00015_back.jpeg",
+    "hasBack": true,
+    "transcript": "1983 г, лето",
+    "desc": "семейное фото",
+    "participants": "Щёлков Николай Николаевич, Копылова Наталья Васильевна, Щёлков Юрий Николаевич, Щёлков Владимир Юрьевич, Щёлков Игорь Николаевич",
+    "personIds": [
+      "I450",
+      "I457",
+      "I474",
+      "I494",
+      "I536",
+      "I543",
+      "I582",
+      "I625"
+    ]
+  },
+  {
+    "id": "ph_00015",
+    "code": "ФОТО 00015",
+    "title": "Щелкова (Домнина) Надежда Николаевна",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлоковы / Домнины",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00016_front.jpeg",
+    "imgBack": "assets/photos/photo_00016_back.jpeg",
+    "hasBack": true,
+    "transcript": "23.10.77, 12,10 лет, 7 кл",
+    "desc": "Щелкова (Домнина) Надежда Николаевна",
+    "participants": "Щелкова (Домнина) Надежда Николаевна",
+    "personIds": [
+      "I200",
+      "I509"
+    ]
+  },
+  {
+    "id": "ph_00017",
+    "code": "ФОТО 00017",
+    "title": "Щёлкова Галина Ивановна с сыном Сергеем Сергеевичем",
+    "year": "04.04.1967",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлоковы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_000110_front.jpeg",
+    "imgBack": "assets/photos/photo_000110_back.jpeg",
+    "hasBack": true,
+    "transcript": "На память дедушке и бабушке от внука Сергея Сергеевича 4/IV-67 г.",
+    "desc": "Щёлкова Галина Ивановна с сыном Сергеем Сергеевичем",
+    "participants": "Щёлкова Галина Ивановна с сыном Сергеем Сергеевичем",
+    "personIds": [
+      "I368",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00018",
+    "code": "ФОТО 00018",
+    "title": "предположительно Аким Григорьевич Щёлоков",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлоковы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00018.jpeg",
+    "imgBack": "assets/photos/photo_00018_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "казак в военной форме",
+    "participants": "предположительно Аким Григорьевич Щёлоков",
+    "personIds": [
+      "I346"
+    ]
+  },
+  {
+    "id": "ph_00019",
+    "code": "ФОТО 00019",
+    "title": "Щёлкова (Банникова) Вера Григорьевна и Щёлков Сергей Иванович",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлоковы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00019.jpeg",
+    "imgBack": "assets/photos/photo_00019_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлкова (Банникова) Вера Григорьевна и Щёлков Сергей Иванович",
+    "participants": "Щёлкова (Банникова) Вера Григорьевна и Щёлков Сергей Иванович",
+    "personIds": [
+      "I113",
+      "I368",
+      "I439",
+      "I471",
+      "I489",
+      "I546",
+      "I575",
+      "I582",
+      "I597",
+      "I600"
+    ]
+  },
+  {
+    "id": "ph_00020",
+    "code": "ФОТО 00020",
+    "title": "Щёлков Владимир Юрьевич",
+    "year": "1983",
+    "place": "п. Первомайский",
+    "lineage": "Щёлоковы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00020.jpeg",
+    "imgBack": "assets/photos/photo_00020_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлков Владимир Юрьевич",
+    "participants": "Щёлков Владимир Юрьевич",
+    "personIds": [
+      "I474",
+      "I625"
+    ]
+  },
+  {
+    "id": "ph_00021",
+    "code": "ФОТО 00021",
+    "title": "Щёлков Юрий Николаевич",
+    "year": "1982",
+    "place": "п. Первомайский",
+    "lineage": "Щёлоковы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00021_front.jpeg",
+    "imgBack": "assets/photos/photo_00021_back.jpeg",
+    "hasBack": true,
+    "transcript": "Юра 17 лет",
+    "desc": "Щёлков Юрий Николаевич",
+    "participants": "Щёлков Юрий Николаевич",
+    "personIds": [
+      "I543"
+    ]
+  },
+  {
+    "id": "ph_00022",
+    "code": "ФОТО 00022",
+    "title": "Щёлков Сергей Иванович",
+    "year": "1959",
+    "place": "г. Белогорск",
+    "lineage": "Щёлоковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00022.jpeg",
+    "imgBack": "assets/photos/photo_00022_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлков Сергей Иванович в армейской форме",
+    "participants": "Щёлков Сергей Иванович",
+    "personIds": [
+      "I113",
+      "I368",
+      "I439",
+      "I471",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00023",
+    "code": "ФОТО 00023",
+    "title": "Суровикин Кузьма Иванович",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Суровикины",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00023.jpeg",
+    "imgBack": "assets/photos/photo_00023_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Суровикин Кузьма Иванович",
+    "participants": "Суровикин Кузьма Иванович",
+    "personIds": [
+      "I487",
+      "I554"
+    ]
+  },
+  {
+    "id": "ph_00025",
+    "code": "ФОТО 00025",
+    "title": "Щёлковы Сергей Иванович и Галина Ивановна (Кулебякина)",
+    "year": "1962",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлоковы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00027.jpeg",
+    "imgBack": "assets/photos/photo_00027_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлковы Сергей Иванович и Галина Ивановна (Кулебякина)",
+    "participants": "Щёлковы Сергей Иванович и Галина Ивановна (Кулебякина)",
+    "personIds": [
+      "I103",
+      "I113",
+      "I368",
+      "I439",
+      "I471",
+      "I480",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00026",
+    "code": "ФОТО 00026",
+    "title": "Щёлков Николай Иванович, Крятов Алексей, Щёлкова Прасковья Алексеевна, Щёлков Игорь, Щёлкова Лилия Павловна",
+    "year": "Семейный архив",
+    "place": "п. Ленинский",
+    "lineage": "Щёлоковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00028.jpeg",
+    "imgBack": "assets/photos/photo_00028_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлков Николай Иванович, Крятов Алексей, Щёлкова Прасковья Алексеевна, Щёлков Игорь, Щёлкова Лилия Павловна",
+    "participants": "Щёлков Николай Иванович, Крятов Алексей, Щёлкова Прасковья Алексеевна, Щёлков Игорь, Щёлкова Лилия Павловна",
+    "personIds": [
+      "I90",
+      "I104",
+      "I114",
+      "I350",
+      "I368",
+      "I385",
+      "I450",
+      "I457",
+      "I489",
+      "I546",
+      "I559",
+      "I582",
+      "I597",
+      "I604",
+      "I641"
+    ]
+  },
+  {
+    "id": "ph_00029",
+    "code": "ФОТО 00029",
+    "title": "Степанов Иван Егорович/ Щёлкова Надежда Николаевна и другие",
+    "year": "Семейный архив",
+    "place": "п.Ленинский",
+    "lineage": "Степановы/ Щёлоковы",
+    "cat": "places",
+    "imgFront": "assets/photos/photo_00030.jpeg",
+    "imgBack": "assets/photos/photo_00030_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Степанов Иван Егорович/ Щёлкова Надежда Николаевна и другие",
+    "participants": "Степанов Иван Егорович/ Щёлкова Надежда Николаевна и другие",
+    "personIds": [
+      "I368",
+      "I375",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00035",
+    "code": "ФОТО 00035",
+    "title": "Щёлоков Юрий Николаевич",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлоковы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00035.jpeg",
+    "imgBack": "assets/photos/photo_00035_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлоков Юрий Николаевич",
+    "participants": "Щёлоков Юрий Николаевич",
+    "personIds": []
+  },
+  {
+    "id": "ph_00036",
+    "code": "ФОТО 00036",
+    "title": "Неизвестные лица в военной форме",
+    "year": "1942-1944?",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Семейный архив",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00036.jpeg",
+    "imgBack": "assets/photos/photo_00036_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "трое мужчин в военной форме",
+    "participants": "Неизвестные лица в военной форме",
+    "personIds": []
+  },
+  {
+    "id": "ph_00038",
+    "code": "ФОТО 00038",
+    "title": "Щёлкова (Домнина) Надежда Николаевна с подругами",
+    "year": "1983",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлоковы",
+    "cat": "places",
+    "imgFront": "assets/photos/photo_00038.jpeg",
+    "imgBack": "assets/photos/photo_00038_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлкова (Домнина) Надежда Николаевна с подругами. Мое любимое фото в детстве!",
+    "participants": "Щёлкова (Домнина) Надежда Николаевна с подругами",
+    "personIds": [
+      "I200",
+      "I509"
+    ]
+  },
+  {
+    "id": "ph_00040",
+    "code": "ФОТО 00040",
+    "title": "Щёлков Юрий Николаевич",
+    "year": "1972",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00040.jpeg",
+    "imgBack": "assets/photos/photo_00040_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлков Юрий Николаевич",
+    "participants": "Щёлков Юрий Николаевич",
+    "personIds": [
+      "I543"
+    ]
+  },
+  {
+    "id": "ph_00041",
+    "code": "ФОТО 00041",
+    "title": "Устинов Алексей Иванович",
+    "year": "1908 г",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Устиновы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00041.jpeg",
+    "imgBack": "assets/photos/photo_00041_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Устинов Алексей Иванович с товарищами курсантами",
+    "participants": "Устинов Алексей Иванович",
+    "personIds": [
+      "I86",
+      "I285",
+      "I304",
+      "I309",
+      "I319",
+      "I330",
+      "I444",
+      "I518",
+      "I633"
+    ]
+  },
+  {
+    "id": "ph_00042",
+    "code": "ФОТО 00042",
+    "title": "Щёлков Владимир и Щёлков Николай",
+    "year": "1984 г",
+    "place": "п. Ленинский (детский сад)",
+    "lineage": "Щёлоковы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00042_front.jpeg",
+    "imgBack": "assets/photos/photo_00042_back.jpeg",
+    "hasBack": true,
+    "transcript": "4,5 года и 1 год 5 месяцев, 1984 г.",
+    "desc": "Щёлков Владимир Юрьевич и Щёлков Николай Николаевич",
+    "participants": "Щёлков Владимир Юрьевич и Щёлков Николай Николаевич",
+    "personIds": [
+      "I450",
+      "I457",
+      "I474",
+      "I625"
+    ]
+  },
+  {
+    "id": "ph_00044",
+    "code": "ФОТО 00044",
+    "title": "Щёлков Иван Сергеевич, Щёлков Николай Иванович, Щёлков Александр Иванович, Федотов Дмитрий Иванович, Щёлкова Праскья Алексеевна и другие",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлоковы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00098.jpeg",
+    "imgBack": "assets/photos/photo_00098_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "застолье",
+    "participants": "Щёлков Иван Сергеевич, Щёлков Николай Иванович, Щёлков Александр Иванович, Федотов Дмитрий Иванович, Щёлкова Праскья Алексеевна и другие",
+    "personIds": [
+      "I350",
+      "I368",
+      "I442",
+      "I450",
+      "I457",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00046",
+    "code": "ФОТО 00046",
+    "title": "Щёлков Фёдор Иванович",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлоковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00046.jpeg",
+    "imgBack": "assets/photos/photo_00046_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлков Фёдор - чемпион и рекордсмен области в толкании ядра.",
+    "participants": "Щёлков Фёдор Иванович",
+    "personIds": [
+      "I368",
+      "I489",
+      "I546",
+      "I578",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00047",
+    "code": "ФОТО 00047",
+    "title": "Щёлков Фёдор Иванович",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлоковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00047.jpeg",
+    "imgBack": "assets/photos/photo_00047_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "экипаж машины боевой. Командир танка - сержант Щёлков Фёдор",
+    "participants": "Щёлков Фёдор Иванович",
+    "personIds": [
+      "I368",
+      "I489",
+      "I546",
+      "I578",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00048",
+    "code": "ФОТО 00048",
+    "title": "Крятов Алексей Владимирович",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Крятовы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00048.jpeg",
+    "imgBack": "assets/photos/photo_00048_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Крятов Алексей Владимирович",
+    "participants": "Крятов Алексей Владимирович",
+    "personIds": [
+      "I604",
+      "I641"
+    ]
+  },
+  {
+    "id": "ph_00049",
+    "code": "ФОТО 00049",
+    "title": "Семья Щёлковых: Фёдор Иванович с супругой Верой Григорьевной и дочерью Ольгой, матерью Прасковьей Алексеевной и сестрой Любовью Ивановной",
+    "year": "1969 г.",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлоковы",
+    "cat": "places",
+    "imgFront": "assets/photos/photo_00049.jpeg",
+    "imgBack": "assets/photos/photo_00049_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Семья Щёлковых...",
+    "participants": "Щёлков Фёдор Иванович, Щёлкова Вера Григорьевна, Щёлкова Ольга, Щёлкова Прасковья Алексеевна, Щёлкова Любовь Ивановна",
+    "personIds": [
+      "I368",
+      "I489",
+      "I546",
+      "I564",
+      "I570",
+      "I578",
+      "I582",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00050",
+    "code": "ФОТО 00050",
+    "title": "Щёлков Николай Иванович, Щёлкова (Устинова) Прасковья Алексеевна, Щёлков Александр Иванович, Щёлкова (Семёнова) Лилия Павловна, Щёлкова Мария Кузьминична",
+    "year": "Семейный архив",
+    "place": "п.Ленинский, дом и двор Щёлковой Прасковьи Алексеевны",
+    "lineage": "Щёлоковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00050.jpeg",
+    "imgBack": "assets/photos/photo_00050_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлков Николай Иванович, Щёлкова (Устинова) Прасковья Алексеевна...",
+    "participants": "Щёлков Николай Иванович, Щёлкова (Устинова) Прасковья Алексеевна, Щёлков Александр Иванович, Щёлкова (Семёнова) Лилия Павловна, Щёлкова Мария Кузьминична",
+    "personIds": [
+      "I93",
+      "I242",
+      "I243",
+      "I245",
+      "I285",
+      "I291",
+      "I294",
+      "I296",
+      "I304",
+      "I309",
+      "I311",
+      "I313",
+      "I319",
+      "I321",
+      "I323",
+      "I324",
+      "I330",
+      "I350",
+      "I352",
+      "I354",
+      "I368",
+      "I434",
+      "I435",
+      "I442",
+      "I444",
+      "I450",
+      "I457",
+      "I483",
+      "I489",
+      "I501",
+      "I546",
+      "I549",
+      "I559",
+      "I597",
+      "I633"
+    ]
+  },
+  {
+    "id": "ph_00051",
+    "code": "ФОТО 00051",
+    "title": "Щёлков Иван Сергеевич, Крятова Антонина Егоровна, Крятов Алексей, Пивцов Виктор, Крятов Анатолий Егорович, Щёлков Сергей Иванович, Крятова Анна Алексеевна...",
+    "year": "Семейный архив",
+    "place": "п. Грязной",
+    "lineage": "Щёлоковы / Устиновы/ Крятовы/Толкачёвы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00051.jpeg",
+    "imgBack": "assets/photos/photo_00051_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "долгожданная встреча",
+    "participants": "Щёлков Иван Сергеевич, Крятова Антонина Егоровна, Крятов Алексей, Пивцов Виктор, Крятов Анатолий Егорович, Щёлков Сергей Иванович, Крятова Анна Алексеевна, Щёлков Николай Иванович, Щёлкова Прасковья Алексеевна, Щёлков Сергей, Щёлкова Галина Ивановна, Третьякова Лукерья Сысоевна",
+    "personIds": [
+      "I70",
+      "I90",
+      "I104",
+      "I113",
+      "I114",
+      "I349",
+      "I350",
+      "I368",
+      "I385",
+      "I416",
+      "I439",
+      "I445",
+      "I450",
+      "I457",
+      "I459",
+      "I471",
+      "I489",
+      "I491",
+      "I546",
+      "I597",
+      "I604",
+      "I636",
+      "I638",
+      "I640",
+      "I641"
+    ]
+  },
+  {
+    "id": "ph_00053",
+    "code": "ФОТО 00053",
+    "title": "Щёлков Сергей Иванович",
+    "year": "Семейный архив",
+    "place": "г. Белогорск",
+    "lineage": "Щёлоковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00053.jpeg",
+    "imgBack": "assets/photos/photo_00053_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "армейское фото",
+    "participants": "Щёлков Сергей Иванович",
+    "personIds": [
+      "I113",
+      "I368",
+      "I439",
+      "I471",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00056",
+    "code": "ФОТО 00056",
+    "title": "Семёнов Василий Семенович",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Семёновы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00056.jpeg",
+    "imgBack": "assets/photos/photo_00056_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Семёнов Василий Семенович",
+    "participants": "Семёнов Василий Семенович",
+    "personIds": [
+      "I243",
+      "I515"
+    ]
+  },
+  {
+    "id": "ph_00058",
+    "code": "ФОТО 00058",
+    "title": "Щёлков Сергей Иванович (стоит) и Щёлков Николай Иванович (сидит)",
+    "year": "1941",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлоковы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00058.jpeg",
+    "imgBack": "assets/photos/photo_00058_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлков Сергей Иванович (стоит) и Щёлков Николай Иванович (сидит)",
+    "participants": "Щёлков Сергей Иванович (стоит) и Щёлков Николай Иванович (сидит)",
+    "personIds": [
+      "I113",
+      "I368",
+      "I439",
+      "I450",
+      "I457",
+      "I471",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00059",
+    "code": "ФОТО 00059",
+    "title": "Щёлков Николай Иванович",
+    "year": "24.04.1960",
+    "place": "г. Куйбышев",
+    "lineage": "Щёлоковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00059_front.jpeg",
+    "imgBack": "assets/photos/photo_00059_back.jpeg",
+    "hasBack": true,
+    "transcript": "На память папи и мами от сына Коли в дни моей службы. Фотографировался любительским в детском садике на вокзале. 24.4-60",
+    "desc": "армейское фото",
+    "participants": "Щёлков Николай Иванович",
+    "personIds": [
+      "I368",
+      "I450",
+      "I457",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00060",
+    "code": "ФОТО 00060",
+    "title": "Щёлков Владимир Александрович",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлоковы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00060.jpeg",
+    "imgBack": "assets/photos/photo_00060_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлков Владимир Александрович",
+    "participants": "Щёлков Владимир Александрович",
+    "personIds": [
+      "I442",
+      "I474",
+      "I625"
+    ]
+  },
+  {
+    "id": "ph_00061",
+    "code": "ФОТО 00061",
+    "title": "Ерёмкин Иван Васильевич",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Ерёмкины",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00061.jpeg",
+    "imgBack": "assets/photos/photo_00061_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Ерёмкин Иван Васильевич на службе",
+    "participants": "Ерёмкин Иван Васильевич",
+    "personIds": [
+      "I497",
+      "I567"
+    ]
+  },
+  {
+    "id": "ph_00062",
+    "code": "ФОТО 00062",
+    "title": "Щёлкова Марина Александровна",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлоковы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00062.jpeg",
+    "imgBack": "assets/photos/photo_00062_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлкова Марина Александровна",
+    "participants": "Щёлкова Марина Александровна",
+    "personIds": [
+      "I430",
+      "I442"
+    ]
+  },
+  {
+    "id": "ph_00063",
+    "code": "ФОТО 00063",
+    "title": "Степанов Иван Егорович (первый слева)",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Степановы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00063.jpeg",
+    "imgBack": "assets/photos/photo_00063_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Степанов с товарищами",
+    "participants": "Степанов Иван Егорович",
+    "personIds": [
+      "I375"
+    ]
+  },
+  {
+    "id": "ph_00064",
+    "code": "ФОТО 00064",
+    "title": "Голубков Анатолий Георгиевич",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Голубковы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00064.jpeg",
+    "imgBack": "assets/photos/photo_00064_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Голубков Анатолий Георгиевич",
+    "participants": "Голубков Анатолий Георгиевич",
+    "personIds": [
+      "I418"
+    ]
+  },
+  {
+    "id": "ph_00065",
+    "code": "ФОТО 00065",
+    "title": "Щёлкова (Домнина) Надежда Николаевна",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлоковы / Домнины",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00065.jpeg",
+    "imgBack": "assets/photos/photo_00065_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлкова (Домнина) Надежда Николаевна",
+    "participants": "Щёлкова (Домнина) Надежда Николаевна",
+    "personIds": [
+      "I200",
+      "I509"
+    ]
+  },
+  {
+    "id": "ph_00066",
+    "code": "ФОТО 00066",
+    "title": "Щёлкова Лилия Павловна держит на руках Виталия Щёлкова, Крятова Антонина Егоровна, Щёлков Фёдор Иванович, Голубкова Анна Павловна, Щёлкова Мария Кузьминична, Щёлкова Вера Григорьевна. Дети: Крятова Елена Анатольевна, Щёлкова Марина Александровна, Голубков Вячеслав(?)",
+    "year": "Семейный архив",
+    "place": "п. Ленинский",
+    "lineage": "Щёлоковы /Семёновы/ Голубковы / Крятовы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00066.jpeg",
+    "imgBack": "assets/photos/photo_00066_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлкова Лилия Павловна держит на руках, Крятова Антонина Егоровна, Щёлков Фёдор Иванович, Голубкова Анна Павловна, Щёлкова Мария Кузьминична, Щёлкова Вера Григорьевна. Дети: Щёлкова Ольга Федоровна, Щёлкова Марина Александровна, Владимир Александрович Щёлков,",
+    "participants": "Щёлкова Лилия Павловна держит на руках, Крятова Антонина Егоровна, Щёлков Фёдор Иванович, Голубкова Анна Павловна, Щёлкова Мария Кузьминична, Щёлкова Вера Григорьевна. Дети: Щёлкова Ольга Федоровна, Щёлкова Марина Александровна, Владимир Александрович Щёлков,",
+    "personIds": [
+      "I185",
+      "I368",
+      "I369",
+      "I426",
+      "I430",
+      "I442",
+      "I459",
+      "I474",
+      "I489",
+      "I491",
+      "I493",
+      "I502",
+      "I531",
+      "I546",
+      "I549",
+      "I559",
+      "I564",
+      "I578",
+      "I582",
+      "I597",
+      "I625",
+      "I636",
+      "I638",
+      "I643",
+      "I644"
+    ]
+  },
+  {
+    "id": "ph_00067",
+    "code": "ФОТО 00067",
+    "title": "Щелкова (Семенова) Лилия Павловна с сестрой Голубковой (Семеновой) Анной Павловной",
+    "year": "Семейный архив",
+    "place": "п. Ленинский",
+    "lineage": "Щёлоковы /Семёновы/ Голубковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00067.jpeg",
+    "imgBack": "assets/photos/photo_00067_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щелкова (Семенова) Лилия Павловна с сестрой Голубковой (Семеновой) Анной Павловной",
+    "participants": "Щелкова (Семенова) Лилия Павловна с сестрой Голубковой (Семеновой) Анной Павловной",
+    "personIds": [
+      "I243",
+      "I434",
+      "I559"
+    ]
+  },
+  {
+    "id": "ph_00070",
+    "code": "ФОТО 00070",
+    "title": "Дом Семёновых в д. Малаховке (не сохранился)",
+    "year": "Семейный архив",
+    "place": "д. Малаховка",
+    "lineage": "Семёновы",
+    "cat": "places",
+    "imgFront": "assets/photos/photo_00070.jpeg",
+    "imgBack": "assets/photos/photo_00070_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "дом Семёновых в д. Малаховке",
+    "participants": "дом Семёновых в д. Малаховке",
+    "personIds": [
+      "I243"
+    ]
+  },
+  {
+    "id": "ph_00071",
+    "code": "ФОТО 00071",
+    "title": "Щёлкова (Домнина) Надежда Николаевна с сыном на руках",
+    "year": "Семейный архив",
+    "place": "п. Первомайский",
+    "lineage": "Щёлкова/ Домнины",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00071.jpeg",
+    "imgBack": "assets/photos/photo_00071_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлкова (Домнина) Надежда Николаевна с сыном (Владимир Юрьевич Щёлков) на руках",
+    "participants": "Щёлкова (Домнина) Надежда Николаевна с сыном на руках",
+    "personIds": [
+      "I200",
+      "I509"
+    ]
+  },
+  {
+    "id": "ph_00072",
+    "code": "ФОТО 00072",
+    "title": "Суровикина Нина с внуками Еремкиной Ниной и Суровикиным Евгением",
+    "year": "Семейный архив",
+    "place": "п. Ленинский",
+    "lineage": "Суровикины/ Еремкины / Шкитовы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00072.jpeg",
+    "imgBack": "assets/photos/photo_00072_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Суровикина Нина с внуками Еремкиной Ниной и Суровикиным Евгением",
+    "participants": "Суровикина Нина с внуками Еремкиной Ниной и Суровикиным Евгением",
+    "personIds": [
+      "I252",
+      "I432"
+    ]
+  },
+  {
+    "id": "ph_00073",
+    "code": "ФОТО 00073",
+    "title": "п. Ленинский",
+    "year": "1965-1967",
+    "place": "п. Ленинский",
+    "lineage": "Семейный архив",
+    "cat": "places",
+    "imgFront": "assets/photos/photo_00073.jpeg",
+    "imgBack": "assets/photos/photo_00073_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "п. Ленинский",
+    "participants": "",
+    "personIds": []
+  },
+  {
+    "id": "ph_00075",
+    "code": "ФОТО 00075",
+    "title": "Щёлкова (Устинова) Прасковья Алексеевна и Щёлкова (Семенова) Лилия Павловна",
+    "year": "Семейный архив",
+    "place": "п. Ленинский",
+    "lineage": "Щёлковы / Устиновы / Семеновы",
+    "cat": "places",
+    "imgFront": "assets/photos/photo_00075.jpeg",
+    "imgBack": "assets/photos/photo_00075_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлкова (Устинова) Прасковья Алексеевна и Щёлкова (Семенова) Лилия Павловна",
+    "participants": "Щёлкова (Устинова) Прасковья Алексеевна и Щёлкова (Семенова) Лилия Павловна",
+    "personIds": [
+      "I243",
+      "I294",
+      "I311",
+      "I434",
+      "I501",
+      "I559"
+    ]
+  },
+  {
+    "id": "ph_00076",
+    "code": "ФОТО 00076",
+    "title": "Семенова (Алексеева) Матрена Иоакимовна",
+    "year": "1934",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Семёновы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00076.jpeg",
+    "imgBack": "assets/photos/photo_00076_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Семенова (Алексеева) Матрена Иоакимовна",
+    "participants": "Семенова (Алексеева) Матрена Иоакимовна",
+    "personIds": [
+      "I243",
+      "I455",
+      "I544"
+    ]
+  },
+  {
+    "id": "ph_00077",
+    "code": "ФОТО 00077",
+    "title": "п. Ленинский",
+    "year": "1980-е",
+    "place": "п. Ленинский",
+    "lineage": "Семейный архив",
+    "cat": "places",
+    "imgFront": "assets/photos/photo_00077.jpeg",
+    "imgBack": "assets/photos/photo_00077_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "п. Ленинский",
+    "participants": "",
+    "personIds": []
+  },
+  {
+    "id": "ph_00078",
+    "code": "ФОТО 00078",
+    "title": "Суровикина Нина и Ляшева (Суровикина) Лидия Александровна",
+    "year": "Семейный архив",
+    "place": "п. Пономарево",
+    "lineage": "Суровикины / Ляшевы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00078.jpeg",
+    "imgBack": "assets/photos/photo_00078_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Суровикина Нина и Ляшева Лидия Александровна",
+    "participants": "Суровикина Нина и Ляшева Лидия Александровна",
+    "personIds": [
+      "I252",
+      "I262",
+      "I263",
+      "I432",
+      "I579",
+      "I617"
+    ]
+  },
+  {
+    "id": "ph_00079",
+    "code": "ФОТО 00079",
+    "title": "Щёлков Александр Иванович",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Семейный архив",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00079.jpeg",
+    "imgBack": "assets/photos/photo_00079_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлков Александр Иванович",
+    "participants": "Щёлков Александр Иванович",
+    "personIds": [
+      "I368",
+      "I442",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00080",
+    "code": "ФОТО 00080",
+    "title": "Семейное фото у отчего дома. Щёлков Федор Иванович, Щёлкова Вера Григорьевна, Щёлкова Ольга, Щёлкова Прасковья Алексеевна, Щёлков Сергей Иванович, Щёлков Сергей, Щёлков Юрий, Щёлков Иван Сергеевич",
+    "year": "Семейный архив",
+    "place": "п. Ленинский",
+    "lineage": "Щёлоковы",
+    "cat": "places",
+    "imgFront": "assets/photos/photo_00080.jpeg",
+    "imgBack": "assets/photos/photo_00080_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "семейное фото у отчего дома",
+    "participants": "Щёлков Федор Иванович, Щёлкова Вера Григорьевна, Щёлкова Ольга, Щёлкова Прасковья Алексеевна, Щёлков Сергей Иванович, Щёлков Сергей, Щёлков Юрий, Щёлков Иван Сергеевич",
+    "personIds": [
+      "I113",
+      "I368",
+      "I439",
+      "I471",
+      "I489",
+      "I543",
+      "I546",
+      "I564",
+      "I578",
+      "I582",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00081",
+    "code": "ФОТО 00081",
+    "title": "Щёлковы: Сергей Иванович с сыном Сергеем, Николай Иванович с сыновьями: Игорем и Юрием",
+    "year": "Семейный архив",
+    "place": "п. Ленинский",
+    "lineage": "Щёлоковы",
+    "cat": "places",
+    "imgFront": "assets/photos/photo_00081.jpeg",
+    "imgBack": "assets/photos/photo_00081_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлковы: Сергей Иванович с сыном Сергеем, Николай Иванович с сыновьями: Игорем и Юрием",
+    "participants": "Щёлковы: Сергей Иванович с сыном Сергеем, Николай Иванович с сыновьями: Игорем и Юрием",
+    "personIds": [
+      "I113",
+      "I368",
+      "I439",
+      "I450",
+      "I457",
+      "I471",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00083",
+    "code": "ФОТО 00083",
+    "title": "Копылова (Щёлкова) Любовь Ивановна",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлоковы / Копыловы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00083.jpeg",
+    "imgBack": "assets/photos/photo_00083_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Копылова (Щёлкова) Любовь Ивановна",
+    "participants": "Копылова (Щёлкова) Любовь Ивановна",
+    "personIds": [
+      "I368",
+      "I489",
+      "I546",
+      "I570",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00085",
+    "code": "ФОТО 00085",
+    "title": "Щёлковы: Николай Иванович, Иван Сергеевич, Александр Иванович с дочерью Мариной",
+    "year": "Семейный архив",
+    "place": "п. Ленинский",
+    "lineage": "Щёлоковы",
+    "cat": "places",
+    "imgFront": "assets/photos/photo_00085.jpeg",
+    "imgBack": "assets/photos/photo_00085_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлковы: Николай Иванович, Иван Сергеевич, Александр Иванович с дочерью Мариной",
+    "participants": "Щёлковы: Николай Иванович, Иван Сергеевич, Александр Иванович с дочерью Мариной",
+    "personIds": [
+      "I368",
+      "I442",
+      "I450",
+      "I457",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00088",
+    "code": "ФОТО 00088",
+    "title": "Щёлков Николай Иванович",
+    "year": "Семейный архив",
+    "place": "г. Куйбышев",
+    "lineage": "Щёлоковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00088.jpeg",
+    "imgBack": "assets/photos/photo_00088_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлков Николай Иванович",
+    "participants": "Щёлков Николай Иванович",
+    "personIds": [
+      "I368",
+      "I450",
+      "I457",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00089",
+    "code": "ФОТО 00089",
+    "title": "Щёлковы Николай Иванович и Лилия Павловна (Семенова)",
+    "year": "Семейный архив",
+    "place": "п. Ленинский",
+    "lineage": "Щёлоковы / Семеновы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00089.jpeg",
+    "imgBack": "assets/photos/photo_00089_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлковы Николай Иванович и Лилия Павловна (Семенова)",
+    "participants": "Щёлковы Николай Иванович и Лилия Павловна (Семенова)",
+    "personIds": [
+      "I242",
+      "I243",
+      "I354",
+      "I368",
+      "I434",
+      "I450",
+      "I457",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00092",
+    "code": "ФОТО 00092",
+    "title": "Копылова (Щёлкова) Любовь Ивановна и Щёлков Сергей Иванович",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Копыловы / Щёлковы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00092.jpeg",
+    "imgBack": "assets/photos/photo_00092_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Копылова (Щёлкова) Любовь Ивановна и Щёлков Сергей Иванович",
+    "participants": "Копылова (Щёлкова) Любовь Ивановна и Щёлков Сергей Иванович",
+    "personIds": [
+      "I113",
+      "I368",
+      "I439",
+      "I471",
+      "I489",
+      "I546",
+      "I570",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00093",
+    "code": "ФОТО 00093",
+    "title": "Крятовы: Анатолий Егорович, Анна Алексеевна (Устинова), Антонина Егоровна",
+    "year": "Семейный архив",
+    "place": "п. Ленинский",
+    "lineage": "Крятовы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00093.jpeg",
+    "imgBack": "assets/photos/photo_00093_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Крятовы: Анатолий Егорович, Анна Алексеевна (Устинова), Антонина Егоровна",
+    "participants": "Крятовы: Анатолий Егорович, Анна Алексеевна (Устинова), Антонина Егоровна",
+    "personIds": [
+      "I287",
+      "I293",
+      "I298",
+      "I445",
+      "I491",
+      "I598",
+      "I636",
+      "I640"
+    ]
+  },
+  {
+    "id": "ph_00094",
+    "code": "ФОТО 00094",
+    "title": "Колхозники",
+    "year": "Семейный архив",
+    "place": "п. Ленинский",
+    "lineage": "Щёлоковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00094.jpeg",
+    "imgBack": "assets/photos/photo_00094_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлковы: Иван Сергеевич, Николай Иванович, Фёдор Иванович и другие",
+    "participants": "Щёлковы: Иван Сергеевич, Николай Иванович, Фёдор Иванович и другие",
+    "personIds": [
+      "I368",
+      "I450",
+      "I457",
+      "I489",
+      "I546",
+      "I578",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00096",
+    "code": "ФОТО 00096",
+    "title": "Слева направо: Щелков Сергей, Чичкин Владимир, Щелков Игорь, Щелкова Марина, Щелков Юрий",
+    "year": "Семейный архив",
+    "place": "п. Ленинский",
+    "lineage": "Щёлоковы",
+    "cat": "places",
+    "imgFront": "assets/photos/photo_00097.jpeg",
+    "imgBack": "assets/photos/photo_00097_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щелков Сергей Сергеевич, Чичкин Владимир, Щелков Игорь Николаевич, Щелкова Марина Александровна, Щелков Юрий Николаевич",
+    "participants": "Щелков Сергей Сергеевич, Чичкин Владимир, Щелков Игорь Николаевич, Щелкова Марина Александровна, Щелков Юрий Николаевич",
+    "personIds": [
+      "I113",
+      "I430",
+      "I439",
+      "I442",
+      "I471",
+      "I474",
+      "I543",
+      "I582",
+      "I625"
+    ]
+  },
+  {
+    "id": "ph_00099",
+    "code": "ФОТО 00099",
+    "title": "Слева направо: Щелков Николай, Щелков Иван Сергеевич, Щелков Александр, Щелкова Прасковья Алексеевна, сидят: Щелкова Лилия,   Морковцев Владимир Константинович, Щелкова Марина, Морковцева Валентина, на руках Морковцев Сергей",
+    "year": "Семейный архив",
+    "place": "п. Ленинский",
+    "lineage": "Щёлковы / Морковцевы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00099.jpeg",
+    "imgBack": "assets/photos/photo_00099_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Слева направо: Щелков Николай, Щелков Иван Сергеевич, Щелков Александр, Щелкова Прасковья Алексеевна, сидят: Щелкова Лилия,   Морковцев Владимир Константинович, Щелкова Марина, Морковцева Валентина, на руках Морковцев Сергей",
+    "participants": "Слева направо: Щелков Николай Иванович, Щелков Иван Сергеевич, Щелков Александр Иванович, Щелкова Прасковья Алексеевна, сидят: Щелкова Лилия Павловна,   Морковцев Владимир Константинович, Щелкова Марина Александровна, Морковцева Валентина Николаевна, на руках Морковцев Сергей",
+    "personIds": [
+      "I113",
+      "I350",
+      "I368",
+      "I430",
+      "I439",
+      "I442",
+      "I450",
+      "I457",
+      "I471",
+      "I474",
+      "I489",
+      "I546",
+      "I559",
+      "I597",
+      "I625"
+    ]
+  },
+  {
+    "id": "ph_00100",
+    "code": "ФОТО 00100",
+    "title": "Слева направо: [1] Василий Васильевич Расстрыгин, [2] Андрей.Н. Коноваленко (?),[3] Андрей Григорьевич Чернов,  [4] Яков Морковцев, [5] Григорий Зверев; [6] Григорий Васильевич Тюляев - полный кавалер ордена Славы, [7] Николай Филиппович Карцев, [8] Ольга Павловна Карцева; [10] Рудаков Сергей, [13] Кулаков Александр Иванович. [9, 11,12?]",
+    "year": "Семейный архив",
+    "place": "п. Ленинский",
+    "lineage": "Семейный архив",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00101.jpeg",
+    "imgBack": "assets/photos/photo_00101_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Слева направо: [1] Василий Васильевич Расстрыгин, [2] Андрей.Н. Коноваленко (?),[3] Андрей Григорьевич Чернов,  [4] Яков Морковцев, [5] Григорий Зверев; [6] Григорий Васильевич Тюляев - полный кавалер ордена Славы, [7] Николай Филиппович Карцев, [8] Ольга Павловна Карцева; [10] Рудаков Сергей, [13] Кулаков Александр Иванович. [9, 11,12?]",
+    "participants": "Слева направо: [1] Василий Васильевич Расстрыгин, [2] Андрей.Н. Коноваленко (?),[3] Андрей Григорьевич Чернов,  [4] Яков Морковцев, [5] Григорий Зверев; [6] Григорий Васильевич Тюляев - полный кавалер ордена Славы, [7] Николай Филиппович Карцев, [8] Ольга Павловна Карцева; [10] Рудаков Сергей, [13] Кулаков Александр Иванович. [9, 11,12?]",
+    "personIds": [
+      "I423"
+    ]
+  },
+  {
+    "id": "ph_00103",
+    "code": "ФОТО 00103",
+    "title": "Щёлков Сергей Сергеевич и Слепцов Иван Николаевич",
+    "year": "1939",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлковы / Слепцовы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00103.jpeg",
+    "imgBack": "assets/photos/photo_00103_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлков Сергей Сергеевич и Слепцов Иван Николаевич",
+    "participants": "Щёлков Сергей Сергеевич и Слепцов Иван Николаевич",
+    "personIds": [
+      "I113",
+      "I368",
+      "I395",
+      "I413",
+      "I439",
+      "I471",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00106",
+    "code": "ФОТО 00106",
+    "title": "Суровикина Нина с внуками Федором и Ларисой (Шкитовы)",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Семейный архив",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00106.jpeg",
+    "imgBack": "assets/photos/photo_00106_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Суровикина Нина с внуками Федором и Ларисой (Шкитовы)",
+    "participants": "Суровикина Нина с внуками Федором и Ларисой (Шкитовы)",
+    "personIds": [
+      "I118",
+      "I252",
+      "I339",
+      "I432"
+    ]
+  },
+  {
+    "id": "ph_00107",
+    "code": "ФОТО 00107",
+    "title": "Голубкова (Семенова) Анна Павловна",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Голубковы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00107.jpeg",
+    "imgBack": "assets/photos/photo_00107_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Голубкова (Семенова) Анна Павловна",
+    "participants": "Голубкова (Семенова) Анна Павловна",
+    "personIds": [
+      "I243",
+      "I351",
+      "I417",
+      "I588"
+    ]
+  },
+  {
+    "id": "ph_00108",
+    "code": "ФОТО 00108",
+    "title": "Щёлковы: Николай Иванович, Прасковья Алексеевна, Мария Кузьминична, Александр Иванович, Лилия Павловна",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Семейный архив",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00108.jpeg",
+    "imgBack": "assets/photos/photo_00108_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлковы: Николай Иванович, Прасковья Алексеевна, Мария Кузьминична, Александр Иванович, Лилия Павловна",
+    "participants": "Щёлковы: Николай Иванович, Прасковья Алексеевна, Мария Кузьминична, Александр Иванович, Лилия Павловна",
+    "personIds": [
+      "I350",
+      "I368",
+      "I442",
+      "I450",
+      "I457",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00109",
+    "code": "ФОТО 00109",
+    "title": "Семенов Павел Васильевич",
+    "year": "1945",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Семеновы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00109.jpeg",
+    "imgBack": "assets/photos/photo_00109_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Семенов Павел Васильевич",
+    "participants": "Семенов Павел Васильевич",
+    "personIds": [
+      "I243",
+      "I581"
+    ]
+  },
+  {
+    "id": "ph_00111",
+    "code": "ФОТО 00111",
+    "title": "Щелкова Надежда Николаевна",
+    "year": "1981",
+    "place": "п. Ленинский",
+    "lineage": "Щёлковы/ Домнины",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00111_front.jpeg",
+    "imgBack": "assets/photos/photo_000111_back.jpeg",
+    "hasBack": true,
+    "transcript": "На память Вале от Нади. Вспомни иногда, чем никогда. В дни нашей переписке февраль 1981 год 16 лет.",
+    "desc": "Щелкова Надежда Николаевна",
+    "participants": "Щелкова Надежда Николаевна",
+    "personIds": []
+  },
+  {
+    "id": "ph_00114",
+    "code": "ФОТО 00114",
+    "title": "Щёлков Сергей Иванович",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00114.jpeg",
+    "imgBack": "assets/photos/photo_00114_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлков Сергей Иванович",
+    "participants": "",
+    "personIds": [
+      "I113",
+      "I368",
+      "I439",
+      "I471",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00115",
+    "code": "ФОТО 00115",
+    "title": "Степанова Мария Алексеевна, Степанов Иван Егорович и другие",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Степановы/  Алексеевы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00117.jpeg",
+    "imgBack": "assets/photos/photo_00117_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Степанова Мария Алексеевна, Степанов Иван Егорович и другие",
+    "participants": "Степанова Мария Алексеевна, Степанов Иван Егорович и другие",
+    "personIds": [
+      "I375"
+    ]
+  },
+  {
+    "id": "ph_00119",
+    "code": "ФОТО 00119",
+    "title": "Устинов Алексей Иванович в форме юнкера",
+    "year": "1906",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Устиновы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00119.jpeg",
+    "imgBack": "assets/photos/photo_00119_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Устинов Алексей Иванович в форме юнкера",
+    "participants": "Устинов Алексей Иванович в форме юнкера",
+    "personIds": [
+      "I86",
+      "I285",
+      "I304",
+      "I309",
+      "I319",
+      "I330",
+      "I444",
+      "I518",
+      "I633"
+    ]
+  },
+  {
+    "id": "ph_00120",
+    "code": "ФОТО 00120",
+    "title": "Кулаков Александр Иванович, Пысларь Вера Григорьевна, Щёлкова (Копылова) Любовь Ивановна и другие",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлковы/ Копыловы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00120.jpeg",
+    "imgBack": "assets/photos/photo_00120_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Кулаков Александр Иванович, Пысларь Вера Григорьевна, Щёлкова (Копылова) Любовь Ивановна и другие",
+    "participants": "Кулаков Александр Иванович, Пысларь Вера Григорьевна, Щёлкова (Копылова) Любовь Ивановна и другие",
+    "personIds": [
+      "I368",
+      "I442",
+      "I489",
+      "I546",
+      "I570",
+      "I582",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00123",
+    "code": "ФОТО 00123",
+    "title": "Щёлков Фёдор Иванович",
+    "year": "1964",
+    "place": "г.Таллин",
+    "lineage": "Щёлковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00123.jpeg",
+    "imgBack": "assets/photos/photo_00123_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлков Фёдор Иванович",
+    "participants": "Щёлков Фёдор Иванович",
+    "personIds": [
+      "I368",
+      "I489",
+      "I546",
+      "I578",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00124",
+    "code": "ФОТО 00124",
+    "title": "Крятова Антонина Егоровна",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Крятовы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00124.jpeg",
+    "imgBack": "assets/photos/photo_00124_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Крятова Антонина Егоровна",
+    "participants": "Крятова Антонина Егоровна",
+    "personIds": [
+      "I459",
+      "I491",
+      "I636",
+      "I638"
+    ]
+  },
+  {
+    "id": "ph_00125",
+    "code": "ФОТО 00125",
+    "title": "Щёлковы: Юрий Николаевич, Надежда Николаевна, Владимир Юрьевич",
+    "year": "1983",
+    "place": "п. Ленинский",
+    "lineage": "Щёлковы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00125.jpeg",
+    "imgBack": "assets/photos/photo_00125_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлковы: Юрий Николаевич, Надежда Николаевна, Владимир Юрьевич",
+    "participants": "Щёлковы: Юрий Николаевич, Надежда Николаевна, Владимир Юрьевич",
+    "personIds": [
+      "I474",
+      "I543",
+      "I625"
+    ]
+  },
+  {
+    "id": "ph_00126",
+    "code": "ФОТО 00126",
+    "title": "Щёлковы: Владимир Юрьевич и Наталья Юрьевна",
+    "year": "1990",
+    "place": "п. Первомайский",
+    "lineage": "Щёлковы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00127.jpeg",
+    "imgBack": "assets/photos/photo_00127_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлковы: Владимир Юрьевич и Наталья Юрьевна",
+    "participants": "Щёлковы: Владимир Юрьевич и Наталья Юрьевна",
+    "personIds": [
+      "I474",
+      "I625"
+    ]
+  },
+  {
+    "id": "ph_00127",
+    "code": "ФОТО 00127",
+    "title": "Щелков Иван Сергеевич и Николай Иванович",
+    "year": "Семейный архив",
+    "place": "п. Ленинский",
+    "lineage": "Щёлковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00134.jpeg",
+    "imgBack": "assets/photos/photo_00134_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щелков Иван Сергеевич и Николай Иванович",
+    "participants": "Щелков Иван Сергеевич и Николай Иванович",
+    "personIds": [
+      "I368",
+      "I450",
+      "I457",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00137",
+    "code": "ФОТО 00137",
+    "title": "Щёлков Сергей Иванович",
+    "year": "1958",
+    "place": "г.Белогорск",
+    "lineage": "Щёлковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00137_front.jpeg",
+    "imgBack": "assets/photos/photo_00137_back.jpeg",
+    "hasBack": true,
+    "transcript": "На память брату Саше от брата Сергея. 22.1.58. г. Белогорск",
+    "desc": "Щёлков Сергей Иванович",
+    "participants": "Щёлков Сергей Иванович",
+    "personIds": [
+      "I113",
+      "I368",
+      "I439",
+      "I471",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00138",
+    "code": "ФОТО 00138",
+    "title": "Щёлковы Сергей Иванович и Галина Ивановна (Кулебякина)",
+    "year": "1962",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлковы/ Кулебякины",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00138_front.jpeg",
+    "imgBack": "assets/photos/photo_00138_back.jpeg",
+    "hasBack": true,
+    "transcript": "4/VIII-62. На память родителям в день свадьбы от Гали и Сергея.",
+    "desc": "Щёлковы Сергей Иванович и Галина Ивановна (Кулебякина)",
+    "participants": "Щёлковы Сергей Иванович и Галина Ивановна (Кулебякина)",
+    "personIds": [
+      "I103",
+      "I113",
+      "I368",
+      "I439",
+      "I471",
+      "I480",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00139",
+    "code": "ФОТО 00139",
+    "title": "Домнины: Николай Петрович и Мария Кузьминична (Суровикина)",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Домнины / Суровикины",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00139.jpeg",
+    "imgBack": "assets/photos/photo_00139_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Домнины: Николай Петрович и Мария Кузьминична (Суровикина)",
+    "participants": "Домнины: Николай Петрович и Мария Кузьминична (Суровикина)",
+    "personIds": [
+      "I140",
+      "I194",
+      "I248",
+      "I266",
+      "I336",
+      "I340",
+      "I429",
+      "I433",
+      "I565",
+      "I618",
+      "I620"
+    ]
+  },
+  {
+    "id": "ph_00140",
+    "code": "ФОТО 00140",
+    "title": "Щёлковы: Николай Иванович и Прасковья Алексеевна (Устинова), рядом Александр Иванович",
+    "year": "Семейный архив",
+    "place": "п. Ленинский",
+    "lineage": "Щёлковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00140.jpeg",
+    "imgBack": "assets/photos/photo_00140_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлковы: Николай Иванович и Прасковья Алексеевна, рядом Александр Иванович",
+    "participants": "Щёлковы: Николай Иванович и Прасковья Алексеевна, рядом Александр Иванович",
+    "personIds": [
+      "I93",
+      "I285",
+      "I294",
+      "I304",
+      "I309",
+      "I313",
+      "I319",
+      "I321",
+      "I330",
+      "I350",
+      "I368",
+      "I435",
+      "I442",
+      "I444",
+      "I450",
+      "I457",
+      "I483",
+      "I489",
+      "I501",
+      "I546",
+      "I597",
+      "I633"
+    ]
+  },
+  {
+    "id": "ph_00141",
+    "code": "ФОТО 00141",
+    "title": "п. Ленинский",
+    "year": "1965",
+    "place": "п. Ленинский",
+    "lineage": "Семейный архив",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00141.jpeg",
+    "imgBack": "assets/photos/photo_00141_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "п. Ленинский",
+    "participants": "п. Ленинский",
+    "personIds": []
+  },
+  {
+    "id": "ph_00142",
+    "code": "ФОТО 00142",
+    "title": "Щелковы Николай Николаевич и Владимир Юрьевич",
+    "year": "1985",
+    "place": "п. Ленинский",
+    "lineage": "Щёлковы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00142.jpeg",
+    "imgBack": "assets/photos/photo_00142_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щелковы Николай Николаевич и Владимир Юрьевич",
+    "participants": "Щелковы Николай Николаевич и Владимир Юрьевич",
+    "personIds": [
+      "I450",
+      "I457",
+      "I474",
+      "I625"
+    ]
+  },
+  {
+    "id": "ph_00143",
+    "code": "ФОТО 00143",
+    "title": "Слева направо: Крятова Антонина Егоровна, Щёлкова Прасковья Алексеевна, Щёлкова Лилия Павловна, Крятова Анна Алексеевна",
+    "year": "Семейный архив",
+    "place": "п. Ленинский",
+    "lineage": "Щёлковы/ Крятовы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00148.jpeg",
+    "imgBack": "assets/photos/photo_00148_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Слева направо: Крятова Антонина Егоровна, Щёлкова Прасковья Алексеевна, Щёлкова Лилия Павловна, Крятова Анна Алексеевна",
+    "participants": "Слева направо: Крятова Антонина Егоровна, Щёлкова Прасковья Алексеевна, Щёлкова Лилия Павловна, Крятова Анна Алексеевна",
+    "personIds": [
+      "I459",
+      "I491",
+      "I559",
+      "I636",
+      "I638"
+    ]
+  },
+  {
+    "id": "ph_00150",
+    "code": "ФОТО 00150",
+    "title": "Щёлковы Александр Иванович Лилия Павловна (Семенова) и Марина Александровна",
+    "year": "Семейный архив",
+    "place": "п. Ленинский",
+    "lineage": "Щёлковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00150.jpeg",
+    "imgBack": "assets/photos/photo_00150_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлковы Александр Иванович Лилия Павловна (Семенова) и Марина Александровна",
+    "participants": "Щёлковы Александр Иванович Лилия Павловна (Семенова) и Марина Александровна",
+    "personIds": [
+      "I243",
+      "I245",
+      "I368",
+      "I434",
+      "I442",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00152",
+    "code": "ФОТО 00152",
+    "title": "Щелков Иван Иванович",
+    "year": "1971",
+    "place": "г.Каменка",
+    "lineage": "Щёлковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00152_front.jpeg",
+    "imgBack": "assets/photos/photo_00152_back.jpeg",
+    "hasBack": true,
+    "transcript": "На долгую, добрую память папе и маме от сына Ивана 10 февраля 1971 года г. Каменка",
+    "desc": "Щелков Иван Иванович",
+    "participants": "Щелков Иван Иванович",
+    "personIds": [
+      "I368",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00155",
+    "code": "ФОТО 00155",
+    "title": "Слепцов Иван Николаевич",
+    "year": "1958",
+    "place": "п. Ленинский",
+    "lineage": "Слепцовы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00155_front.jpeg",
+    "imgBack": "assets/photos/photo_00155_back.jpeg",
+    "hasBack": true,
+    "transcript": "На долгую память брату сережы от брата Вани 25 августа - 58 г.",
+    "desc": "Слепцов Иван Николаевич",
+    "participants": "Слепцов Иван Николаевич",
+    "personIds": [
+      "I413"
+    ]
+  },
+  {
+    "id": "ph_00157",
+    "code": "ФОТО 00157",
+    "title": "Щёлкова (Устинова) Прасковья Алексеевна с внуками: Игорем и Мариной",
+    "year": "Семейный архив",
+    "place": "п. Ленинский",
+    "lineage": "Щёлковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00157.jpeg",
+    "imgBack": "assets/photos/photo_00157_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлкова Прасковья Алексеевна с внуками: Игорем и Мариной",
+    "participants": "Щёлкова Прасковья Алексеевна с внуками: Игорем и Мариной",
+    "personIds": [
+      "I294",
+      "I501"
+    ]
+  },
+  {
+    "id": "ph_00158",
+    "code": "ФОТО 00158",
+    "title": "Семья Зерновых: Валентина и Михаил, Щёлкова (Семенова) Лилия Павловна",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлковы/ Семеновы / Зерновы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00158.jpeg",
+    "imgBack": "assets/photos/photo_00158_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Семья Зерновых: Валентина и Михаил, Щёлкова (Семенова) Лилия Павловна",
+    "participants": "Семья Зерновых: Валентина и Михаил, Щёлкова (Семенова) Лилия Павловна",
+    "personIds": [
+      "I243",
+      "I370",
+      "I434",
+      "I559",
+      "I569"
+    ]
+  },
+  {
+    "id": "ph_00159",
+    "code": "ФОТО 00159",
+    "title": "Щёлков Николай Николаевич",
+    "year": "2025",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00159.jpeg",
+    "imgBack": "assets/photos/photo_00159_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлков Николай Николаевич",
+    "participants": "Щёлков Николай Николаевич",
+    "personIds": [
+      "I450",
+      "I457"
+    ]
+  },
+  {
+    "id": "ph_00160",
+    "code": "ФОТО 00160",
+    "title": "Щёлков Сергей Иванович с товарищем",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00161.jpeg",
+    "imgBack": "assets/photos/photo_00161_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлков Сергей Иванович с товарищем",
+    "participants": "Щёлков Сергей Иванович с товарищем",
+    "personIds": [
+      "I113",
+      "I368",
+      "I439",
+      "I471",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00163",
+    "code": "ФОТО 00163",
+    "title": "Щёлковы: Николай Иванович, Лилия Павловна и Любовь Ивановна",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00163.jpeg",
+    "imgBack": "assets/photos/photo_00163_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлковы: Николай Иванович, Лилия Павловна и Любовь Ивановна",
+    "participants": "Щёлковы: Николай Иванович, Лилия Павловна и Любовь Ивановна",
+    "personIds": [
+      "I368",
+      "I450",
+      "I457",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00164",
+    "code": "ФОТО 00164",
+    "title": "Щёлков Сергей Иванович с товарищем",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00164.jpeg",
+    "imgBack": "assets/photos/photo_00164_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлков Сергей Иванович с товарищем",
+    "participants": "Щёлков Сергей Иванович с товарищем",
+    "personIds": [
+      "I113",
+      "I368",
+      "I439",
+      "I471",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00166",
+    "code": "ФОТО 00166",
+    "title": "Семенов Павел Васильевич",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00166.jpeg",
+    "imgBack": "assets/photos/photo_00166_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Семенов Павел Васильевич",
+    "participants": "Семенов Павел Васильевич",
+    "personIds": [
+      "I243",
+      "I581"
+    ]
+  },
+  {
+    "id": "ph_00167",
+    "code": "ФОТО 00167",
+    "title": "предположительно Аким Григорьевич Щёлоков с супругой",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлковы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00171.jpeg",
+    "imgBack": "assets/photos/photo_00171_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "предположительно Аким Григорьевич Щёлоков с супругой",
+    "participants": "предположительно Аким Григорьевич Щёлоков с супругой",
+    "personIds": [
+      "I346"
+    ]
+  },
+  {
+    "id": "ph_00172",
+    "code": "ФОТО 00172",
+    "title": "Щёлков Иван Сергеевич с супругой Щелковой (Устиновой) Прасковьей Алексеевной",
+    "year": "1934",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлоковы / Устиновы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00172.jpeg",
+    "imgBack": "assets/photos/photo_00172_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "портрет",
+    "participants": "Щёлков Иван Сергеевич, Щёлкова Прасковья Алексеевна",
+    "personIds": [
+      "I285",
+      "I304",
+      "I309",
+      "I319",
+      "I330",
+      "I368",
+      "I444",
+      "I489",
+      "I546",
+      "I597",
+      "I633"
+    ]
+  },
+  {
+    "id": "ph_00176",
+    "code": "ФОТО 00176",
+    "title": "Домнины: (слева направо) Вера Николаевна, Ксения Павловна и Александр Николаевич",
+    "year": "1976",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Домнины",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_000176.png",
+    "imgBack": "assets/photos/photo_000176.png_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Домнины: (слева направо) Вера Николаевна, Ксения Павловна и Александр Николаевич",
+    "participants": "Домнины: (слева направо) Вера Николаевна, Ксения Павловна и Александр Николаевич",
+    "personIds": [
+      "I482"
+    ]
+  },
+  {
+    "id": "ph_00178",
+    "code": "ФОТО 00178",
+    "title": "Щёлкова (Устинова) Прасковья Алексеевна",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлоковы / Устиновы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00178.jpeg",
+    "imgBack": "assets/photos/photo_00178_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлкова (Устинова) Прасковья Алексеевна",
+    "participants": "Щёлкова (Устинова) Прасковья Алексеевна",
+    "personIds": [
+      "I294",
+      "I501"
+    ]
+  },
+  {
+    "id": "ph_00181",
+    "code": "ФОТО 00181",
+    "title": "Щёлков Сергей Сергеевич",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлковы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00181_front.jpeg",
+    "imgBack": "assets/photos/photo_00181_back.jpeg",
+    "hasBack": true,
+    "transcript": "На память брату Юрию от Сергея.",
+    "desc": "Щёлков Сергей Сергеевич",
+    "participants": "Щёлков Сергей Сергеевич",
+    "personIds": [
+      "I113",
+      "I439",
+      "I471"
+    ]
+  },
+  {
+    "id": "ph_00183",
+    "code": "ФОТО 00183",
+    "title": "Щёлков Сергей Иванович",
+    "year": "1959",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00183_front.jpeg",
+    "imgBack": "assets/photos/photo_00183_back.jpeg",
+    "hasBack": true,
+    "transcript": "На память! Брату Николаю от брата Сергея. В дни нашей службы. Г. Белогорск. Амурской обл. 16 декабря 1959 г.",
+    "desc": "Щёлков Сергей Иванович",
+    "participants": "Щёлков Сергей Иванович",
+    "personIds": [
+      "I113",
+      "I368",
+      "I439",
+      "I471",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00184",
+    "code": "ФОТО 00184",
+    "title": "Щёлков Игорь Николаевич",
+    "year": "1989",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Щёлковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00185_front.jpeg",
+    "imgBack": "assets/photos/photo_00185_back.jpeg",
+    "hasBack": true,
+    "transcript": "16.03.89 г ГДР",
+    "desc": "Щёлков Игорь Николаевич",
+    "participants": "Щёлков Игорь Николаевич",
+    "personIds": [
+      "I582"
+    ]
+  },
+  {
+    "id": "ph_00187",
+    "code": "ФОТО 00187",
+    "title": "Щёлков Сергей Иванович с товарищами",
+    "year": "ок. 1966",
+    "place": "предположительно п.Малаховка",
+    "lineage": "Щёлоковы",
+    "cat": "life",
+    "imgFront": "assets/photos/photo_00187_front.jpeg",
+    "imgBack": "assets/photos/photo_00187_back.jpeg",
+    "hasBack": true,
+    "transcript": "После забега. Федору от Щелкова",
+    "desc": "Щёлков Сергей Иванович с товарищами",
+    "participants": "Щёлков Сергей Иванович с товарищами",
+    "personIds": [
+      "I113",
+      "I368",
+      "I439",
+      "I471",
+      "I489",
+      "I546",
+      "I597"
+    ]
+  },
+  {
+    "id": "ph_00188",
+    "code": "ФОТО 00188",
+    "title": "Устиновы слева направо: (стоят) Прасковья Алексеевна и Анна Алексеевна, сидят: Алексей Иванович и Анна Сысоевна",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Устиновы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00188.jpeg",
+    "imgBack": "assets/photos/photo_00188_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Устиновы слева направо: (стоят) Прасковья Алексеевна и Анна Алексеевна, сидят: Алексей Иванович и Анна Сысоевна",
+    "participants": "Устиновы слева направо: (стоят) Прасковья Алексеевна и Анна Алексеевна, сидят: Алексей Иванович и Анна Сысоевна",
+    "personIds": [
+      "I86",
+      "I90",
+      "I285",
+      "I304",
+      "I309",
+      "I319",
+      "I330",
+      "I385",
+      "I444",
+      "I518",
+      "I633"
+    ]
+  },
+  {
+    "id": "ph_00188",
+    "code": "ФОТО 00188",
+    "title": "Щёлкова Евдокия Ивановна, Слепцовы: Мария Сергеевна (Щёлкова), Валентина Николаевна, Иван Николаевич, Александра Федоровна.",
+    "year": "Семейный архив",
+    "place": "Поволжье / Оренбуржье",
+    "lineage": "Слепцовы",
+    "cat": "portraits",
+    "imgFront": "assets/photos/photo_00189.jpeg",
+    "imgBack": "assets/photos/photo_00189_back.jpeg",
+    "hasBack": false,
+    "transcript": "",
+    "desc": "Щёлкова Евдокия Ивановна, Слепцовы: Мария Сергеевна (Щёлкова), Валентина Николаевна, Иван Николаевич, Александра Федоровна.",
+    "participants": "Щёлкова Евдокия Ивановна, Слепцовы: Мария Сергеевна (Щёлкова), Валентина Николаевна, Иван Николаевич, Александра Федоровна.",
+    "personIds": [
+      "I368",
+      "I398",
+      "I413",
+      "I442",
+      "I489",
+      "I546",
+      "I549",
+      "I578",
+      "I597"
+    ]
+  }
 ];
     function filterGallery(cat, btnEl) {
       state.galleryFilter = cat || 'all';
@@ -21106,18 +20834,205 @@
 
     /* MAPS LOGIC & DATA */
     const MAP_PLACES = [
-      { id: "p1", code: "МЕСТО-01", title: "посёлок Ленинский", region: "Первомайский р-н, Оренбургская обл.", cat: "modern", lat: 51.879, lng: 51.644, lineages: ["Щёлоковы", "Домнины"], desc: "Центральная усадьба совхоза «Ленинский». Основное место проживания нескольких поколений семей Щёлоковых и Домниных во второй половине XX – XXI вв.", personIds: ["I457", "I434", "I509", "I543", "I482"] },
-      { id: "p2", code: "МЕСТО-02", title: "село Лаврентьевка", region: "Бузулукский уезд / Курманаевский р-н, Оренбургская обл.", cat: "historical", lat: 52.793, lng: 52.378, lineages: ["Домнины", "Щёлоковы"], desc: "Историческое село в Бузулукском уезде. Родовое гнездо нескольких поколений крестьян Домниных и ранних ветвей Щёлоковых до конца 1940-х годов.", personIds: ["I482", "I613"] },
-      { id: "p3", code: "МЕСТО-03", title: "посёлок Осочный", region: "Первомайский р-н, Оренбургская обл.", cat: "soviet", lat: 51.912, lng: 51.720, lineages: ["Домнины"], desc: "Место первого советского переселения семьи Домниных (конец 1940-х – начало 1960-х гг.) перед окончательным обустройством в п. Ленинский.", personIds: ["I482", "I613"] },
-      { id: "p4", code: "МЕСТО-04", title: "хутор Плаксин / село Вязовка", region: "Бузулукский / Ташлинский р-н, Оренбургская обл.", cat: "historical", lat: 51.802, lng: 52.810, lineages: ["Устиновы", "Щёлоковы"], desc: "Родовое место мещанско-купеческой ветви Устиновых и место проживания Прасковьи Алексеевны Устиновой (в замужестве Щёлковой).", personIds: ["I518", "I501"] },
-      { id: "p5", code: "МЕСТО-05", title: "город Оренбург", region: "Оренбургская область", cat: "modern", lat: 51.768, lng: 55.097, lineages: ["Щёлоковы", "Копыловы"], desc: "Областной центр. Место проживания семей Фёдора Ивановича Щёлкова, Любови Ивановны Копыловой (Щёлковой) и их потомков.", personIds: ["I578", "I570", "I488"] },
-      { id: "p6", code: "МЕСТО-06", title: "город Порхов и село Починок", region: "Псковская обл. / Ленинградская обл.", cat: "historical", lat: 57.766, lng: 29.561, lineages: ["Семёновы", "Черновы"], desc: "Родовые земли Псковско-Ленинградской ветви Семёновых. Место рождения Матрёны Иоакимовны Семёновой и проживания семьи Ольги Павловны Черновой.", personIds: ["I455", "I468", "I588"] },
-      { id: "p7", code: "МЕСТО-07", title: "город Ногинск", region: "Московская область", cat: "modern", lat: 55.856, lng: 38.441, lineages: ["Голубковы"], desc: "Место проживания ветви Голубковых — потомков Анны Павловны Голубковой (Семёновой / Шеинцевой / Крятовой).", personIds: ["I81", "I465", "I492"] },
-      { id: "p8", code: "МЕСТО-08", title: "город Набережные Челны", region: "Республика Татарстан", cat: "modern", lat: 55.743, lng: 52.408, lineages: ["Щёлоковы"], desc: "Место проживания семьи Владимира Александровича Щёлкова.", personIds: ["I474"] },
-      { id: "p9", code: "МЕСТО-09", title: "город Висагинас", region: "Литва", cat: "modern", lat: 55.602, lng: 26.435, lineages: ["Щёлоковы"], desc: "Место проживания семьи Игоря Николаевича Щёлкова и его потомков.", personIds: ["I582", "I500", "I528"] },
-      { id: "p10", code: "МЕСТО-10", title: "посёлок Первомайский", region: "Первомайский р-н, Оренбургская обл.", cat: "modern", lat: 51.884, lng: 51.651, lineages: ["Домнины", "Ерёмкины"], desc: "Районный центр. Место проживания Веры Николаевны Ерёмкиной (Домниной) и её семьи.", personIds: ["I613", "I497"] },
-      { id: "p11", code: "МЕСТО-11", title: "Таналыкский форпост / Уральск", region: "Уральское казачье войско (Южный Урал)", cat: "historical", lat: 51.233, lng: 51.373, lineages: ["Щёлоковы"], desc: "Исторический форпост военной службы яицких / уральских казаков Щёлоковых в XVIII веке.", personIds: ["I489"] }
-    ];
+  {
+    "id": "p1",
+    "code": "МЕСТО-01",
+    "title": "посёлок Ленинский",
+    "region": "Первомайский р-н, Оренбургская обл.",
+    "cat": "modern",
+    "lat": 51.879,
+    "lng": 51.644,
+    "lineages": [
+      "Щёлоковы",
+      "Домнины"
+    ],
+    "desc": "Центральная усадьба совхоза «Ленинский». Основное место проживания нескольких поколений семей Щёлоковых и Домниных во второй половине XX – XXI вв.",
+    "personIds": [
+      "I457",
+      "I434",
+      "I509",
+      "I543",
+      "I482"
+    ]
+  },
+  {
+    "id": "p2",
+    "code": "МЕСТО-02",
+    "title": "село Лаврентьевка",
+    "region": "Бузулукский уезд / Курманаевский р-н, Оренбургская обл.",
+    "cat": "historical",
+    "lat": 52.793,
+    "lng": 52.378,
+    "lineages": [
+      "Домнины"
+    ],
+    "desc": "Историческое село в Бузулукском уезде. Родовое гнездо нескольких поколений удельных крестьян Домниных до середины XX века.",
+    "personIds": [
+      "I482",
+      "I613"
+    ]
+  },
+  {
+    "id": "p3",
+    "code": "МЕСТО-03",
+    "title": "посёлок Осочный",
+    "region": "Первомайский р-н, Оренбургская обл.",
+    "cat": "soviet",
+    "lat": 51.912,
+    "lng": 51.72,
+    "lineages": [
+      "Домнины",
+      "Суровикины"
+    ],
+    "desc": "Место первого советского переселения семей Домниных и Суровикиных (конец 1940-х – начало 1960-х гг.) перед обустройством в п. Ленинский.",
+    "personIds": [
+      "I482",
+      "I613"
+    ]
+  },
+  {
+    "id": "p4",
+    "code": "МЕСТО-04",
+    "title": "хутор Плаксин / село Вязовка",
+    "region": "Николаевский уезд, Самарская губерния (область)",
+    "cat": "historical",
+    "lat": 52.12,
+    "lng": 50.85,
+    "lineages": [
+      "Устиновы"
+    ],
+    "desc": "Родовое место самарской ветви Устиновых и место рождения Прасковьи Алексеевны Устиновой (в замужестве Щёлковой) в Николаевском уезде Самарской губернии.",
+    "personIds": [
+      "I518",
+      "I501"
+    ]
+  },
+  {
+    "id": "p5",
+    "code": "МЕСТО-05",
+    "title": "город Оренбург",
+    "region": "Оренбургская область",
+    "cat": "modern",
+    "lat": 51.768,
+    "lng": 55.097,
+    "lineages": [
+      "Щёлоковы",
+      "Копыловы"
+    ],
+    "desc": "Областной центр. Место проживания семей Фёдора Ивановича Щёлкова, Любови Ивановны Копыловой (Щёлковой) и их потомков.",
+    "personIds": [
+      "I578",
+      "I570",
+      "I488"
+    ]
+  },
+  {
+    "id": "p6",
+    "code": "МЕСТО-06",
+    "title": "город Порхов и посёлок Починок",
+    "region": "Псковская область / Ленинградская область",
+    "cat": "historical",
+    "lat": 57.766,
+    "lng": 29.561,
+    "lineages": [
+      "Семёновы",
+      "Черновы"
+    ],
+    "desc": "Родовые земли Псковско-Ленинградской ветви Семёновых. Посёлок Починок расположен в Ленинградской области, город Порхов — в Псковской области.",
+    "personIds": [
+      "I455",
+      "I468",
+      "I588"
+    ]
+  },
+  {
+    "id": "p7",
+    "code": "МЕСТО-07",
+    "title": "город Ногинск",
+    "region": "Московская область",
+    "cat": "modern",
+    "lat": 55.856,
+    "lng": 38.441,
+    "lineages": [
+      "Голубковы"
+    ],
+    "desc": "Место проживания ветви Голубковых — потомков Анны Павловны Голубковой (Семёновой / Шеинцевой / Крятовой).",
+    "personIds": [
+      "I81",
+      "I465",
+      "I492"
+    ]
+  },
+  {
+    "id": "p8",
+    "code": "МЕСТО-08",
+    "title": "город Набережные Челны",
+    "region": "Республика Татарстан",
+    "cat": "modern",
+    "lat": 55.743,
+    "lng": 52.408,
+    "lineages": [
+      "Щёлоковы"
+    ],
+    "desc": "Место проживания семьи Владимира Александровича Щёлкова.",
+    "personIds": [
+      "I474"
+    ]
+  },
+  {
+    "id": "p9",
+    "code": "МЕСТО-09",
+    "title": "город Висагинас",
+    "region": "Литва",
+    "cat": "modern",
+    "lat": 55.602,
+    "lng": 26.435,
+    "lineages": [
+      "Щёлоковы"
+    ],
+    "desc": "Место проживания семьи Игоря Николаевича Щёлкова и его потомков.",
+    "personIds": [
+      "I582",
+      "I500",
+      "I528"
+    ]
+  },
+  {
+    "id": "p10",
+    "code": "МЕСТО-10",
+    "title": "посёлок Первомайский",
+    "region": "Первомайский р-н, Оренбургская обл.",
+    "cat": "modern",
+    "lat": 51.884,
+    "lng": 51.651,
+    "lineages": [
+      "Домнины",
+      "Ерёмкины"
+    ],
+    "desc": "Районный центр. Место проживания Веры Николаевны Ерёмкиной (Домниной) и её семьи.",
+    "personIds": [
+      "I613",
+      "I497"
+    ]
+  },
+  {
+    "id": "p11",
+    "code": "МЕСТО-11",
+    "title": "город Самара",
+    "region": "Самарская губерния / Самарская область",
+    "cat": "historical",
+    "lat": 53.195,
+    "lng": 50.1,
+    "lineages": [
+      "Устиновы"
+    ],
+    "desc": "Губернский центр. Место жительства и купеческой деятельности самарских купцов II гильдии Михаила Марковича и Григория Михайловича Устиновых, их семей и потомков.",
+    "personIds": [
+      "I93",
+      "I444"
+    ]
+  }
+];
 
     let leafletMapInstance = null;
     let leafletMarkersGroup = null;
@@ -21166,14 +21081,109 @@
     }
 
 
-    function initLeafletMap() {
+    
+    let nativeMapZoom = 1.0;
+    let nativeMapPanX = 0;
+    let nativeMapPanY = 0;
+
+    function renderNativeInteractiveMap() {
+      const mapBox = document.getElementById('map-leaflet');
+      const fallbackEl = document.getElementById('map-fallback');
+      if (!mapBox) return;
+
+      if (fallbackEl) fallbackEl.style.display = 'none';
+
+      const filterVal = state.mapFilter || 'all';
+      const filtered = MAP_PLACES.filter(p => {
+        if (filterVal === 'all') return true;
+        if (filterVal === p.cat) return true;
+        if (p.lineages && p.lineages.includes(filterVal)) return true;
+        return false;
+      });
+
+      const mapCoords = {
+        'p1': { x: 380, y: 220, label: 'п. Ленинский', lin: 'Щёлоковы · Домнины' },
+        'p2': { x: 395, y: 180, label: 'с. Лаврентьевка', lin: 'Домнины · Щёлоковы' },
+        'p3': { x: 375, y: 210, label: 'п. Осочный', lin: 'Домнины · Суровикины' },
+        'p4': { x: 410, y: 225, label: 'х. Плаксин / Вязовка', lin: 'Устиновы · Щёлоковы' },
+        'p5': { x: 450, y: 228, label: 'г. Оренбург', lin: 'Щёлоковы · Копыловы' },
+        'p6': { x: 100, y: 90, label: 'г. Порхов / с. Починок', lin: 'Семёновы · Черновы' },
+        'p7': { x: 230, y: 140, label: 'г. Ногинск', lin: 'Голубковы' },
+        'p8': { x: 415, y: 145, label: 'г. Набережные Челны', lin: 'Щёлоковы' },
+        'p9': { x: 50, y: 100, label: 'г. Висагинас', lin: 'Щёлоковы' },
+        'p10': { x: 382, y: 218, label: 'п. Первомайский', lin: 'Домнины · Ерёмкины' },
+        'p11': { x: 360, y: 250, label: 'Форпосты Яицкого казачьего войска, lin: 'Уральское казачество' }
+      };
+
+      const markersHtml = filtered.map(p => {
+        const c = mapCoords[p.id] || { x: 250, y: 160, label: p.title, lin: (p.lineages || []).join(' · ') };
+        const lineagesText = (p.lineages || []).join(' · ');
+        return `
+          <g class="native-map-pin" onclick="zoomToPlace('${p.id}')" style="cursor:pointer;transition:transform 0.2s ease;">
+            <circle cx="${c.x}" cy="${c.y}" r="7" fill="#6b1d2f" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="${c.x}" cy="${c.y}" r="12" fill="#6b1d2f" opacity="0.2"/>
+            <foreignObject x="${c.x - 80}" y="${c.y - 42}" width="160" height="38">
+              <div style="background:rgba(251,249,245,0.96);border:1px solid #6b1d2f;border-radius:4px;padding:2px 6px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,0.15);font-family:sans-serif;pointer-events:auto;">
+                <div style="font-size:11px;font-weight:700;color:#6b1d2f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">📍 ${p.title}</div>
+                <div style="font-size:9px;color:#756e62;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${lineagesText}</div>
+              </div>
+            </foreignObject>
+          </g>
+        `;
+      }).join('');
+
+      mapBox.innerHTML = `
+        <div style="position:relative;width:100%;height:100%;background:linear-gradient(135deg, #f4f0e8 0%, #eae3d7 100%);overflow:hidden;user-select:none;">
+          <div style="position:absolute;top:12px;right:12px;z-index:10;display:flex;flex-direction:column;gap:4px;">
+            <button type="button" onclick="nativeMapZoomIn()" style="width:32px;height:32px;background:#ffffff;border:1px solid #d9d0c2;border-radius:4px;font-size:16px;font-weight:bold;cursor:pointer;color:#38352f;box-shadow:0 2px 4px rgba(0,0,0,0.1);">＋</button>
+            <button type="button" onclick="nativeMapZoomOut()" style="width:32px;height:32px;background:#ffffff;border:1px solid #d9d0c2;border-radius:4px;font-size:16px;font-weight:bold;cursor:pointer;color:#38352f;box-shadow:0 2px 4px rgba(0,0,0,0.1);">－</button>
+            <button type="button" onclick="nativeMapReset()" style="width:32px;height:32px;background:#ffffff;border:1px solid #d9d0c2;border-radius:4px;font-size:11px;font-weight:bold;cursor:pointer;color:#38352f;box-shadow:0 2px 4px rgba(0,0,0,0.1);" title="Сбросить масштаб">🎯</button>
+          </div>
+
+          <div id="native-map-svg-wrap" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+            <svg id="native-map-svg" viewBox="0 0 500 320" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="transform:scale(${nativeMapZoom}) translate(${nativeMapPanX}px, ${nativeMapPanY}px);transition:transform 0.2s ease-out;">
+              <rect width="500" height="320" fill="#f4f0e8"/>
+              <path d="M 50 100 Q 150 120 230 140 T 415 145 T 450 228 T 380 220 T 360 250" fill="none" stroke="#6b5a43" stroke-width="2" opacity="0.25" stroke-dasharray="4 2"/>
+              <path d="M 230 140 C 300 160, 350 180, 450 228" fill="none" stroke="#6b1d2f" stroke-width="1.5" opacity="0.3"/>
+              
+              <text x="70" y="50" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#756e62" opacity="0.6">Псковская земля</text>
+              <text x="210" y="115" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#756e62" opacity="0.6">Московский регион</text>
+              <text x="360" y="125" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#756e62" opacity="0.6">Поволжье / Татарстан</text>
+              <text x="360" y="280" font-family="Georgia, serif" font-size="12" font-weight="bold" font-style="italic" fill="#6b1d2f" opacity="0.5">Оренбуржье и Причаганье (Уральское войско)</text>
+
+              ${markersHtml}
+            </svg>
+          </div>
+        </div>
+      `;
+    }
+
+    function nativeMapZoomIn() {
+      nativeMapZoom = Math.min(2.5, nativeMapZoom + 0.3);
+      renderNativeInteractiveMap();
+    }
+    function nativeMapZoomOut() {
+      nativeMapZoom = Math.max(0.6, nativeMapZoom - 0.3);
+      renderNativeInteractiveMap();
+    }
+    function nativeMapReset() {
+      nativeMapZoom = 1.0;
+      nativeMapPanX = 0;
+      nativeMapPanY = 0;
+      renderNativeInteractiveMap();
+    }
+    
+
+function initLeafletMap() {
       const mapEl = document.getElementById('map-leaflet');
       const fallbackEl = document.getElementById('map-fallback');
       if (!mapEl) return;
 
       if (typeof L === 'undefined') {
-        if (fallbackEl) fallbackEl.style.display = 'flex';
-        setTimeout(initLeafletMap, 600);
+        renderNativeInteractiveMap();
+        setTimeout(() => {
+          if (typeof L !== 'undefined') initLeafletMap();
+        }, 1000);
         return;
       }
 
