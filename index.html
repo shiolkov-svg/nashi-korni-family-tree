@@ -1370,7 +1370,7 @@
           </button>
 
           <nav id="primary-nav" class="primary-nav" aria-label="Основная навигация сайта">
-            <a href="/" class="nav-item active" data-route="home" class="nav-item active" onclick="navigateTo(event, 'home')">Главная</a>
+            <a href="/" class="nav-item active" data-route="home" class="nav-item" onclick="navigateTo(event, 'home')">Главная</a>
             <span class="nav-middot" aria-hidden="true">·</span>
             <a href="/tree/" class="nav-item" data-route="tree" onclick="navigateTo(event, 'tree')">Родословная</a>
             <span class="nav-middot" aria-hidden="true">·</span>
@@ -1451,7 +1451,7 @@
                 Семейная хроника родов <strong>Щёлоковых, Устиновых, Семёновых, Домниных, Неверовых, Суровикиных, Алексеевых и Толкачёвых</strong> — от казачьих застав Причаганья и крестьянских сёл Поволжья до Псковской земли.
               </p>
               <div class="hero-actions">
-                <a href="/tree/" class="btn btn-primary" onclick="navigateTo(event, 'tree')">Открыть родословное древо</a>
+                <a href="/tree/" class="btn btn-primary btn-cta-light" onclick="navigateTo(event, 'tree')" style="background-color:#fbf9f5;color:#6b1424;border:2px solid #6b1424;font-weight:700;box-shadow:0 4px 12px rgba(107,20,36,0.15);">Открыть родословное древо</a>
                 <a href="/book/" class="btn btn-secondary" onclick="navigateTo(event, 'book')">О печатной книге</a>
               </div>
               <div class="backdrop-caption">
@@ -1996,31 +1996,26 @@
             <p class="label-voice">Раздел 04 · Семейная книга</p>
             <h1 id="book-title">Печатное издание книги</h1>
             <p class="muted">
-              Монография «Сквозь века и судьбы. Семейная хроника» (Москва, 2026, ). Ознакомьтесь с макетом обложки, оборотом титула, форзацем, полным оглавлением и нахзацем.
+              Монография <strong>«Сквозь века и судьбы. Семейная хроника»</strong> (Москва, 2026). Печатное издание уже вышло в свет. Ознакомьтесь с официальной аннотацией книги. В ближайшее время в данном разделе будет открыт электронный интерактивный ридер.
             </p>
           </div>
 
           <div class="book-showcase">
-            <!-- Обложка книги -->
-            <div>
-              <div class="book-cover-object" role="img" aria-label="Макет переплёта книги Сквозь века и судьбы">
-                <div class="book-cover-author">Владимир Юрьевич Щёлков</div>
-                <div>
-                  <div class="book-cover-title">Сквозь века<br>и судьбы</div>
-                  <div class="book-cover-sub">Семейная хроника</div>
-                </div>
-                <div class="book-cover-footer">
-                  Щёлоковы · Устиновы · Семёновы · Домнины<br>
-                  Неверовы · Суровикины · Алексеевы · Толкачёвы<br>
-                  Москва · 2026
-                </div>
+            <!-- Оцифрованный снимок печатного издания -->
+            <div style="text-align:center;">
+              <div class="gilt-frame" style="padding:var(--space-sm);background:var(--surface-container-low);border-radius:var(--rounded);box-shadow:0 6px 16px rgba(0,0,0,0.08);display:inline-block;max-width:100%;">
+                <img id="book-photo-main" src="assets/photos/IMG_7187.jpeg" alt="Печатное издание книги Сквозь века и судьбы" style="max-width:100%;height:auto;max-height:480px;border-radius:4px;display:block;margin:0 auto;" onerror="handleImgError(this);">
               </div>
-              <div style="margin-top:var(--space-md);text-align:center;">
-                <span class="tag">Предпечатная готовность: 95%</span>
+              <div style="margin-top:var(--space-sm);color:var(--earth-dark);font-family:var(--font-headline);font-size:0.95rem;">
+                📖 <strong>Печатное издание вышло в свет (Москва, 2026)</strong>
               </div>
             </div>
 
-            <!-- Вкладки элементов книги -->
+            <!-- Единственная вкладка: Аннотация к книге -->
+            <div>
+              <div class="pill-tabs" style="justify-content:flex-start;" role="tablist" aria-label="Описание издания">
+                <button type="button" class="pill-tab active" data-book="cover" onclick="switchBookTab('cover', this)">Аннотация к книге</button>
+              </div>
             <div>
               <div class="pill-tabs" style="justify-content:flex-start;" role="tablist" aria-label="Элементы книжного издания">
                 <button type="button" class="pill-tab active" data-book="cover" onclick="switchBookTab('cover', this)">Аннотация и титул</button>
@@ -2118,7 +2113,7 @@
           <div>
             <p class="label-voice">Источниковая база</p>
             <p class="muted" style="font-size:0.9375rem;">
-              РГАДА · ОГА Оренбургской области (ОГАОО) · ЦГАСО · РГВИА · ЦАМО · Семейные фотоархивы и GEDCOM-родословная.
+              РГАДА · ОГА Оренбургской области (ОГАОО) · ЦГАСО · Государственный архив Тульской области (ГАТО) · РГВИА · ЦАМО · Семейные фотоархивы и GEDCOM-родословная.
             </p>
           </div>
         </div>
