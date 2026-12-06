@@ -17804,7 +17804,7 @@
     }
 
     function renderDynamicTreeToElement(p, canvas) {
-      const canvas = document.getElementById('dynamic-tree-canvas');
+      if (!canvas) return;
       if (!canvas) return;
 
       const parentObjs = (p.parents || []).map(rid => PERSONS.find(x => x.id === rid)).filter(Boolean);
