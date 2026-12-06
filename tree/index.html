@@ -1370,7 +1370,7 @@
           </button>
 
           <nav id="primary-nav" class="primary-nav" aria-label="Основная навигация сайта">
-            <a href="/" class="nav-item" data-route="home" onclick="navigateTo(event, 'home')">Главная</a>
+            <a href="/" class="nav-item" data-route="home" class="nav-item" onclick="navigateTo(event, 'home')">Главная</a>
             <span class="nav-middot" aria-hidden="true">·</span>
             <a href="/tree/" class="nav-item active" data-route="tree" onclick="navigateTo(event, 'tree')">Родословная</a>
             <span class="nav-middot" aria-hidden="true">·</span>
@@ -1411,7 +1411,7 @@
         <!-- =========================================================
              ГЛАВНАЯ СТРАНИЦА
              ========================================================= -->
-        <section class="view-panel" id="view-home" aria-labelledby="home-title">
+        <section id="view-home" class="view-panel" aria-labelledby="home-title">
           <!-- Историческая фоновая заставка -->
           <div class="gilt-frame hero-backdrop-box">
             <svg class="hero-engraving-bg" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -1451,7 +1451,7 @@
                 Семейная хроника родов <strong>Щёлоковых, Устиновых, Семёновых, Домниных, Неверовых, Суровикиных, Алексеевых и Толкачёвых</strong> — от казачьих застав Причаганья и крестьянских сёл Поволжья до Псковской земли.
               </p>
               <div class="hero-actions">
-                <a href="/tree/" class="btn btn-primary" onclick="navigateTo(event, 'tree')" style="background-color:#6b1424;color:#ffffff;border:1px solid #c8a251;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,0.25);">Открыть родословное древо</a>
+                <a href="/tree/" class="btn btn-primary btn-cta-light" onclick="navigateTo(event, 'tree')" style="background-color:#fbf9f5;color:#6b1424;border:2px solid #6b1424;font-weight:700;box-shadow:0 4px 12px rgba(107,20,36,0.15);">Открыть родословное древо</a>
                 <a href="/book/" class="btn btn-secondary" onclick="navigateTo(event, 'book')">О печатной книге</a>
               </div>
               <div class="backdrop-caption">
@@ -1662,7 +1662,7 @@
 
         </section>
 
-        <section class="view-panel active" id="view-tree" aria-labelledby="tree-title">
+        <section id="view-tree" class="view-panel active" aria-labelledby="tree-title">
           <div class="section-title-rule">
             <p class="label-voice">Раздел 01 · Родословная</p>
             <h1 id="tree-title">Интерактивное родословное древо</h1>
@@ -1794,7 +1794,7 @@
           </div>
         </section>
 
-        <section class="view-panel" id="view-gallery" aria-labelledby="gallery-title">
+        <section id="view-gallery" class="view-panel" aria-labelledby="gallery-title">
           <div class="section-title-rule">
             <p class="label-voice">Раздел 02 · Фотогалерея</p>
             <h1 id="gallery-title">Фотолетопись семьи</h1>
@@ -1837,7 +1837,7 @@
         <!-- =========================================================
              КАРТЫ РОДОВ (ГЕОГРАФИЯ И ПАМЯТНЫЕ МЕСТА)
              ========================================================= -->
-        <section class="view-panel" id="view-maps" aria-labelledby="maps-title">
+        <section id="view-maps" class="view-panel" aria-labelledby="maps-title">
           <div class="section-title-rule">
             <p class="label-voice">Раздел 03 · География родов</p>
             <h1 id="maps-title">Карта памятных мест семьи</h1>
@@ -1874,7 +1874,7 @@
         </section>
 
 
-        <section class="view-panel" id="view-archive" aria-labelledby="archive-title">
+        <section id="view-archive" class="view-panel" aria-labelledby="archive-title">
           <div class="section-title-rule">
             <p class="label-voice">Раздел 03 · Архив семьи</p>
             <h1 id="archive-title">Архив документов и указатели</h1>
@@ -1991,7 +1991,7 @@
         <!-- =========================================================
              СЕМЕЙНАЯ КНИГА
              ========================================================= -->
-        <section class="view-panel" id="view-book" aria-labelledby="book-title">
+        <section id="view-book" class="view-panel" aria-labelledby="book-title">
           <div class="section-title-rule">
             <p class="label-voice">Раздел 04 · Семейная книга</p>
             <h1 id="book-title">Печатное издание книги</h1>
@@ -2004,7 +2004,7 @@
             <!-- Оцифрованный снимок печатного издания -->
             <div style="text-align:center;">
               <div class="gilt-frame" style="padding:var(--space-sm);background:var(--surface-container-low);border-radius:var(--rounded);box-shadow:0 6px 16px rgba(0,0,0,0.08);display:inline-block;max-width:100%;">
-                <img id="book-photo-main" src="assets/photos/IMG_7187.jpeg" alt="Печатное издание книги Сквозь века и судьбы" style="max-width:100%;height:auto;max-height:480px;border-radius:4px;display:block;margin:0 auto;" onerror="handleImgError(this);">
+                <img id="book-photo-main" src="../assets/photos/IMG_7187.jpeg" alt="Печатное издание книги Сквозь века и судьбы" style="max-width:100%;height:auto;max-height:480px;border-radius:4px;display:block;margin:0 auto;" onerror="handleImgError(this);">
               </div>
               <div style="margin-top:var(--space-sm);color:var(--earth-dark);font-family:var(--font-headline);font-size:0.95rem;">
                 📖 <strong>Печатное издание вышло в свет (Москва, 2026)</strong>
@@ -2017,11 +2017,8 @@
                 <button type="button" class="pill-tab active" data-book="cover" onclick="switchBookTab('cover', this)">Аннотация к книге</button>
               </div>
             <div>
-              <div class="pill-tabs" style="justify-content:flex-start;" role="tablist" aria-label="Элементы книжного издания">
-                <button type="button" class="pill-tab active" data-book="cover" onclick="switchBookTab('cover', this)">Аннотация и титул</button>
-                <button type="button" class="pill-tab" data-book="endpaper" onclick="switchBookTab('endpaper', this)">Форзац и методика</button>
-                <button type="button" class="pill-tab" data-book="toc" onclick="switchBookTab('toc', this)">Оглавление</button>
-                <button type="button" class="pill-tab" data-book="backcover" onclick="switchBookTab('backcover', this)">Нахзац и источники</button>
+              <div class="pill-tabs" style="justify-content:flex-start;" role="tablist" aria-label="Описание издания">
+                <button type="button" class="pill-tab active" data-book="cover" onclick="switchBookTab('cover', this)">📖 Аннотация к книге</button>
               </div>
 
               <div id="book-tab-cover" class="gilt-frame book-tab-panel">
@@ -2039,50 +2036,9 @@
                 </div>
               </div>
 
-              <div id="book-tab-endpaper" class="gilt-frame book-tab-panel" style="display:none;">
-                <p class="label-voice">Форзац и Вступление (стр. 8–12)</p>
-                <h2 style="margin-bottom:var(--space-md);">Особенности публикации данных</h2>
-                <p>
-                  История семьи редко начинается с имени, которое известно наверняка. Гораздо чаще она начинается с вопроса: кто были люди, благодаря которым появились мы? Откуда они пришли? Где жили, во что верили, что считали самым важным?
-                </p>
-                <ul style="padding-left:var(--space-lg);margin-bottom:var(--space-md);">
-                  <li style="margin-bottom:var(--space-sm);">Все имена, даты и географические названия приведены в строгом соответствии с изученными документами.</li>
-                  <li style="margin-bottom:var(--space-sm);">Случаи, основанные на семейных преданиях, гипотезах или исследовательской реконструкции, специально оговорены в тексте.</li>
-                  <li style="margin-bottom:var(--space-sm);">Книга состоит из двух частей: историко-биографического повествования (Часть I) и корпуса архивных документов, карт и указателей (Часть II).</li>
-                  <li>Там, где сохранность архивных фондов оказалась недостаточной, изложение сохраняет документальную точность без домыслов.</li>
-                </ul>
-              </div>
+              
 
-              <div id="book-tab-toc" class="gilt-frame book-tab-panel" style="display:none;">
-                <p class="label-voice">Структура издания (стр. 5–7, 291–342)</p>
-                <h2 style="margin-bottom:var(--space-md);">Оглавление книги</h2>
-                <div class="toc-chapter"><span>Введение, Примечание к изданию и методика</span><span class="toc-pages">стр. 8–12</span></div>
-                <div class="toc-chapter"><span><strong>Раздел I. Щёлоковы</strong> (Семён Трофимович, 1736; Григорий Исаакович, 1809; Фома, Андрей, Пётр, Сергей, Иван, Сергей Иванович, Фёдор, Николай)</span><span class="toc-pages">стр. 13–120</span></div>
-                <div class="toc-chapter"><span><strong>Раздел II. Устиновы</strong> (Михаил Маркович, Григорий и Николай, Иван Николаевич, Алексей Иванович)</span><span class="toc-pages">стр. 123–168</span></div>
-                <div class="toc-chapter"><span><strong>Раздел III. Семёновы</strong> (Псковский и Оренбургский архивы, ВОВ, совхоз «Ленинский»)</span><span class="toc-pages">стр. 171–204</span></div>
-                <div class="toc-chapter"><span><strong>Раздел IV. Домнины</strong> (Ксения Павловна Домнина, урожд. Неверова, 1902–1994)</span><span class="toc-pages">стр. 207–230</span></div>
-                <div class="toc-chapter"><span><strong>Раздел V. Неверовы</strong> (От Селиверста Демидовича, род. 1782; с. Украйна)</span><span class="toc-pages">стр. 233–245</span></div>
-                <div class="toc-chapter"><span><strong>Раздел VI. Суровикины</strong></span><span class="toc-pages">стр. 247–250</span></div>
-                <div class="toc-chapter"><span><strong>Раздел VII. Алексеевы</strong> (Псковщина — д. Ветошки — Бузулукский уезд — Оренбуржье)</span><span class="toc-pages">стр. 251–277</span></div>
-                <div class="toc-chapter"><span>Биографические карточки всех родов</span><span class="toc-pages">стр. 282–290</span></div>
-                <div class="toc-chapter"><span><strong>Часть II. Документы и архивные источники</strong> (обложки МК, ревизские сказки 1773, 1834, 1850, карты уездов, личные документы)</span><span class="toc-pages">стр. 291–332</span></div>
-                <div class="toc-chapter"><span>Именной указатель, Географический указатель, Библиография, Выходные сведения</span><span class="toc-pages">стр. 333–343</span></div>
-              </div>
-
-              <div id="book-tab-backcover" class="gilt-frame book-tab-panel" style="display:none;">
-                <p class="label-voice">Нахзац и обращение к читателю</p>
-                <h2 style="margin-bottom:var(--space-md);">История рода никогда не бывает законченной</h2>
-                <blockquote class="verse" style="margin-top:0;">
-                  «Каждое поколение добавляет в неё новые страницы, а за последним найденным предком почти всегда скрывается ещё один, пока неизвестный, но ожидающий своего открытия.»
-                </blockquote>
-                <p>
-                  Работа по изучению родов продолжается. Автор выражает искреннюю признательность всем родным и исследователям, сохранившим документы, фотографии, семейные предания и воспоминания для будущих поколений.
-                </p>
-                <p class="muted">
-                  <strong>Аудиовизуальные источники в библиографии:</strong> документальный телефильм «Знакомьтесь — десятиборье!» (ТО «Экран», 1979 г., реж. А. Садковой, авт. сцен. Е. Богатырёв).
-                </p>
-              </div>
-            </div>
+              
           </div>
         </section>
       </div>
@@ -21107,7 +21063,7 @@
         'p8': { x: 415, y: 145, label: 'г. Набережные Челны', lin: 'Щёлоковы' },
         'p9': { x: 50, y: 100, label: 'г. Висагинас', lin: 'Щёлоковы' },
         'p10': { x: 382, y: 218, label: 'п. Первомайский', lin: 'Домнины · Ерёмкины' },
-        'p11': { x: 360, y: 250, label: 'Форпосты Яицкого казачьего войска, lin: 'Уральское казачество' }
+        'p11': { x: 360, y: 250, label: 'Форпосты Яицкого казачьего войска', lin: 'Уральское казачество' }
       };
 
       const markersHtml = filtered.map(p => {
