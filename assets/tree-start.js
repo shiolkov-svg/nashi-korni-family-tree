@@ -32,6 +32,8 @@
   const people = () => Array.isArray(window.PERSONS) ? window.PERSONS : [];
   const person = id => people().find(p => p.id === id);
   let showAll = false;
+  let directoryMode = false;
+  let directoryOffset = 0;
   let resultPeople = [];
   function personCard(p, meta='') {
     return '<button type="button" class="tree-start-person" data-person-id="'+esc(p.id)+'"><strong>'+esc(p.name)+'</strong><span>'+esc(p.dates || 'Даты не указаны')+'</span><span>'+esc(p.lineage || 'Семейная линия')+(p.place ? ' · '+esc(p.place) : '')+'</span><small>'+esc(meta || 'Открыть родственную схему')+'</small></button>';
@@ -66,6 +68,19 @@
     }));
     updateSearch('');
   }
+  function showDirectory() {
+    directoryMode = true; directoryOffset = 0;
+    const all = people().slice().sort((a,b)=>(a.surname||'').localeCompare(b.surname||'','ru') || (a.name||'').localeCompare(b.name||'','ru'));
+    const target=$('tree-start-results'), count=$('tree-start-result-count');
+    if(count) count.textContent='Все персоны: '+all.length;
+    renderPeople(all.slice(0,24),target);
+    let more=$('tree-start-more');
+    if(all.length>24){
+      if(!more){more=document.createElement('button');more.id='tree-start-more';more.className='tree-start-more';more.type='button';target.after(more);}
+      more.textContent='Показать ещё 24 персоны'; more.hidden=false;
+      more.onclick=()=>{directoryOffset+=24;renderPeople(all.slice(0,directoryOffset+24),target);more.hidden=directoryOffset+24>=all.length;more.textContent='Показать ещё 24 персоны';};
+    } else if(more) more.hidden=true;
+  }
   function updateSearch(q) {
     const query=q.trim().toLocaleLowerCase('ru').replace(/ё/g,'е');
     const target=$('tree-start-results'), count=$('tree-start-result-count');
@@ -94,7 +109,8 @@
     panel.id='tree-start-panel';
     panel.innerHTML='<div class="tree-start-intro"><div class="tree-start-kicker">Семейная хроника · 648 персон</div><h2 class="tree-start-title">С чего начнём исследование?</h2><p class="tree-start-copy">Выберите человека, которого знаете, или найдите его по имени. После выбора откроется родственная схема: родители, предки, супруги и потомки — в пределах подтверждённых связей семейного древа.</p></div><label class="tree-start-search"><span class="sr-only">Поиск человека в родословной</span><input id="tree-start-search" type="search" autocomplete="off" placeholder="Имя, фамилия или место проживания…"><span id="tree-start-result-count" class="tree-start-note">648 персон в базе</span></label><div id="tree-start-results" class="tree-start-results" aria-live="polite"></div><div class="tree-start-section"><div class="tree-start-section-head"><h2>Персоны, названные в оглавлении книги</h2><span class="tree-start-note">Список по разделам и страницам печатного издания</span></div><div id="tree-start-featured" class="tree-start-people"></div></div><div class="tree-start-section"><div class="tree-start-section-head"><h2>Исследовать по семейной ветви</h2><span class="tree-start-note">Восемь направлений семейной хроники</span></div><div id="tree-start-branches" class="tree-start-branches"></div></div>';
     heading.after(panel);
-    $('tree-start-search').addEventListener('input',e=>{showAll=false;updateSearch(e.target.value);});
+    $('tree-start-search').addEventListener('input',e=>{showAll=false;directoryMode=false;$('tree-start-more')?.remove();updateSearch(e.target.value);});
+    $('tree-start-directory-btn').addEventListener('click',()=>showDirectory());
     const originalNavigate=window.navigateTo;
     if(typeof originalNavigate==='function' && !originalNavigate.__treeStartWrapped){
       const wrapped=function(...args){
