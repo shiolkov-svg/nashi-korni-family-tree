@@ -1425,8 +1425,12 @@
     .tree-node-years { display:block; color:var(--on-surface-variant); font-size:.78rem; }
     .tree-node-star { color:var(--tertiary); margin-left:.25rem; }
     .tree-generation-label { color:var(--on-surface-variant); font-family:var(--font-label); font-size:.72rem; font-weight:700; letter-spacing:.13em; text-transform:uppercase; text-align:center; }
-    .tree-generation, .tree-current-generation { display:flex; flex-direction:column; align-items:center; gap:.65rem; width:max-content; }
-    .tree-node-row { display:flex; align-items:stretch; justify-content:center; gap:.75rem; flex-wrap:nowrap; width:max-content; }
+    .tree-generation-stack { display:flex; flex-direction:column; align-items:center; gap:1rem; width:max-content; min-width:100%; }
+    .tree-generation, .tree-current-generation { display:flex; flex-direction:column; align-items:center; gap:.65rem; width:max-content; max-width:none; }
+    .tree-node-row { display:flex; flex-direction:row; align-items:stretch; justify-content:center; gap:.75rem; flex-wrap:nowrap !important; width:max-content; max-width:none; }
+    .tree-current-row { padding:.7rem .9rem; background:rgba(107,29,47,.04); border:1px dashed var(--primary); border-radius:var(--rounded); }
+    .tree-generation-connector { width:2px; height:20px; flex:0 0 20px; background:var(--outline); }
+    .tree-empty-note { white-space:nowrap; }
     .tree-connector { width:1px; height:22px; background:var(--outline); flex:0 0 22px; }
     .tree-empty-note { padding:.45rem .8rem; color:var(--on-surface-variant); font-size:.82rem; font-style:italic; text-align:center; }
     @media (max-width:700px) { #tree-viewport-container { min-height:430px !important; height:58vh !important; } #dynamic-tree-canvas { padding:1.25rem !important; } .tree-node-row { gap:.5rem; } }
@@ -17888,50 +17892,45 @@
         `;
       };
 
-      let grandParentsHtml = '';
-      if (grandParentObjs.length > 0) {
-        grandParentsHtml = `
-          <div style="display:flex;gap:var(--space-sm);justify-content:center;flex-wrap:wrap;margin-bottom:var(--space-md);">
-            ${grandParentObjs.map(gp => renderNodeCard(gp, 'Дедушка / Бабушка', false)).join('')}
-          </div>
-          <div style="width:2px;height:16px;background:var(--outline);margin:0 auto var(--space-md);"></div>
+      const generationRow = (label, people, emptyText = '') => {
+        const cards = people.length
+          ? people.map(person => renderNodeCard(person, label, false)).join('')
+          : (emptyText ? `<div class="tree-empty-note">${emptyText}</div>` : '');
+        if (!cards) return '';
+        return `
+          <section class="tree-generation" aria-label="${label}">
+            <div class="tree-generation-label">${label}</div>
+            <div class="tree-node-row">${cards}</div>
+          </section>
         `;
-      }
+      };
 
-      const parentsHtml = parentObjs.length ? parentObjs.map(parent => renderNodeCard(parent, 'Родитель', false)).join('') : '<div class="muted" style="font-size:0.8rem;padding:8px;">[Предки предыдущих поколений]</div>';
-      const spousesHtml = spouseObjs.length ? spouseObjs.map(sp => renderNodeCard(sp, 'Супруг(а)', false)).join('') : '';
-      const childrenHtml = childObjs.length ? childObjs.map(ch => renderNodeCard(ch, 'Ребёнок', false)).join('') : '<div class="muted" style="font-size:0.8rem;padding:8px;">[Нет сведений о детях]</div>';
+      const currentGeneration = [p, ...spouseObjs];
       const grandChildObjs = (treeState.generations === 5 || treeState.generations === 'all')
         ? childObjs.flatMap(ch => (ch.children || []).map(id => PERSONS.find(x => x.id === id)).filter(Boolean))
             .filter((person, index, list) => person.id !== p.id && list.findIndex(x => x.id === person.id) === index)
         : [];
-      const grandchildrenHtml = grandChildObjs.length
-        ? `<div style="width:2px;height:20px;background:var(--outline);margin:0 auto;"></div><div class="tree-generation-label">Внуки</div><div class="tree-node-row">${grandChildObjs.map(gc => renderNodeCard(gc, 'Внук / внучка', false)).join('')}</div>`
-        : '';
 
       canvas.innerHTML = `
-        ${grandParentsHtml}
-        <div style="display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap;margin-bottom:var(--space-md);">
-          ${parentsHtml}
+        <div class="tree-generation-stack">
+          ${generationRow('Поколение дедушек и бабушек', grandParentObjs)}
+          ${generationRow('Поколение родителей', parentObjs, 'Сведения о родителях не указаны')}
+          <div class="tree-generation-connector" aria-hidden="true"></div>
+          <section class="tree-generation tree-current-generation" aria-label="Выбранное поколение">
+            <div class="tree-generation-label">Выбранное поколение</div>
+            <div class="tree-node-row tree-current-row">
+              ${renderNodeCard(p, '🎯 ВЫБРАННЫЙ ПРЕДОК', true)}
+              ${spouseObjs.map(sp => renderNodeCard(sp, 'Супруг(а)', false)).join('')}
+            </div>
+          </section>
+          <div class="tree-generation-connector" aria-hidden="true"></div>
+          ${generationRow('Поколение детей', childObjs, 'Сведения о детях не указаны')}
+          ${generationRow('Поколение внуков', grandChildObjs)}
         </div>
-
-        <div style="width:2px;height:24px;background:var(--primary);margin:0 auto;"></div>
-
-        <div style="display:flex;gap:var(--space-md);align-items:center;justify-content:center;flex-wrap:wrap;margin:var(--space-sm) 0 var(--space-md);padding:var(--space-sm);background:rgba(107,29,47,0.04);border:1px dashed var(--primary);border-radius:var(--rounded);">
-          ${renderNodeCard(p, '🎯 ВЫБРАННЫЙ ПРЕДОК', true)}
-          ${spousesHtml}
-        </div>
-
-        <div style="width:2px;height:24px;background:var(--primary);margin:0 auto;"></div>
-
-        <div style="display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap;margin-top:var(--space-md);">
-          ${childrenHtml}
-        </div>
-        ${grandchildrenHtml}
       `;
     }
 
-    function filterPersons(keepPage) {
+    function filterPersons    function filterPersons(keepPage) {
       const searchEl = document.getElementById('tree-search');
       const lineageEl = document.getElementById('tree-lineage');
       const eraEl = document.getElementById('tree-era');
