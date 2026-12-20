@@ -20629,9 +20629,10 @@
         
         const pads = listUnique([
           numStr,
+          String(num).padStart(6, '0'),
           String(num).padStart(5, '0'),
-          String(num).padStart(3, '0'),
           String(num).padStart(4, '0'),
+          String(num).padStart(3, '0'),
           String(num)
         ]);
         const sides = listUnique(side ? [side, '', '_front'] : ['', '_front']);
