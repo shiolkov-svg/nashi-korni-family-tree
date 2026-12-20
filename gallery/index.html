@@ -17703,6 +17703,21 @@
       const months = { JAN:'янв.', FEB:'февр.', MAR:'мар.', APR:'апр.', MAY:'мая', JUN:'июня', JUL:'июля', AUG:'авг.', SEP:'сент.', OCT:'окт.', NOV:'нояб.', DEC:'дек.' };
       return String(value).replace(/@#D[A-Z]+@/gi, '').replace(/\bABT\b/gi, 'ок.').replace(/\bCAL\b/gi, 'ок.').replace(/\bAFT\b/gi, 'после').replace(/\bBEF\b/gi, 'до').replace(/\bBET\b/gi, 'между').replace(/\bAND\b/gi, 'и').replace(/\b(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b/gi, m => months[m.toUpperCase()] || m).replace(/\s+/g, ' ').trim();
     }
+    function renderRandomKeyPersons() {
+      const grid = document.getElementById('home-key-persons-grid');
+      if (!grid) return;
+      const shuffled = PERSONS.filter(p => p.isBookMain).slice();
+      for (let i = shuffled.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = shuffled[i]; shuffled[i] = shuffled[j]; shuffled[j] = t; }
+      grid.innerHTML = shuffled.slice(0, 15).map(p => '<button type="button" class="person-card" onclick="selectKeyPerson(\'' + p.id + '\')" style="text-align:left;width:100%;"><div class="person-card-top"><span class="tag">' + p.lineage + '</span><span class="label-voice">Ключевая персона</span></div><h3>' + p.name + '</h3><div class="dates">' + formatGenealogyDates(p.dates) + '</div><div class="place">' + (p.place || '') + '</div></button>').join('');
+    }
+
+    function selectKeyPerson(id) {
+      if (!PERSONS.some(p => p.id === id)) return;
+      state.selectedPersonId = id;
+      navigateTo(null, 'tree');
+      selectPerson(id);
+    }
+
     function renderDynamicTree(p) {
       const homeCanvas = document.getElementById('home-tree-canvas');
       const treeCanvas = document.getElementById('dynamic-tree-canvas');
@@ -17717,73 +17732,41 @@
     }
 
     function renderDynamicTreeToElement(p, canvas) {
-      if (!canvas) return;
-      if (!canvas) return;
-
-      const parentObjs = (p.parents || []).map(rid => PERSONS.find(x => x.id === rid)).filter(Boolean);
-      const spouseObjs = (p.spouses || []).map(rid => PERSONS.find(x => x.id === rid)).filter(Boolean);
-      const childObjs = (p.children || []).map(rid => PERSONS.find(x => x.id === rid)).filter(Boolean);
-
-      let grandParentObjs = [];
-      if (treeState.generations === 5 || treeState.generations === 'all') {
-        parentObjs.forEach(par => {
-          (par.parents || []).forEach(gId => {
-            const gp = PERSONS.find(x => x.id === gId);
-            if (gp && !grandParentObjs.some(x => x.id === gp.id)) grandParentObjs.push(gp);
-          });
-        });
+      if (!canvas || !p) return;
+      const maxDepth = treeState.generations === 'all' ? 8 : (treeState.generations === 5 ? 2 : 1);
+      function collectLayers(start, relation) {
+        const layers = [[start]], seen = new Set([start.id]);
+        let current = [start];
+        for (let depth = 0; depth < maxDepth; depth++) {
+          const next = [];
+          current.forEach(person => (person[relation] || []).forEach(id => {
+            const linked = PERSONS.find(item => item.id === id);
+            if (linked && !seen.has(linked.id)) { seen.add(linked.id); next.push(linked); }
+          }));
+          if (!next.length) break;
+          layers.push(next); current = next;
+        }
+        return layers;
       }
-
-      const renderNodeCard = (person, roleLabel, isCenter) => {
-        if (!person) return '';
-        const bg = isCenter ? 'var(--primary-container)' : 'var(--surface-container-low)';
-        const border = isCenter ? '2px solid var(--primary)' : '1px solid var(--outline)';
-        const textColor = isCenter ? 'var(--primary)' : 'var(--on-surface)';
-        const star = person.isBookMain ? '<span style="color:var(--primary);margin-left:4px;" title="Герой книги">🌟</span>' : '';
-        return `
-          <div class="tree-node-btn" onclick="selectPerson('${person.id}')" style="background:${bg};border:${border};padding:var(--space-sm) var(--space-md);min-width:180px;max-width:240px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,0.06);cursor:pointer;border-radius:var(--rounded);transition:transform 0.15s ease, box-shadow 0.15s ease;">
-            <div class="label-voice" style="font-size:0.7rem;color:var(--secondary);margin-bottom:2px;">${roleLabel}</div>
-            <strong style="display:block;font-size:0.95rem;color:${textColor};line-height:1.2;">${person.name}${star}</strong>
-            <span class="muted" style="font-size:0.75rem;display:block;margin-top:2px;">${person.years || ''}</span>
-          </div>
-        `;
-      };
-
-      let grandParentsHtml = '';
-      if (grandParentObjs.length > 0) {
-        grandParentsHtml = `
-          <div style="display:flex;gap:var(--space-sm);justify-content:center;flex-wrap:wrap;margin-bottom:var(--space-md);">
-            ${grandParentObjs.map(gp => renderNodeCard(gp, 'Дедушка / Бабушка', false)).join('')}
-          </div>
-          <div style="width:2px;height:16px;background:var(--outline);margin:0 auto var(--space-md);"></div>
-        `;
+      const ancestors = collectLayers(p, 'parents');
+      const descendants = collectLayers(p, 'children');
+      function card(person, label, center) {
+        const bg = center ? 'var(--primary-container)' : 'var(--surface-container-low)';
+        const border = center ? '2px solid var(--primary)' : '1px solid var(--outline)';
+        const color = center ? 'var(--primary)' : 'var(--on-surface)';
+        const star = person.isBookMain ? '<span style="color:var(--primary);margin-left:4px;">🌟</span>' : '';
+        return '<div class="tree-node-btn" onclick="selectPerson(\'' + person.id + '\')" style="background:' + bg + ';border:' + border + ';padding:var(--space-sm) var(--space-md);min-width:180px;max-width:240px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,0.06);cursor:pointer;border-radius:var(--rounded);"><div class="label-voice" style="font-size:0.7rem;color:var(--secondary);margin-bottom:2px;">' + label + '</div><strong style="display:block;font-size:0.95rem;color:' + color + ';line-height:1.2;">' + person.name + star + '</strong><span class="muted" style="font-size:0.75rem;display:block;margin-top:2px;">' + formatGenealogyDates(person.dates) + '</span></div>';
       }
-
-      const parentsHtml = parentObjs.length ? parentObjs.map(parent => renderNodeCard(parent, 'Родитель', false)).join('') : '<div class="muted" style="font-size:0.8rem;padding:8px;">[Предки предыдущих поколений]</div>';
-      const spousesHtml = spouseObjs.length ? spouseObjs.map(sp => renderNodeCard(sp, 'Супруг(а)', false)).join('') : '';
-      const childrenHtml = childObjs.length ? childObjs.map(ch => renderNodeCard(ch, 'Ребёнок', false)).join('') : '<div class="muted" style="font-size:0.8rem;padding:8px;">[Нет сведений о детях]</div>';
-
-      canvas.innerHTML = `
-        ${grandParentsHtml}
-        <div style="display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap;margin-bottom:var(--space-md);">
-          ${parentsHtml}
-        </div>
-
-        <div style="width:2px;height:24px;background:var(--primary);margin:0 auto;"></div>
-
-        <div style="display:flex;gap:var(--space-md);align-items:center;justify-content:center;flex-wrap:wrap;margin:var(--space-sm) 0 var(--space-md);padding:var(--space-sm);background:rgba(107,29,47,0.04);border:1px dashed var(--primary);border-radius:var(--rounded);">
-          ${renderNodeCard(p, '🎯 ВЫБРАННЫЙ ПРЕДОК', true)}
-          ${spousesHtml}
-        </div>
-
-        <div style="width:2px;height:24px;background:var(--primary);margin:0 auto;"></div>
-
-        <div style="display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap;margin-top:var(--space-md);">
-          ${childrenHtml}
-        </div>
-      `;
+      function layer(items, label) {
+        if (!items.length) return '';
+        return '<div style="display:flex;gap:var(--space-sm);justify-content:center;flex-wrap:wrap;margin:var(--space-sm) 0;">' + items.map(person => card(person, label, false)).join('') + '</div>';
+      }
+      let upper = '', lower = '';
+      for (let i = ancestors.length - 1; i >= 1; i--) upper += layer(ancestors[i], 'Предки · поколение ' + i);
+      for (let i = 1; i < descendants.length; i++) lower += layer(descendants[i], i === 1 ? 'Дети' : 'Потомки · поколение ' + i);
+      const spouses = (p.spouses || []).map(id => PERSONS.find(x => x.id === id)).filter(Boolean);
+      canvas.innerHTML = upper + '<div style="display:flex;gap:var(--space-md);align-items:center;justify-content:center;flex-wrap:wrap;margin:var(--space-sm) 0;padding:var(--space-sm);background:rgba(107,29,47,0.04);border:1px dashed var(--primary);border-radius:var(--rounded);">' + card(p, '🎯 ВЫБРАННЫЙ ПРЕДОК', true) + spouses.map(sp => card(sp, 'Супруг(а)', false)).join('') + '</div>' + lower;
     }
-
     function filterPersons(keepPage) {
       const searchEl = document.getElementById('tree-search');
       const lineageEl = document.getElementById('tree-lineage');
@@ -17909,7 +17892,7 @@
       const bookBox = p.isBookMain ? `
         <div style="background:var(--surface-container-low);border-left:3px solid var(--primary);padding:var(--space-sm) var(--space-md);margin-bottom:var(--space-md);border-radius:0 var(--rounded) var(--rounded) 0;">
           <strong style="color:var(--primary);font-size:0.9rem;">📖 Фигурирует в монографии «Сквозь века и судьбы»:</strong>
-          <p style="margin:2px 0 0 0;font-size:0.875rem;">Страницы в печатном издании: <strong>${p.bookPages || 'Основные главы книги'}</strong></p>
+          ${p.bookPages && !/семейная линия хроники/i.test(p.bookPages) ? '<p style="margin:2px 0 0 0;font-size:0.875rem;">Страницы печатного издания: <strong>' + p.bookPages + '</strong></p>' : '<p style="margin:2px 0 0 0;font-size:0.875rem;">Входит в основную родословную часть книги.</p>'}
         </div>` : '';
 
       panel.innerHTML = `
@@ -21373,6 +21356,7 @@ function applyStateToUI() {
       }
       filterPersons();
       renderSavedList();
+      if (typeof renderRandomKeyPersons === 'function') renderRandomKeyPersons();
       if (typeof filterGallery === 'function') filterGallery(state.galleryFilter);
       if (typeof renderArchiveCatalog === 'function') renderArchiveCatalog();
       if (typeof switchArchiveTab === 'function') switchArchiveTab(state.archiveTab || 'revisions', null, true);
