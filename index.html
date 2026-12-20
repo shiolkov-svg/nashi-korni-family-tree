@@ -21245,6 +21245,12 @@ function initLeafletMap() {
         `;
         marker.bindPopup(popupContent);
       });
+
+      // Keep every currently selected family location visible, including distant branches.
+      if (filtered.length) {
+        const bounds = L.latLngBounds(filtered.map(p => [p.lat, p.lng]));
+        leafletMapInstance.fitBounds(bounds, { padding: [28, 28], maxZoom: 6 });
+      }
     }
 
     function zoomToPlace(placeId) {
