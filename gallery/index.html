@@ -1434,7 +1434,22 @@
     .tree-connector { width:1px; height:22px; background:var(--outline); flex:0 0 22px; }
     .tree-empty-note { padding:.45rem .8rem; color:var(--on-surface-variant); font-size:.82rem; font-style:italic; text-align:center; }
     @media (max-width:700px) { #tree-viewport-container { min-height:430px !important; height:58vh !important; } #dynamic-tree-canvas { padding:1.25rem !important; } .tree-node-row { gap:.5rem; } }
-</style>
+
+    /* Unified family-archive navigation and action controls */
+    .primary-nav .nav-item{min-height:44px;padding:10px 14px;border:1px solid transparent;border-bottom:2px solid transparent;border-radius:4px;font-size:.76rem;letter-spacing:.075em;color:var(--on-surface-variant);transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+    .primary-nav .nav-item:hover{color:var(--primary);background:var(--surface-container-low);border-color:var(--outline-variant)}
+    .primary-nav .nav-item.active{color:var(--primary);background:var(--primary-container);border-color:var(--outline-variant);border-bottom:2px solid var(--primary);font-weight:700}
+    .btn,.lineage-btn,.home-lineage-card{border-radius:4px;letter-spacing:.025em}
+    .btn{text-transform:none;font-size:.88rem;font-weight:650;min-height:42px}
+    .btn-primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+    .btn-primary:hover{background:var(--on-primary-container);color:var(--on-primary);border-color:var(--on-primary-container)}
+    .btn-secondary{background:var(--surface-container-low);color:var(--primary);border-color:var(--outline-variant)}
+    .btn-secondary:hover{background:var(--primary-container);color:var(--primary);border-color:var(--primary)}
+    .btn:focus-visible,.nav-item:focus-visible,.lineage-btn:focus-visible{outline:3px solid var(--secondary);outline-offset:3px}
+    .photo-source-missing{min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center;color:var(--on-surface-variant);background:linear-gradient(145deg,var(--surface-container-low),var(--surface-container));border:1px dashed var(--outline);border-radius:4px;font-family:var(--font-headline)}
+    .photo-source-missing strong{color:var(--primary)}
+
+  </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
   <script>
@@ -1882,9 +1897,10 @@
           <div class="tree-workspace">
             <div>
               <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--space-md);flex-wrap:wrap;gap:var(--space-xs);">
-                <h3>Карточки предков (<span id="persons-shown">0</span> из <span id="persons-total">0</span>)</h3>
-                <span class="muted" style="font-size:0.875rem;">Выберите карточку для построения древа и чтения досье</span>
+                <h3>Родственники выбранного человека (<span id="persons-shown">0</span>)</h3>
+                <span class="muted" style="font-size:0.875rem;">Показаны только подтверждённые связи: родители, супруги, дети, предки и близкие родственники.</span>
               </div>
+              <div style="display:flex;justify-content:flex-end;margin:0 0 var(--space-sm);"><button id="toggle-person-catalog" type="button" class="btn btn-secondary" onclick="togglePersonCatalog()">Показать весь архив</button></div>
               <div id="ancestor-grid" class="ancestor-grid"></div>
 
               <!-- Кнопка пагинации -->
@@ -17772,6 +17788,7 @@
       const p = PERSONS.find(item => item.id === id);
       if (!p) return;
       state.selectedPersonId = id;
+      showFullPersonCatalog = false;
       renderDynamicTree(p);
       renderDossier(p);
       filterPersons(true);
@@ -17940,6 +17957,21 @@
       `;
     }
 
+    let showFullPersonCatalog = false;
+    function getSelectedPersonContext(selected) {
+      if (!selected) return [];
+      const byId = id => PERSONS.find(person => person.id === id);
+      const result = []; const seen = new Set();
+      const add = (id, role) => { const person = byId(id); if (!person || person.id === selected.id || seen.has(person.id)) return; seen.add(person.id); result.push({person,role}); };
+      (selected.parents || []).forEach(id => add(id,'Родитель'));
+      (selected.spouses || []).forEach(id => add(id,'Супруг(а)'));
+      (selected.children || []).forEach(id => add(id,'Ребёнок'));
+      (selected.parents || []).forEach(id => { const parent = byId(id); (parent?.parents || []).forEach(gid => add(gid,'Дедушка / бабушка')); });
+      (selected.children || []).forEach(id => { const child = byId(id); (child?.children || []).forEach(gid => add(gid,'Внук / внучка')); });
+      (selected.parents || []).forEach(id => { const parent = byId(id); (parent?.children || []).forEach(sid => { if (sid !== selected.id) add(sid,'Брат / сестра'); }); });
+      return result;
+    }
+    function togglePersonCatalog() { showFullPersonCatalog = !showFullPersonCatalog; const btn = document.getElementById('toggle-person-catalog'); if (btn) btn.textContent = showFullPersonCatalog ? 'Показать только родственников' : 'Показать весь архив'; state.treeCurrentPage = 1; filterPersons(true); }
     function filterPersons(keepPage) {
       const searchEl = document.getElementById('tree-search');
       const lineageEl = document.getElementById('tree-lineage');
@@ -17959,24 +17991,30 @@
       const era = eraEl ? eraEl.value : 'all';
       const sex = sexEl ? sexEl.value : 'all';
 
-      const filtered = PERSONS.filter(p => {
-        if (state.treeDisplayMode === 'book' && !p.isBookMain) return false;
-        if (lin === 'Крятовы') {
-          if (!/крятов/i.test((p.surname || '') + ' ' + (p.name || ''))) return false;
-        } else if (lin !== 'all' && p.lineage !== lin) return false;
-        if (era !== 'all' && p.era !== era) return false;
-        if (sex !== 'all' && p.sex !== sex) return false;
-        if (q) {
-          const words = q.replace(/ё/g, 'е').split(/\s+/).filter(Boolean);
-          const hay = `${p.name} ${p.place} ${p.role} ${p.bio} ${p.gedcom}`.toLowerCase().replace(/ё/g, 'е');
-          if (!words.every(w => hay.includes(w))) return false;
-        }
-        return true;
-      });
+      const hasSearchOrFilter = Boolean(q || lin !== 'all' || era !== 'all' || sex !== 'all');
+      const selected = PERSONS.find(p => p.id === state.selectedPersonId);
+      const context = getSelectedPersonContext(selected);
+      let filtered;
+      if (!hasSearchOrFilter && !showFullPersonCatalog) {
+        filtered = context.map(item => item.person);
+        if (selected) filtered.unshift(selected);
+      } else {
+        filtered = PERSONS.filter(p => {
+          if (state.treeDisplayMode === 'book' && !p.isBookMain) return false;
+          if (lin === 'Крятовы') { if (!/крятов/i.test((p.surname || '') + ' ' + (p.name || ''))) return false; }
+          else if (lin !== 'all' && p.lineage !== lin) return false;
+          if (era !== 'all' && p.era !== era) return false;
+          if (sex !== 'all' && p.sex !== sex) return false;
+          if (q) { const words = q.replace(/ё/g, 'е').split(/\s+/).filter(Boolean); const hay = (p.name+' '+p.place+' '+p.role+' '+p.bio+' '+p.gedcom).toLowerCase().replace(/ё/g,'е'); if (!words.every(w => hay.includes(w))) return false; }
+          return true;
+        });
+      }
 
       const totalCount = filtered.length;
       if (countEl) countEl.textContent = String(totalCount);
       if (totalEl) totalEl.textContent = String(totalCount);
+      const catalogToggle = document.getElementById('toggle-person-catalog');
+      if (catalogToggle) catalogToggle.textContent = showFullPersonCatalog ? 'Показать только родственников' : 'Показать весь архив';
 
       if (totalCount === 0) {
         grid.innerHTML = `
@@ -18011,7 +18049,7 @@
       }).join('');
 
       if (paginBtn) {
-        paginBtn.style.display = visiblePersons.length < totalCount ? 'block' : 'none';
+        paginBtn.style.display = (hasSearchOrFilter || showFullPersonCatalog) && visiblePersons.length < totalCount ? 'block' : 'none';
       }
     }
 
@@ -20808,7 +20846,7 @@
             </div>
             
             <div class="photo-plate-box" style="position:relative;width:100%;height:220px;background:var(--surface-container);border:1px solid var(--outline);border-radius:4px;overflow:hidden;margin-bottom:var(--space-sm);display:flex;align-items:center;justify-content:center;">
-              <img src="${srcFront}" alt="${p.title}" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="handleImgError(this);">
+              ${p.imageMissing ? `<div class="photo-source-missing"><strong>${p.code}</strong><span>Оригинальный файл отсутствует в текущем архиве сайта</span></div>` : `<img src="${srcFront}" alt="${p.title}" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="handleImgError(this);">`}
             </div>
 
             <h3 style="font-family:var(--font-headline);font-size:1.15rem;margin-bottom:var(--space-xs);color:var(--primary);">${p.title}</h3>
@@ -20854,10 +20892,10 @@
       }
 
       if (plateEl) {
-        const backBtn = p.hasBack ? `<button type="button" class="btn btn-secondary" style="font-size:0.8rem;padding:4px 12px;margin-top:var(--space-xs);" onclick="toggleLightboxSide('${p.id}')">🔄 Перевернуть на оборот (<span id="lb-side-label">Лицевая сторона</span>)</button>` : '';
+        const backBtn = p.hasBack && !p.imageMissing ? `<button type="button" class="btn btn-secondary" style="font-size:0.8rem;padding:4px 12px;margin-top:var(--space-xs);" onclick="toggleLightboxSide('${p.id}')">🔄 Перевернуть на оборот (<span id="lb-side-label">Лицевая сторона</span>)</button>` : '';
         plateEl.innerHTML = `
           <div style="display:flex;flex-direction:column;align-items:center;width:100%;">
-            <img id="lb-main-img" src="${srcFront}" alt="${p.title}" style="max-width:100%;max-height:380px;object-fit:contain;border-radius:4px;border:1px solid var(--outline);cursor:zoom-in;" onclick="openFullscreenPhoto(this.src, '${p.title} (${p.code})')" onerror="handleImgError(this);">
+            ${p.imageMissing ? `<div class="photo-source-missing"><strong>${p.code}</strong><span>Оригинальный файл отсутствует в текущем архиве сайта</span></div>` : `<img id="lb-main-img" src="${srcFront}" alt="${p.title}" style="max-width:100%;max-height:380px;object-fit:contain;border-radius:4px;border:1px solid var(--outline);cursor:zoom-in;" onclick="openFullscreenPhoto(this.src, '${p.title} (${p.code})')" onerror="handleImgError(this);">`}
             <div style="display:flex;gap:10px;align-items:center;margin-top:8px;">
               <button type="button" class="btn btn-secondary" style="font-size:0.8rem;padding:4px 12px;" onclick="openFullscreenPhoto(document.getElementById('lb-main-img').src, '${p.title} (${p.code})')">🔍 Открыть в полном размере</button>
               ${backBtn}
