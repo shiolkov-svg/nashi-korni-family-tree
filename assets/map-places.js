@@ -301,7 +301,7 @@ window.FAMILY_MAP_PLACES = Object.freeze([
     "symbol": "cossack",
     "labelDx": -70,
     "labelDy": -44
-  }
+  },
   {
     "id": "p15",
     "code": "МЕСТО-15",
