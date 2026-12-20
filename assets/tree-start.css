@@ -23,3 +23,18 @@
 .tree-start-more{margin-top:1rem;padding:.65rem 1rem;border:1px solid var(--primary);border-radius:3px;background:transparent;color:var(--primary);font:inherit;font-weight:600;cursor:pointer}
 .tree-start-all{margin-top:1rem}
 @media(max-width:640px){.tree-start-search{align-items:stretch;flex-direction:column}.tree-start-search input{width:100%}.tree-start-person,.tree-start-branch{min-height:96px}}
+
+/* Editorial section guide: real chapters, not a random list of people */
+.tree-start-people{grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr))}
+.tree-start-section-card{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;min-height:220px;padding:1.1rem 1.15rem;text-align:left;border:1px solid var(--outline-variant);border-top:3px solid var(--secondary);border-radius:3px;background:linear-gradient(145deg,#fff 0%,#faf7f0 100%);color:var(--on-surface);cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
+.tree-start-section-card:hover{border-color:var(--primary);box-shadow:0 5px 16px rgb(31 26 23 / .1);transform:translateY(-1px)}
+.tree-start-section-card:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.tree-start-section-index{font-size:.68rem;font-weight:800;letter-spacing:.12em;color:var(--secondary)}
+.tree-start-section-card strong{font-family:var(--font-headline);font-size:1.3rem;font-weight:600;color:var(--primary)}
+.tree-start-section-focus{font-size:.87rem;line-height:1.5;color:var(--on-surface-variant)}
+.tree-start-section-names{font-size:.76rem;line-height:1.45;color:var(--on-surface-variant);padding-top:.25rem;border-top:1px solid var(--outline-variant);width:100%}
+.tree-start-section-action{margin-top:auto;padding-top:.3rem;font-size:.78rem;font-weight:700;color:var(--primary)}
+.dossier-arrival{animation:dossier-arrival-glow 1.1s ease-out}
+@keyframes dossier-arrival-glow{0%{box-shadow:0 0 0 4px rgb(107 29 47 / .28)}100%{box-shadow:0 0 0 0 rgb(107 29 47 / 0)}}
+.family-map-marker{background:transparent!important;border:0!important}
+@media(max-width:640px){.tree-start-section-card{min-height:0}.tree-start-section-focus{font-size:.84rem}}

@@ -1,31 +1,23 @@
 /* Start screen for the family tree. Uses only existing GEDCOM person IDs and links. */
 (() => {
   'use strict';
-  const BOOK_PEOPLE = [
-    {id:'I496', chapter:'Раздел I · Щёлоковы', pages:'13–120'},
-    {id:'I558', chapter:'Раздел I · Щёлоковы', pages:'13–120'},
-    {id:'I572', chapter:'Раздел I · Щёлоковы', pages:'13–120'},
-    {id:'I521', chapter:'Раздел I · Щёлоковы', pages:'13–120'},
-    {id:'I449', chapter:'Раздел I · Щёлоковы', pages:'13–120'},
-    {id:'I471', chapter:'Раздел I · Щёлоковы', pages:'13–120'},
-    {id:'I578', chapter:'Раздел I · Щёлоковы', pages:'13–120'},
-    {id:'I403', chapter:'Раздел I · Щёлоковы', pages:'13–120'},
-    {id:'I316', chapter:'Раздел II · Устиновы', pages:'123–168'},
-    {id:'I315', chapter:'Раздел II · Устиновы', pages:'123–168'},
-    {id:'I435', chapter:'Раздел II · Устиновы', pages:'123–168'},
-    {id:'I444', chapter:'Раздел II · Устиновы', pages:'123–168'},
-    {id:'I518', chapter:'Раздел II · Устиновы', pages:'123–168'},
-    {id:'I447', chapter:'Раздел IV · Домнины', pages:'207–230'},
-    {id:'I129', chapter:'Раздел V · Неверовы', pages:'233–245'}
+  const BOOK_SECTIONS = [
+    {id:'I496', roman:'I', title:'Щёлоковы', pages:'13–109', range:'13–109', focus:'От Семёна Трофимовича и ранних поколений до уральского казачества и семейной истории XX века.', names:'Семён Трофимович · Андрей Семёнович · Григорий Исаакович · Сергей Иванович'},
+    {id:'I316', roman:'II', title:'Устиновы', pages:'111–153', range:'111–153', focus:'Самарские и Николаевские корни. Здесь же раскрыты линии Толкачёвых и Крятовых.', names:'Михаил Маркович · Григорий Михайлович · Иван Николаевич · Алексей Иванович'},
+    {id:'I581', roman:'III', title:'Семёновы', pages:'155–185', range:'155–185', focus:'Порховская земля и история семьи Павла Васильевича Семёнова.', names:'Василий Семёнович · Павел Васильевич · Матрёна Иоакимовна'},
+    {id:'I141', roman:'IV', title:'Домнины', pages:'189–213', range:'189–213', focus:'История удельных крестьян сельца Лаврентьевки и нескольких поколений Домниных.', names:'Наум Яковлевич · Алексей Наумович · Иван Алексеевич · Пётр Андреевич'},
+    {id:'I39', roman:'V', title:'Неверовы', pages:'215–230', range:'215–230', focus:'Документальная история Неверовых Александровки-Сергеевки и родственные связи с Домниными.', names:'Филипп Сергеевич · Кирилл Филиппович · Павел Кириллович · Ксения Павловна'},
+    {id:'I145', roman:'VI', title:'Суровикины', pages:'233–244', range:'233–244', focus:'История рода от Семёна Кирилловича до семейной линии XX века.', names:'Семён Кириллович · Алексей Семёнович · Кузьма Иванович · Нина Кузьминична'},
+    {id:'I385', roman:'VII', title:'Алексеевы', pages:'247–256', range:'247–256', focus:'Крестьяне Богородицкой волости Порховского уезда и истоки линии Алексеевых.', names:'Алексей Андреевич · Иоаким Алексеевич · Татьяна Яковлевна'}
   ];
   const BRANCHES = [
-    ['Щёлоковы','I378','Раздел I · стр. 13–120'],
-    ['Устиновы','I93','Раздел II · стр. 123–168'],
-    ['Семёновы','I581','Раздел III · стр. 171–204'],
-    ['Домнины','I429','Раздел IV · стр. 207–230'],
-    ['Неверовы','I38','Раздел V · стр. 233–245'],
-    ['Суровикины','I145','Раздел VI · стр. 247–250'],
-    ['Алексеевы','I385','Раздел VII · стр. 251–277'],
+    ['Щёлоковы','I378','Раздел I · стр. 13–109'],
+    ['Устиновы','I93','Раздел II · стр. 111–153'],
+    ['Семёновы','I581','Раздел III · стр. 155–185'],
+    ['Домнины','I429','Раздел IV · стр. 189–213'],
+    ['Неверовы','I38','Раздел V · стр. 215–230'],
+    ['Суровикины','I145','Раздел VI · стр. 233–244'],
+    ['Алексеевы','I385','Раздел VII · стр. 247–256'],
     ['Толкачёвы','I436','Семейная ветвь']
   ];
   const $ = (id) => document.getElementById(id);
@@ -56,11 +48,11 @@
     const view=$('view-tree'), panel=$('tree-start-panel');
     if(!view || !panel) return;
     view.classList.add('tree-start-mode');
-    const featured=BOOK_PEOPLE.map(x=>({person:person(x.id),meta:x})).filter(x=>x.person);
-    renderPeople(featured.map(x=>x.person),$('tree-start-featured'),p=>{
-      const x=featured.find(v=>v.person.id===p.id);
-      return x ? x.meta.chapter+' · стр. '+x.meta.pages : '';
-    });
+    const featuredBox=$('tree-start-featured');
+    if(featuredBox) {
+      featuredBox.innerHTML=BOOK_SECTIONS.map(x=>'<button type="button" class="tree-start-section-card" data-section-person="'+esc(x.id)+'"><span class="tree-start-section-index">РАЗДЕЛ '+esc(x.roman)+' · СТР. '+esc(x.pages)+'</span><strong>'+esc(x.title)+'</strong><span class="tree-start-section-focus">'+esc(x.focus)+'</span><span class="tree-start-section-names">'+esc(x.names)+'</span><span class="tree-start-section-action">Открыть родословную ветвь ↗</span></button>').join('');
+      featuredBox.querySelectorAll('[data-section-person]').forEach(btn=>btn.addEventListener('click',()=>choosePerson(btn.dataset.sectionPerson)));
+    }
     const branchBox=$('tree-start-branches');
     if(branchBox) branchBox.innerHTML=BRANCHES.map(([name,id,desc])=>'<button type="button" class="tree-start-branch" data-branch="'+esc(name)+'"><strong>'+esc(name)+'</strong><span>'+esc(desc)+'</span><span>Исследовать ветвь ↗</span></button>').join('');
     branchBox?.querySelectorAll('[data-branch]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -108,7 +100,7 @@
     if(!view || !heading || $('tree-start-panel')) return;
     const panel=document.createElement('section');
     panel.id='tree-start-panel';
-    panel.innerHTML='<div class="tree-start-intro"><div class="tree-start-kicker">Семейная хроника · 648 персон</div><h2 class="tree-start-title">С чего начнём исследование?</h2><p class="tree-start-copy">Выберите человека, которого знаете, или найдите его по имени. После выбора откроется родственная схема: родители, предки, супруги и потомки — в пределах подтверждённых связей семейного древа.</p></div><label class="tree-start-search"><span class="sr-only">Поиск человека в родословной</span><input id="tree-start-search" type="search" autocomplete="off" placeholder="Имя, фамилия или место проживания…"><span id="tree-start-result-count" class="tree-start-note">648 персон в базе</span></label><div id="tree-start-results" class="tree-start-results" aria-live="polite"></div><button id="tree-start-directory-btn" type="button" class="tree-start-more">Открыть полный каталог персон</button><div class="tree-start-section"><div class="tree-start-section-head"><h2>Персоны, названные в оглавлении книги</h2><span class="tree-start-note">Список по разделам и страницам печатного издания</span></div><div id="tree-start-featured" class="tree-start-people"></div></div><div class="tree-start-section"><div class="tree-start-section-head"><h2>Исследовать по семейной ветви</h2><span class="tree-start-note">Восемь направлений семейной хроники</span></div><div id="tree-start-branches" class="tree-start-branches"></div></div>';
+    panel.innerHTML='<div class="tree-start-intro"><div class="tree-start-kicker">Семейная хроника · 648 персон</div><h2 class="tree-start-title">С чего начнём исследование?</h2><p class="tree-start-copy">Выберите человека, которого знаете, или найдите его по имени. После выбора откроется родственная схема: родители, предки, супруги и потомки — в пределах подтверждённых связей семейного древа.</p></div><label class="tree-start-search"><span class="sr-only">Поиск человека в родословной</span><input id="tree-start-search" type="search" autocomplete="off" placeholder="Имя, фамилия или место проживания…"><span id="tree-start-result-count" class="tree-start-note">648 персон в базе</span></label><div id="tree-start-results" class="tree-start-results" aria-live="polite"></div><button id="tree-start-directory-btn" type="button" class="tree-start-more">Открыть полный каталог персон</button><div class="tree-start-section"><div class="tree-start-section-head"><h2>Путеводитель по разделам книги</h2><span class="tree-start-note">Семь разделов · реальные названия и страницы оглавления</span></div><div id="tree-start-featured" class="tree-start-people"></div></div><div class="tree-start-section"><div class="tree-start-section-head"><h2>Исследовать по семейной ветви</h2><span class="tree-start-note">Семейные ветви для самостоятельного поиска</span></div><div id="tree-start-branches" class="tree-start-branches"></div></div>';
     heading.after(panel);
     $('tree-start-search').addEventListener('input',e=>{showAll=false;directoryMode=false;$('tree-start-more')?.remove();updateSearch(e.target.value);});
     $('tree-start-directory-btn').addEventListener('click',()=>showDirectory());
@@ -125,7 +117,21 @@
     }
     const originalSelect=window.selectPerson;
     if(typeof originalSelect==='function' && !originalSelect.__treeStartWrapped){
-      const wrapped=function(...args){const result=originalSelect.apply(this,args);showExplorer();return result;};
+      const wrapped=function(...args){
+        const result=originalSelect.apply(this,args);
+        showExplorer();
+        requestAnimationFrame(()=>{
+          const dossier=$('person-dossier');
+          if(!dossier) return;
+          dossier.classList.remove('dossier-arrival');
+          void dossier.offsetWidth;
+          dossier.classList.add('dossier-arrival');
+          dossier.scrollIntoView({behavior:'smooth',block:'center'});
+          const heading=dossier.querySelector('h2');
+          if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}
+        });
+        return result;
+      };
       wrapped.__treeStartWrapped=true;window.selectPerson=wrapped;
     }
     const originalBranch=window.openTreeByLineage;
