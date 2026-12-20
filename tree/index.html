@@ -1879,14 +1879,17 @@
             <p class="label-voice">Раздел 03 · Архив семьи</p>
             <h1 id="archive-title">Архив документов и указатели</h1>
             <p class="muted">
-              Материалы Части II печатного издания (стр. 291–342): ревизские сказки, выписки из метрических книг, прошения, именной и иерархический географический указатели.
+              Материалы Части II печатного издания (стр. 275–342): ревизские сказки, выписки из метрических книг, прошения, именной и иерархический географический указатели.
             </p>
           </div>
 
-          <div class="pill-tabs" role="tablist" aria-label="Подразделы архива">
-            <button type="button" class="pill-tab active" data-arch="revisions" onclick="switchArchiveTab('revisions', this)">Ревизские сказки и списки</button>
-            <button type="button" class="pill-tab" data-arch="metrics" onclick="switchArchiveTab('metrics', this)">Метрики и прошения</button>
-            <button type="button" class="pill-tab" data-arch="geo" onclick="switchArchiveTab('geo', this)">География и указатели</button>
+          <div class="pill-tabs" role="tablist" aria-label="Разделы семейного архива">
+            <button type="button" class="pill-tab active" data-arch="revisions" onclick="switchArchiveTab('revisions', this)">Ревизские сказки и метрики</button>
+            <button type="button" class="pill-tab" data-arch="metrics" onclick="switchArchiveTab('metrics', this)">Картографические материалы</button>
+            <button type="button" class="pill-tab" data-arch="press" onclick="switchArchiveTab('press', this)">Периодическая печать</button>
+            <button type="button" class="pill-tab" data-arch="personal" onclick="switchArchiveTab('personal', this)">Личные документы</button>
+            <button type="button" class="pill-tab" data-arch="sources" onclick="switchArchiveTab('sources', this)">Источники и литература</button>
+            <button type="button" class="pill-tab" data-arch="geo" onclick="switchArchiveTab('geo', this)">Географический указатель</button>
           </div>
 
           <!-- Подраздел 1: Ревизские сказки -->
@@ -1898,70 +1901,22 @@
           <div id="arch-metrics" class="arch-subview" style="display:none;">
             <div class="archive-list" id="metrics-list"></div>
           </div>
+          <div id="arch-press" class="arch-subview" style="display:none;"><div class="archive-list" id="press-list"></div></div>
+          <div id="arch-personal" class="arch-subview" style="display:none;">
+            <div class="gilt-frame" style="padding:20px;">
+              <h3>Личные документы</h3>
+              <p class="muted">В печатной части II представлены военные, учётные и семейные документы (стр. 310–316, 328–335). Онлайн-публикация этих материалов отложена до отдельной проверки прав доступа и приватности.</p>
+              <p class="label-voice">Материалы пока не открыты для публичного просмотра.</p>
+            </div>
+          </div>
+          <div id="arch-sources" class="arch-subview" style="display:none;"><div class="archive-list" id="sources-list"></div></div>
 
           <!-- Подраздел 3: Географический и именной указатели + векторная карта -->
           <div id="arch-geo" class="arch-subview" style="display:none;">
-            <div class="geo-map-box">
-              <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:var(--space-sm);margin-bottom:var(--space-md);">
-                <div>
-                  <span class="label-voice">Историко-географическая схема родов</span>
-                  <h3>Основные регионы хроники: Псковщина — Поволжье — Южный Урал — Москва</h3>
-                </div>
-                <span class="muted" style="font-size:0.875rem;">Нажмите на точку поселения на карте</span>
-              </div>
-              <div class="geo-map-frame">
-                <svg viewBox="0 0 920 380" width="100%" height="360" role="img" aria-label="Векторная схема исторической географии семьи от Псковской губернии до Оренбуржья">
-                  <!-- Сетка координат -->
-                  <g stroke="var(--outline-variant)" stroke-width="0.7" stroke-dasharray="4 4">
-                    <line x1="0" y1="95" x2="920" y2="95" />
-                    <line x1="0" y1="190" x2="920" y2="190" />
-                    <line x1="0" y1="285" x2="920" y2="285" />
-                    <line x1="230" y1="0" x2="230" y2="380" />
-                    <line x1="460" y1="0" x2="460" y2="380" />
-                    <line x1="690" y1="0" x2="690" y2="380" />
-                  </g>
-                  <!-- Реки Волга и Яик (Урал) -->
-                  <path d="M 330 60 C 370 110, 460 155, 505 220 C 535 265, 515 320, 495 365" fill="none" stroke="var(--data-4)" stroke-width="2.5" opacity="0.45" />
-                  <path d="M 790 95 C 760 150, 745 210, 725 265 C 710 305, 685 340, 675 365" fill="none" stroke="var(--data-4)" stroke-width="2.5" opacity="0.45" />
-                  <text x="518" y="295" font-family="PT Serif, serif" font-style="italic" font-size="12" fill="var(--data-4)">р. Волга</text>
-                  <text x="752" y="215" font-family="PT Serif, serif" font-style="italic" font-size="12" fill="var(--data-4)">р. Яик (Урал)</text>
-
-                  <!-- Траектории переселений -->
-                  <path d="M 135 120 Q 250 110 345 145" fill="none" stroke="var(--primary)" stroke-width="1.6" stroke-dasharray="5 4" />
-                  <path d="M 135 120 Q 420 205 690 235" fill="none" stroke="var(--secondary)" stroke-width="1.6" stroke-dasharray="5 4" />
-                  <path d="M 525 190 L 690 235" fill="none" stroke="var(--outline)" stroke-width="1.6" />
-
-                  <!-- Точки поселений -->
-                  <g class="tree-node-btn" onclick="focusPlace('Пятчино')">
-                    <circle cx="135" cy="120" r="8" fill="var(--secondary)" stroke="var(--background)" stroke-width="2" />
-                    <text x="135" y="102" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="14" font-weight="700" fill="var(--on-surface)">Псковщина (Пятчино, Ветошки)</text>
-                    <text x="135" y="142" text-anchor="middle" font-family="PT Serif, serif" font-size="11" fill="var(--on-surface-variant)">N57.91° E29.27° · Алексеевы, Семёновы</text>
-                  </g>
-
-                  <g class="tree-node-btn" onclick="focusPlace('Новый Городок')">
-                    <circle cx="345" cy="145" r="8" fill="var(--primary)" stroke="var(--background)" stroke-width="2" />
-                    <text x="345" y="128" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="14" font-weight="700" fill="var(--on-surface)">Подмосковье (Б. Жеребцы, Щёлково)</text>
-                    <text x="345" y="167" text-anchor="middle" font-family="PT Serif, serif" font-size="11" fill="var(--on-surface-variant)">Сергей Иванович Щёлков</text>
-                  </g>
-
-                  <g class="tree-node-btn" onclick="focusPlace('Самара')">
-                    <circle cx="525" cy="190" r="9" fill="var(--primary)" stroke="var(--background)" stroke-width="2" />
-                    <text x="525" y="172" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="14" font-weight="700" fill="var(--on-surface)">Самара, с. Украйна, Б. Дергуновка</text>
-                    <text x="525" y="212" text-anchor="middle" font-family="PT Serif, serif" font-size="11" fill="var(--on-surface-variant)">Устиновы, Неверовы, Домнины</text>
-                  </g>
-
-                  <g class="tree-node-btn" onclick="focusPlace('Ленинский')">
-                    <circle cx="690" cy="235" r="10" fill="var(--primary)" stroke="var(--background)" stroke-width="2" />
-                    <text x="690" y="260" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="14" font-weight="700" fill="var(--primary)">Причаганье: Ленинский, Грязной, Гнилой Умет</text>
-                    <text x="690" y="276" text-anchor="middle" font-family="PT Serif, serif" font-size="11" fill="var(--on-surface-variant)">N51.94° E51.38° · Щёлоковы, Бокаушины, Помятун</text>
-                  </g>
-                </svg>
-              </div>
-              <p id="geo-focus-note" class="muted" style="margin-top:var(--space-md);">
-                Нажмите на любой узел карты, чтобы отфильтровать таблицу географического указателя.
-              </p>
+            <div class="gilt-frame" style="padding:16px;margin-bottom:var(--space-md);">
+              <span class="label-voice">Иерархический географический указатель</span>
+              <p style="margin:6px 0 0;">Транскрипция указателя из книги, страницы 260–262. Географические названия сохранены в написании печатного издания; номера относятся к страницам книги.</p>
             </div>
-
             <div class="filter-bar">
               <div class="field-group">
                 <label for="index-search" class="field-label">Поиск по указателю мест и имён</label>
@@ -1976,10 +1931,10 @@
               <table class="chronicle-table">
                 <thead>
                   <tr>
-                    <th>Населённый пункт / Регион</th>
-                    <th>Историческая принадлежность</th>
-                    <th>Связанные роды и события</th>
-                    <th>Координаты / Сведения</th>
+                    <th>Географическое название</th>
+                    <th>Раздел указателя</th>
+                    <th>Страницы книги</th>
+                    <th>Источник</th>
                   </tr>
                 </thead>
                 <tbody id="geo-index-body"></tbody>
@@ -2012,10 +1967,6 @@
             </div>
 
             <!-- Единственная вкладка: Аннотация к книге -->
-            <div>
-              <div class="pill-tabs" style="justify-content:flex-start;" role="tablist" aria-label="Описание издания">
-                <button type="button" class="pill-tab active" data-book="cover" onclick="switchBookTab('cover', this)">Аннотация к книге</button>
-              </div>
             <div>
               <div class="pill-tabs" style="justify-content:flex-start;" role="tablist" aria-label="Описание издания">
                 <button type="button" class="pill-tab active" data-book="cover" onclick="switchBookTab('cover', this)">📖 Аннотация к книге</button>
@@ -21225,6 +21176,163 @@ function initLeafletMap() {
     }
 
 
+
+    const ARCHIVE_CATALOG = {
+      revisions: [
+        ["Обложка книги ревизских сказок 8-й ревизии казаков Бузулукского уезда, 1834 г.","276","Ревизские сказки"],
+        ["Метрическая книга села Лаврентьевки, 1900 г.","277","Метрические книги"],
+        ["Метрическая книга Озёрного Посёлка Спасо-Преображенской единоверческой церкви, 1888 г.","279","Метрические книги"],
+        ["Метрическая книга села Украинки Николаевского уезда, 1889 г.","281","Метрические книги"],
+        ["Метрическая книга Грязновского поселка Пророко-Ильинской церкви, 1911 г.","283","Метрические книги"],
+        ["Именной список старшин и казаков Яицкого войска и их детей, 1773 г.","284–285","Списки казачьего войска"],
+        ["Семья Андрея Семёновича Щёлокова в ревизской сказке УКВ, 1834 г.","286","Ревизские сказки"],
+        ["Семейный состав Устинова Михаила Марковича: Большая Дергуновка, 1850 г.","288","Ревизские сказки"],
+        ["Семейный состав Устинова Михаила Марковича: Самара, 1857 г.","290","Ревизские сказки"],
+        ["Посемейная перепись Устиновых, 1874 г.","292","Посемейные списки"],
+        ["Запись № 111 о рождении Алексеева Иоакима, 7 сентября 1877 г.","294","Метрические книги"],
+        ["Запись № 32 о рождении Домнина Андрея Ивановича, 1874 г.","296","Метрические книги"],
+        ["Запись № 74 о рождении Алексеевой Александры Никоновны, 3 мая 1890 г.","298","Метрические книги"],
+        ["Запись № 15 о рождении Устинова Алексея Ивановича, 3 марта 1883 г.","300","Метрические книги"],
+        ["Запись № 36 о браке Устинова Алексея Ивановича и Толкачёвой Анны Сысоевны, 2 ноября 1901 г.","302","Метрические книги"],
+        ["Запись № 4 о рождении Неверовой Ксении Павловны, 1902 г.","304","Метрические книги"],
+        ["Запись № 96 о рождении Устиновой Прасковьи Алексеевны, 25 октября 1910 г.","306","Метрические книги"],
+        ["Запись № 18 о рождении Устиновой Анны Алексеевны, 29 января 1914 г.","308","Метрические книги"]
+      ],
+      metrics: [
+        ["План расширения Самары, 1852–1853 гг.","317","Картографические материалы"],
+        ["Село Украинка на карте Августовской волости Николаевского уезда Самарской губернии, 1868–1909 гг.","318","Картографические материалы"],
+        ["Предполагаемое местонахождение Пророко-Ильинской церкви на карте посёлка Ленинский. Координаты: 51.936202, 51.389344.","319","Картографические материалы"]
+      ],
+      press: [
+        ["«Уральские войсковые ведомости», № 50, 25 декабря 1894 г.","320","Периодическая печать"],
+        ["«Оренбургские епархиальные ведомости», № 4, 15 февраля 1905 г. Текст на обороте.","321–322","Периодическая печать"],
+        ["Технические результаты спортсменов: С. Щёлков — 7705 очков. «Лёгкая атлетика», № 121, 25 мая 1968 г.","323","Периодическая печать"],
+        ["Статья о сильнейших десятиборцах СССР. «Советский спорт», № 218, 16 сентября 1967 г.","325","Периодическая печать"],
+        ["Выдержка из газеты «Советский спорт», № 154, 3 июля 1968 г.","327","Периодическая печать"]
+      ],
+      sources: [
+        ["Архивные материалы: ревизские сказки, архивные дела ГАПО, ОГАОО, ЦГАСО и РГВИА.","337–338","Источники"],
+        ["Печатные издания по истории казачества, региональной истории и генеалогии.","338–339","Литература"],
+        ["Периодические издания: «Советский спорт», «Лёгкая атлетика», «Уральские войсковые ведомости», «Оренбургские епархиальные ведомости».","339–340","Периодика"],
+        ["Электронные ресурсы и интернет-публикации.","340–342","Электронные ресурсы"],
+        ["Аудиовизуальный источник: документальный телефильм «Знакомьтесь — десятиборье!», 1979 г.","342","Аудиовизуальные источники"]
+      ]
+    };
+
+    const GEO_INDEX = [
+      ["Губернии и области","Киевская губерния","238"],
+      ["Губернии и области","Ленинградская область","178"],
+      ["Губернии и области","Московская область","72, 81–82"],
+      ["Губернии и области","Оренбургская губерния","270"],
+      ["Губернии и области","Оренбургская область","67, 70, 181, 185"],
+      ["Губернии и области","Пензенская губерния","191"],
+      ["Губернии и области","Псковская губерния","8, 157, 159, 162, 250, 253, 269, 273"],
+      ["Губернии и области","Псковская область","98, 170, 172, 270"],
+      ["Губернии и области","Рязанская губерния","153"],
+      ["Губернии и области","Самарская губерния","8, 114–115, 121–122, 128–130, 135, 150, 190–191, 200, 213, 216, 224, 269, 272, 318"],
+      ["Губернии и области","Самарская область","67"],
+      ["Губернии и области","Саратовская губерния","115–116, 268, 288"],
+      ["Губернии и области","Тамбовская губерния","191"],
+      ["Губернии и области","Ташкентская область","206"],
+      ["Губернии и области","Уральская область","42–43, 58, 67, 74, 77, 267, 283, 322"],
+      ["Губернии и области","Чкаловская область","67, 70, 181, 206, 208, 235"],
+      ["Уезды, округа и войсковые земли","Бузулукский уезд","122, 128, 190–191, 194, 216–217, 221, 270–271, 276–277"],
+      ["Уезды, округа и войсковые земли","Николаевский уезд","114–116, 122, 127, 129–130, 133, 143, 145, 150, 153, 235, 268–269, 272, 281, 288, 318"],
+      ["Уезды, округа и войсковые земли","Порховский уезд","159, 161–162, 167, 175, 250, 253, 269–274"],
+      ["Уезды, округа и войсковые земли","Уральский округ","67"],
+      ["Уезды, округа и войсковые земли","Уральское казачье войско","8, 15–16, 29, 31, 33, 41, 43, 47, 50, 52, 60–61, 64, 66, 122, 274"],
+      ["Города","Ангрен","206"],
+      ["Города","Куйбышев","97"],
+      ["Города","Оренбург","96, 267–268, 321–322, 334"],
+      ["Города","Самара","15, 22, 30, 116, 118–120, 122–125, 127, 129, 145, 153, 268"],
+      ["Города","Уральск","30–31, 34, 50, 56, 59"],
+      ["Города","Шяуляй","169"],
+      ["Сёла","Александровка (Александровка-Сергеевка)","191, 216–217, 220–222, 224, 226, 271"],
+      ["Сёла","Большая Дергуновка","116, 268, 288"],
+      ["Сёла","Дубровно","159–160, 164"],
+      ["Сёла","Лаврентьевка","190–195, 198, 200–204, 206, 208, 210, 213, 227, 270–271"],
+      ["Сёла","Украинка","63, 129, 143, 145, 150, 153, 235–238, 240, 268–269, 272"],
+      ["Сёла","Хавки","115, 122"],
+      ["Деревни","Большие Жеребцы","81"],
+      ["Деревни","Ветошки","252, 254, 273"],
+      ["Деревни","Вольная Болотня","157, 159, 162, 269"],
+      ["Деревни","Грибановка","128, 134"],
+      ["Деревни","Кусмерки","50"],
+      ["Деревни","Малаховка","157, 163–164, 167, 169, 172, 175, 180, 269–270"],
+      ["Деревни","Пятчино","157, 167, 175, 250, 252, 254, 272–273"],
+      ["Посёлки, станицы и хутора","Гнилой Умёт","26, 30–31, 266"],
+      ["Посёлки, станицы и хутора","Грязной Умёт","31, 35, 38, 43, 45, 47, 54–56, 62–63, 65–68, 98, 106, 139, 146, 150, 176, 178, 182, 238, 267, 270, 322"],
+      ["Посёлки, станицы и хутора","Малаховка","72–73"],
+      ["Посёлки, станицы и хутора","Новый Городок","82"],
+      ["Посёлки, станицы и хутора","Осочный","68, 202, 210"],
+      ["Посёлки, станицы и хутора","Первомайский","67"],
+      ["Посёлки, станицы и хутора","Плаксин","129–130, 139, 145, 150, 153, 269"],
+      ["Посёлки, станицы и хутора","Починок","178"],
+      ["Посёлки, станицы и хутора","Ростоши","101, 268"],
+      ["Посёлки, станицы и хутора","Соболевская станица","34, 43, 47–48, 55"],
+      ["Реки","Балабанка","235"],
+      ["Реки","Большой Иргиз","129, 145"],
+      ["Реки","Сухой Тананык","191"],
+      ["Реки","Чаган","14–17, 23, 26, 29, 31, 62"],
+      ["Реки","Яик","14–15, 22–23, 26–28, 104–105"],
+      ["Разное","Еднорожец","136, 140"]
+    ];
+
+    function renderArchiveCatalog() {
+      const targets = { revisions: "revisions-list", metrics: "metrics-list", press: "press-list", sources: "sources-list" };
+      Object.entries(targets).forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = ARCHIVE_CATALOG[key].map(item => `
+          <article class="archive-entry" style="padding:14px 16px;border-bottom:1px solid var(--outline-variant);display:flex;justify-content:space-between;gap:16px;align-items:flex-start;">
+            <div><strong>${item[0]}</strong><div class="muted" style="font-size:.85rem;margin-top:4px;">${item[2]}</div></div>
+            <span class="label-voice" style="white-space:nowrap;">стр. ${item[1]}</span>
+          </article>
+        `).join('');
+      });
+    }
+
+    function switchArchiveTab(tab, btnEl, silent) {
+      const allowed = ["revisions", "metrics", "press", "personal", "sources", "geo"];
+      if (!allowed.includes(tab)) tab = "revisions";
+      state.archiveTab = tab;
+      document.querySelectorAll('[data-arch]').forEach(btn => btn.classList.toggle('active', btn.dataset.arch === tab));
+      document.querySelectorAll('.arch-subview').forEach(panel => { panel.style.display = panel.id === "arch-" + tab ? "block" : "none"; });
+      if (tab === "geo") renderGeoIndex();
+      if (!silent) persistAppState();
+    }
+
+    function renderGeoIndex() {
+      const body = document.getElementById('geo-index-body');
+      if (!body) return;
+      const q = (document.getElementById('index-search')?.value || '').trim().toLocaleLowerCase('ru');
+      const rows = GEO_INDEX.filter(row => !q || row.join(' ').toLocaleLowerCase('ru').includes(q));
+      body.innerHTML = rows.map(row => `<tr><td>${row[1]}</td><td>${row[0]}</td><td>${row[2]}</td><td>Указатель книги</td></tr>`).join('');
+      const note = document.getElementById('geo-focus-note');
+      if (note) note.textContent = `Показано записей: ${rows.length} из ${GEO_INDEX.length}. Источник: иерархический географический указатель книги, стр. 260–262.`;
+    }
+
+    function resetGeoSearch() {
+      const input = document.getElementById('index-search');
+      if (input) input.value = '';
+      renderGeoIndex();
+    }
+
+    function focusPlace(place) {
+      const input = document.getElementById('index-search');
+      if (input) input.value = place || '';
+      renderGeoIndex();
+    }
+
+    function switchBookTab(tab, btnEl) {
+      if (!document.getElementById('book-tab-' + tab)) tab = 'cover';
+      state.bookTab = tab;
+      document.querySelectorAll('[data-book]').forEach(btn => btn.classList.toggle('active', btn.dataset.book === tab));
+      document.querySelectorAll('.book-tab-panel').forEach(panel => { panel.style.display = panel.id === 'book-tab-' + tab ? 'block' : 'none'; });
+      persistAppState();
+    }
+
+
     function openFullscreenPhoto(src, caption) {
       const modal = document.getElementById('photo-fullscreen-modal');
       const img = document.getElementById('fs-main-img');
@@ -21261,7 +21369,9 @@ function applyStateToUI() {
       filterPersons();
       renderSavedList();
       if (typeof filterGallery === 'function') filterGallery(state.galleryFilter);
-      if (typeof switchBookTab === 'function') switchBookTab(state.bookTab);
+      if (typeof renderArchiveCatalog === 'function') renderArchiveCatalog();
+      if (typeof switchArchiveTab === 'function') switchArchiveTab(state.archiveTab || 'revisions', null, true);
+      if (typeof switchBookTab === 'function') switchBookTab(state.bookTab || 'cover');
     }
 
   </script>
