@@ -21024,10 +21024,9 @@
     
     function filterMapPoints(cat, btn) {
       state.mapFilter = cat || 'all';
-      if (btn) {
-        const tabs = document.querySelectorAll('.pill-tabs [data-mapfilter]');
-        tabs.forEach(t => t.classList.toggle('active', t === btn));
-      }
+      const tabs = document.querySelectorAll('.pill-tabs [data-mapfilter]');
+      const activeTab = btn || document.querySelector('[data-mapfilter="' + state.mapFilter + '"]');
+      tabs.forEach(t => t.classList.toggle('active', t === activeTab));
       if (leafletMapInstance && typeof L !== 'undefined') {
         updateLeafletMarkers();
       } else {
