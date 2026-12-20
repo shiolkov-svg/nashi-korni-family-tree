@@ -1546,13 +1546,13 @@
               <span class="home-eyebrow"><span class="home-eyebrow-rule"></span> Семейный историко-родословный архив <span class="home-eyebrow-rule"></span></span>
               <h1 id="home-title">Сквозь века <em>и судьбы</em></h1>
               <p class="hero-subtitle">
-                Истории восьми семейных родов, восстановленные по архивным документам, фотографиям и воспоминаниям потомков. От казачьих поселений Урала до Поволжья и Псковской земли.
+                Истории девяти самостоятельных семейных родов, восстановленные по архивным документам, фотографиям и воспоминаниям потомков. От казачьих поселений Урала до Поволжья и Псковской земли.
               </p>
               <div class="hero-actions">
                 <a href="/tree/" class="btn btn-primary home-primary-action" onclick="navigateTo(event, 'tree')">Исследовать родословную <span aria-hidden="true">↗</span></a>
                 <a href="/book/" class="btn btn-secondary home-secondary-action" onclick="navigateTo(event, 'book')">О семейной книге</a>
               </div>
-              <div class="home-hero-meta"><span>1736—2026</span><i></i><span>8 семейных родов</span><i></i><span>Живая память поколений</span></div>
+              <div class="home-hero-meta"><span>1736—2026</span><i></i><span>9 семейных родов</span><i></i><span>Живая память поколений</span></div>
               <div class="backdrop-caption">
                 Архивная заставка · Южный Урал, Причаганье, Самарское Поволжье и Псковский край (1736–2026)
               </div>
@@ -1563,7 +1563,7 @@
           <div class="ruled figures-strip" aria-label="Масштаб исследования">
             <div class="figure-item">
               <div class="label-voice">Родовые линии</div>
-              <div class="figure-value">8 родов</div>
+              <div class="figure-value">9 родов</div>
               <div class="figure-caption">соединены браками и судьбами</div>
             </div>
             <div class="figure-item">
@@ -1599,7 +1599,7 @@
               </blockquote>
             </div>
 
-            <aside class="lineages-panel" aria-label="Восемь родов хроники">
+            <aside class="lineages-panel" aria-label="Девять родов хроники">
               <p class="label-voice">Роды хроники</p>
               <h3>Выберите фамильную ветвь</h3>
               <p class="muted" style="font-size:0.9375rem;margin-top:var(--space-xs);">
@@ -1634,6 +1634,10 @@
                   <span class="lineage-name">Толкачёвы</span>
                   <span class="lineage-region">Поволжье · хутор Плаксин</span>
                 </a>
+                <a href="/tree/" class="lineage-btn" onclick="openTreeByLineage(event, 'Крятовы')">
+                  <span class="lineage-name">Крятовы</span>
+                  <span class="lineage-region">Поволжье · Оренбуржье</span>
+                </a>
                 <a href="/tree/" class="lineage-btn" onclick="openTreeByLineage(event, 'Суровикины')">
                   <span class="lineage-name">Суровикины</span>
                   <span class="lineage-region">с. Украйна · п. Осочный / Самаркин</span>
@@ -1647,14 +1651,14 @@
           <!-- ИНТЕРАКТИВНОЕ ДРЕВО ПРЯМО НА ГЛАВНОЙ СТРАНИЦЕ -->
           <div class="section-title-rule" style="margin-top:var(--space-xl);">
             <p class="label-voice">Быстрый доступ · Родословное древо</p>
-            <h2>Родословное древо 8 семейных родов</h2>
+            <h2>Родословное древо 9 семейных родов</h2>
             <p class="muted">
               Выберите ветвь рода для мгновенного построения древа или введите имя предка в строку поиска.
             </p>
           </div>
 
           <!-- Быстрые кнопки выбора рода -->
-          <div class="home-lineage-grid" aria-label="Восемь семейных родов">
+          <div class="home-lineage-grid" aria-label="Девять семейных родов">
             <button type="button" class="lineage-btn home-lineage-card" onclick="openTreeByLineage(event, 'Щёлоковы')"><span class="home-lineage-index">01</span><span class="home-lineage-name">Щёлоковы</span><span class="home-lineage-open">Открыть ветвь ↗</span></button>
             <button type="button" class="lineage-btn home-lineage-card" onclick="openTreeByLineage(event, 'Устиновы')"><span class="home-lineage-index">02</span><span class="home-lineage-name">Устиновы</span><span class="home-lineage-open">Открыть ветвь ↗</span></button>
             <button type="button" class="lineage-btn home-lineage-card" onclick="openTreeByLineage(event, 'Семёновы')"><span class="home-lineage-index">03</span><span class="home-lineage-name">Семёновы</span><span class="home-lineage-open">Открыть ветвь ↗</span></button>
@@ -1663,6 +1667,7 @@
             <button type="button" class="lineage-btn home-lineage-card" onclick="openTreeByLineage(event, 'Суровикины')"><span class="home-lineage-index">06</span><span class="home-lineage-name">Суровикины</span><span class="home-lineage-open">Открыть ветвь ↗</span></button>
             <button type="button" class="lineage-btn home-lineage-card" onclick="openTreeByLineage(event, 'Алексеевы')"><span class="home-lineage-index">07</span><span class="home-lineage-name">Алексеевы</span><span class="home-lineage-open">Открыть ветвь ↗</span></button>
             <button type="button" class="lineage-btn home-lineage-card" onclick="openTreeByLineage(event, 'Толкачёвы')"><span class="home-lineage-index">08</span><span class="home-lineage-name">Толкачёвы</span><span class="home-lineage-open">Открыть ветвь ↗</span></button>
+            <button type="button" class="lineage-btn home-lineage-card" onclick="openTreeByLineage(event, 'Крятовы')"><span class="home-lineage-index">09</span><span class="home-lineage-name">Крятовы</span><span class="home-lineage-open">Открыть ветвь ↗</span></button>
           </div>
 
           <!-- Живой поиск предка -->
@@ -1766,7 +1771,7 @@
             <p class="label-voice">Раздел 01 · Родословная</p>
             <h1 id="tree-title">Интерактивное родословное древо</h1>
             <p class="muted">
-              Интерактивная поколенная роспись и единый генеалогический архив 8 семейных родов — <strong>Щёлоковых, Устиновых, Семёновых, Домниных, Неверовых, Суровикиных, Алексеевых и Толкачёвых</strong> (648 представителей, XVIII–XXI вв.).
+              Интерактивная поколенная роспись и единый генеалогический архив 9 семейных родов — <strong>Щёлоковых, Устиновых, Семёновых, Домниных, Неверовых, Суровикиных, Алексеевых и Толкачёвых</strong> (648 представителей, XVIII–XXI вв.).
             </p>
             <p class="muted" style="margin-top:var(--space-xs);">
               Исследуйте 300-летнее переплетение семейных линий, архивные выписки из ревизских сказок 1765–1850 гг., метрических книг и персональные биографии предков. Выберите режим просмотра: <strong>«Герои книги»</strong> для изучения ключевых фигур монографии или <strong>«Полный архив»</strong> для поиска всех представителей родов.
@@ -1847,7 +1852,8 @@
                 <option value="Неверовы">Раздел V · Неверовы (с. Александровка-Сергеевка)</option>
                 <option value="Суровикины">Раздел VI · Суровикины (с. Украинка, п. Осочный)</option>
                 <option value="Алексеевы">Раздел VII · Алексеевы (Порховский уезд · Псковщина)</option>
-                <option value="Толкачёвы">Раздел VII · Толкачёвы (хутор Плаксин)</option>
+                <option value="Толкачёвы">Толкачёвы (хутор Плаксин)</option>
+                <option value="Крятовы">Крятовы (Поволжье / Оренбуржье)</option>
                 <option value="Другие роды">Смежные роды и родственные связи</option>
               </select>
             </div>
@@ -2151,7 +2157,7 @@
             <p class="label-voice">Проект nashi-korni.ru</p>
             <h3 style="margin-bottom:var(--space-xs);">Сквозь века и судьбы</h3>
             <p class="muted" style="font-size:0.9375rem;">
-              Цифровой архив и семейная хроника родов Щёлоковых, Устиновых, Семёновых, Домниных, Неверовых, Суровикиных, Алексеевых и Толкачёвых.
+              Цифровой архив и семейная хроника родов Щёлоковых, Устиновых, Семёновых, Домниных, Неверовых, Суровикиных, Алексеевых, Толкачёвых и Крятовых.
             </p>
           </div>
           <div>
@@ -2189,7 +2195,7 @@
 
     const ROUTE_META = {
       home: { path: 'Главная', subtitle: 'Главная страница семейной хроники' },
-      tree: { path: 'Родословная', subtitle: 'Интерактивное родословное древо 8 родов (648 предков)' },
+      tree: { path: 'Родословная', subtitle: 'Интерактивное родословное древо 9 родов (648 предков)' },
       gallery: { path: 'Фотогалерея', subtitle: 'Архив оцифрованных семейных снимков' },
       maps: { path: 'Карты родов', subtitle: 'География проживания и миграции предков' },
       archive: { path: 'Архив семьи', subtitle: 'Первичные документы и материалы' },
@@ -17560,6 +17566,7 @@
           'Неверовы': 'I38',
           'Алексеевы': 'I385',
           'Толкачёвы': 'I436',
+          'Крятовы': 'I576',
           'Суровикины': 'I145'
         };
         const targetId = lineageKeyPersons[lin];
@@ -17732,6 +17739,7 @@
         'Неверовы': 'I38',
         'Алексеевы': 'I385',
         'Толкачёвы': 'I436',
+          'Крятовы': 'I576',
         'Суровикины': 'I145'
       };
 
@@ -17953,7 +17961,9 @@
 
       const filtered = PERSONS.filter(p => {
         if (state.treeDisplayMode === 'book' && !p.isBookMain) return false;
-        if (lin !== 'all' && p.lineage !== lin) return false;
+        if (lin === 'Крятовы') {
+          if (!/крятов/i.test((p.surname || '') + ' ' + (p.name || ''))) return false;
+        } else if (lin !== 'all' && p.lineage !== lin) return false;
         if (era !== 'all' && p.era !== era) return false;
         if (sex !== 'all' && p.sex !== sex) return false;
         if (q) {
