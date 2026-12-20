@@ -1694,7 +1694,7 @@
               <button type="button" class="pill-tab" data-chapter="Домнины" onclick="filterByChapter('Домнины', this)" style="font-size:0.82rem;padding:6px 12px;">Раздел IV · Домнины</button>
               <button type="button" class="pill-tab" data-chapter="Неверовы" onclick="filterByChapter('Неверовы', this)" style="font-size:0.82rem;padding:6px 12px;">Раздел V · Неверовы</button>
               <button type="button" class="pill-tab" data-chapter="Суровикины" onclick="filterByChapter('Суровикины', this)" style="font-size:0.82rem;padding:6px 12px;">Раздел VI · Суровикины</button>
-              <button type="button" class="pill-tab" data-chapter="Алексеевы" onclick="filterByChapter('Алексеевы', this)" style="font-size:0.82rem;padding:6px 12px;">Раздел VII · Алексеевы и Толкачёвы</button>
+              <button type="button" class="pill-tab" data-chapter="Алексеевы" onclick="filterByChapter('Алексеевы', this)" style="font-size:0.82rem;padding:6px 12px;">Раздел VII · Алексеевы</button>
             </div>
           </div>
 
@@ -12379,7 +12379,7 @@
     "sex": "M",
     "lineage": "Другие роды",
     "era": "XX",
-    "dates": "13 OCT 1941 — 1994",
+    "dates": "13 OCT 1941 — 31 MAY 1994",
     "place": "Поволжье / Оренбуржье",
     "role": "",
     "bio": "",
@@ -13781,7 +13781,7 @@
     "sex": "F",
     "lineage": "Устиновы",
     "era": "XX",
-    "dates": "род. 10 NOV 1910",
+    "dates": "род. 25 OCT 1910",
     "place": "с.Украинка Самарской Губернии",
     "role": "",
     "bio": "Родилась предположительно в С. Украйна, Николаевский уезд, Больше-Черниговская волость Крестные родители: Жданов ЯковАбрамович и Толкачева Евдокия Сысоевна.",
@@ -16213,7 +16213,7 @@
     "sex": "F",
     "lineage": "Устиновы",
     "era": "XX",
-    "dates": "род. 29 JAN 1914",
+    "dates": "род. 29 JAN 1914 — 15 MAR 1994",
     "place": "Самарская область, Большечерниговский муниципальный район, Сельское поселение Украинка, село Украинка",
     "role": "",
     "bio": "Родилась предположительно в С. Украйна, Николаевский уезд, Больше-Черниговская волость.",
@@ -17698,6 +17698,11 @@
     }
 
 
+    function formatGenealogyDates(value) {
+      if (!value) return '';
+      const months = { JAN:'янв.', FEB:'февр.', MAR:'мар.', APR:'апр.', MAY:'мая', JUN:'июня', JUL:'июля', AUG:'авг.', SEP:'сент.', OCT:'окт.', NOV:'нояб.', DEC:'дек.' };
+      return String(value).replace(/@#D[A-Z]+@/gi, '').replace(/\bABT\b/gi, 'ок.').replace(/\bCAL\b/gi, 'ок.').replace(/\bAFT\b/gi, 'после').replace(/\bBEF\b/gi, 'до').replace(/\bBET\b/gi, 'между').replace(/\bAND\b/gi, 'и').replace(/\b(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b/gi, m => months[m.toUpperCase()] || m).replace(/\s+/g, ' ').trim();
+    }
     function renderDynamicTree(p) {
       const homeCanvas = document.getElementById('home-tree-canvas');
       const treeCanvas = document.getElementById('dynamic-tree-canvas');
@@ -17841,7 +17846,7 @@
               ${bookBadge}
             </div>
             <h3>${p.name}</h3>
-            <div class="dates">${p.dates}</div>
+            <div class="dates">${formatGenealogyDates(p.dates)}</div>
             <div class="place">${p.place}</div>
             ${p.role ? `<div class="role">${p.role}</div>` : ''}
           </button>`;
@@ -17923,7 +17928,7 @@
         <dl class="dossier-meta">
           <div>
             <dt>Годы жизни / упоминания</dt>
-            <dd>${p.dates}</dd>
+            <dd>${formatGenealogyDates(p.dates)}</dd>
           </div>
           <div>
             <dt>Основное место</dt>
@@ -17986,7 +17991,7 @@
           <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--space-xs) 0;border-bottom:1px solid var(--outline-variant);">
             <button type="button" style="background:none;border:none;padding:0;text-align:left;cursor:pointer;font-family:inherit;" onclick="selectPerson('${p.id}')">
               <strong>${p.name}</strong>
-              <div style="font-size:0.8rem;" class="muted">${p.dates}</div>
+              <div style="font-size:0.8rem;" class="muted">${formatGenealogyDates(p.dates)}</div>
             </button>
             <button type="button" style="background:none;border:none;cursor:pointer;color:var(--oxblood);" onclick="toggleSavePerson('${p.id}')">✕</button>
           </div>
