@@ -20792,8 +20792,8 @@
     "title": "посёлок Ленинский",
     "region": "Первомайский р-н, Оренбургская обл.",
     "cat": "modern",
-    "lat": 51.879,
-    "lng": 51.644,
+    "lat": 51.936945,
+    "lng": 51.3851525,
     "lineages": [
       "Щёлоковы",
       "Домнины"
@@ -20833,10 +20833,9 @@
     "lat": 51.912,
     "lng": 51.72,
     "lineages": [
-      "Домнины",
-      "Суровикины"
+      "Домнины"
     ],
-    "desc": "Место первого советского переселения семей Домниных и Суровикиных (конец 1940-х – начало 1960-х гг.) перед обустройством в п. Ленинский.",
+    "desc": "Место, связанное с историей семьи Домниных. Не относится к маршруту переселения Суровикиных.",
     "personIds": [
       "I482",
       "I613"
@@ -20845,11 +20844,11 @@
   {
     "id": "p4",
     "code": "МЕСТО-04",
-    "title": "хутор Плаксин / село Вязовка",
+    "title": "хутор Плаксин",
     "region": "Николаевский уезд, Самарская губерния (область)",
     "cat": "historical",
-    "lat": 52.12,
-    "lng": 50.85,
+    "lat": 52.163010,
+    "lng": 51.173540,
     "lineages": [
       "Устиновы"
     ],
@@ -20955,8 +20954,8 @@
     "title": "посёлок Первомайский",
     "region": "Первомайский р-н, Оренбургская обл.",
     "cat": "modern",
-    "lat": 51.884,
-    "lng": 51.651,
+    "lat": 51.8998535,
+    "lng": 51.6360115,
     "lineages": [
       "Домнины",
       "Ерёмкины"
@@ -20984,6 +20983,26 @@
       "I444"
     ]
   }
+,
+  {
+    "id": "p12", "code": "МЕСТО-12", "title": "село Самаркин",
+    "region": "Первомайский район, Оренбургская область", "cat": "soviet",
+    "lat": 51.9220595, "lng": 51.222373, "lineages": ["Суровикины"],
+    "desc": "Место, связанное с переселением семьи Суровикиных в начале 1930-х годов.", "personIds": []
+  },
+  {
+    "id": "p13", "code": "МЕСТО-13", "title": "Предполагаемое местонахождение Пророко-Ильинской церкви",
+    "region": "посёлок Ленинский, Оренбургская область", "cat": "historical",
+    "lat": 51.936202, "lng": 51.389344, "lineages": ["Домнины", "Щёлоковы"],
+    "desc": "Предполагаемое местонахождение исторической Пророко-Ильинской церкви. Точка обозначает место по имеющимся сведениям, а не подтверждённое сохранившееся здание.", "personIds": []
+  },
+  {
+    "id": "p14", "code": "МЕСТО-14", "title": "село Вязовка (Большая Дергуновка)",
+    "region": "Самарская область", "cat": "historical", "lat": null, "lng": null,
+    "lineages": ["Устиновы"],
+    "desc": "Отдельное место в истории переселения Устиновых. В 1831 году семья переселилась из Хавок в Вязовку (Большую Дергуновку). Маркер не установлен: координаты требуют отдельной проверки.", "personIds": []
+  }
+
 ];
 
     let leafletMapInstance = null;
@@ -20996,17 +21015,22 @@
         const tabs = document.querySelectorAll('.pill-tabs [data-mapfilter]');
         tabs.forEach(t => t.classList.toggle('active', t === btn));
       }
-      updateLeafletMarkers();
+      if (leafletMapInstance && typeof L !== 'undefined') {
+        updateLeafletMarkers();
+      } else {
+        renderNativeInteractiveMap();
+      }
       renderMapCards();
     }
 
     function renderMapCards() {
-      const grid = document.getElementById('map-cards-grid');
+      const grid = document.getElementById('places-grid');
       if (!grid) return;
 
       const filtered = MAP_PLACES.filter(p => state.mapFilter === 'all' || p.cat === state.mapFilter);
       
       grid.innerHTML = filtered.map(p => {
+        const hasCoords = p.lat != null && p.lng != null && Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lng));
         const relLinks = (p.personIds || []).map(id => {
           const person = PERSONS.find(x => x.id === id);
           if (!person) return '';
@@ -21021,7 +21045,7 @@
                 <h3 style="font-family:var(--font-headline);font-size:1.15rem;color:var(--primary);margin:2px 0;">📍 ${p.title}</h3>
                 <p class="muted" style="font-size:0.85rem;margin:0;">${p.region}</p>
               </div>
-              <button type="button" class="btn btn-subtle" onclick="zoomToPlace('${p.id}')" style="font-size:0.8rem;padding:4px 10px;white-space:nowrap;">🎯 На карте</button>
+              <button type="button" class="btn btn-subtle" ${hasCoords ? `onclick="zoomToPlace('${p.id}')"` : 'disabled title="Координаты уточняются"'} style="font-size:0.8rem;padding:4px 10px;white-space:nowrap;">${hasCoords ? '🎯 На карте' : 'Координаты уточняются'}</button>
             </div>
             <p style="font-size:0.9rem;line-height:1.4;margin:var(--space-xs) 0;">${p.desc}</p>
             <div style="margin-top:auto;display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
@@ -21030,6 +21054,8 @@
           </article>
         `;
       }).join('');
+      const countEl = document.getElementById('map-places-count');
+      if (countEl) countEl.textContent = String(filtered.length);
     }
 
 
@@ -21046,29 +21072,12 @@
       if (fallbackEl) fallbackEl.style.display = 'none';
 
       const filterVal = state.mapFilter || 'all';
-      const filtered = MAP_PLACES.filter(p => {
-        if (filterVal === 'all') return true;
-        if (filterVal === p.cat) return true;
-        if (p.lineages && p.lineages.includes(filterVal)) return true;
-        return false;
-      });
-
-      const mapCoords = {
-        'p1': { x: 380, y: 220, label: 'п. Ленинский', lin: 'Щёлоковы · Домнины' },
-        'p2': { x: 395, y: 180, label: 'с. Лаврентьевка', lin: 'Домнины · Щёлоковы' },
-        'p3': { x: 375, y: 210, label: 'п. Осочный', lin: 'Домнины · Суровикины' },
-        'p4': { x: 410, y: 225, label: 'х. Плаксин / Вязовка', lin: 'Устиновы · Щёлоковы' },
-        'p5': { x: 450, y: 228, label: 'г. Оренбург', lin: 'Щёлоковы · Копыловы' },
-        'p6': { x: 100, y: 90, label: 'г. Порхов / с. Починок', lin: 'Семёновы · Черновы' },
-        'p7': { x: 230, y: 140, label: 'г. Ногинск', lin: 'Голубковы' },
-        'p8': { x: 415, y: 145, label: 'г. Набережные Челны', lin: 'Щёлоковы' },
-        'p9': { x: 50, y: 100, label: 'г. Висагинас', lin: 'Щёлоковы' },
-        'p10': { x: 382, y: 218, label: 'п. Первомайский', lin: 'Домнины · Ерёмкины' },
-        'p11': { x: 360, y: 250, label: 'Форпосты Яицкого казачьего войска', lin: 'Уральское казачество' }
-      };
+      const filtered = MAP_PLACES.filter(p => (filterVal === 'all' || p.cat === filterVal) && p.lat != null && p.lng != null && Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lng)));
 
       const markersHtml = filtered.map(p => {
-        const c = mapCoords[p.id] || { x: 250, y: 160, label: p.title, lin: (p.lineages || []).join(' · ') };
+        const x = 40 + (Number(p.lng) - 25) / 31 * 420;
+        const y = 35 + (58 - Number(p.lat)) / 8 * 250;
+        const c = { x, y };
         const lineagesText = (p.lineages || []).join(' · ');
         return `
           <g class="native-map-pin" onclick="zoomToPlace('${p.id}')" style="cursor:pointer;transition:transform 0.2s ease;">
@@ -21095,8 +21104,6 @@
           <div id="native-map-svg-wrap" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
             <svg id="native-map-svg" viewBox="0 0 500 320" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="transform:scale(${nativeMapZoom}) translate(${nativeMapPanX}px, ${nativeMapPanY}px);transition:transform 0.2s ease-out;">
               <rect width="500" height="320" fill="#f4f0e8"/>
-              <path d="M 50 100 Q 150 120 230 140 T 415 145 T 450 228 T 380 220 T 360 250" fill="none" stroke="#6b5a43" stroke-width="2" opacity="0.25" stroke-dasharray="4 2"/>
-              <path d="M 230 140 C 300 160, 350 180, 450 228" fill="none" stroke="#6b1d2f" stroke-width="1.5" opacity="0.3"/>
               
               <text x="70" y="50" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#756e62" opacity="0.6">Псковская земля</text>
               <text x="210" y="115" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#756e62" opacity="0.6">Московский регион</text>
@@ -21173,10 +21180,10 @@ function initLeafletMap() {
       if (!leafletMapInstance || !leafletMarkersGroup || typeof L === 'undefined') return;
 
       leafletMarkersGroup.clearLayers();
-      const filtered = MAP_PLACES.filter(p => state.mapFilter === 'all' || p.cat === state.mapFilter);
+      const filtered = MAP_PLACES.filter(p => (state.mapFilter === 'all' || p.cat === state.mapFilter) && p.lat != null && p.lng != null && Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lng)));
 
       filtered.forEach(p => {
-        const marker = L.marker([p.lat, p.lng]).addTo(leafletMarkersGroup);
+        const marker = L.marker([Number(p.lat), Number(p.lng)]).addTo(leafletMarkersGroup);
         const popupContent = `
           <div style="font-family:sans-serif;max-width:240px;padding:4px;">
             <strong style="font-size:1rem;color:#6b1d2f;display:block;margin-bottom:4px;">📍 ${p.title}</strong>
@@ -21187,11 +21194,14 @@ function initLeafletMap() {
         `;
         marker.bindPopup(popupContent);
       });
+      if (leafletMarkersGroup.getLayers().length) {
+        leafletMapInstance.fitBounds(leafletMarkersGroup.getBounds(), { padding: [24, 24], maxZoom: 9 });
+      }
     }
 
     function zoomToPlace(placeId) {
       const p = MAP_PLACES.find(x => x.id === placeId);
-      if (!p) return;
+      if (!p || p.lat == null || p.lng == null || !Number.isFinite(Number(p.lat)) || !Number.isFinite(Number(p.lng))) return;
 
       const mapBox = document.getElementById('family-map-box');
       if (mapBox) mapBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
