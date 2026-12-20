@@ -1852,6 +1852,7 @@
             <button type="button" class="pill-tab" data-mapfilter="historical" onclick="filterMapPoints('historical', this)">🌾 Истоки и хутора (до 1917 г.)</button>
             <button type="button" class="pill-tab" data-mapfilter="soviet" onclick="filterMapPoints('soviet', this)">🚜 Совхоз «Ленинский» (1918–1960 гг.)</button>
             <button type="button" class="pill-tab" data-mapfilter="modern" onclick="filterMapPoints('modern', this)">🏙️ Современность (1960–2026 гг.)</button>
+            <button type="button" class="pill-tab" data-mapfilter="burial" onclick="filterMapPoints('burial', this)">🪦 Места захоронений</button>
           </div>
 
           <!-- Интерактивная карта -->
@@ -17917,6 +17918,7 @@
             <dt>Основное место</dt>
             <dd>${p.place}</dd>
           </div>
+          ${p.burial && p.burial.name ? `<div><dt>Место захоронения</dt><dd>${p.burial.name} · ${p.burial.certainty || 'достоверность не указана'} ${p.burial.mapPlaceId ? `<button type="button" class="person-tag" onclick="openBurialOnMap('${p.burial.mapPlaceId}')">Посмотреть на карте</button>` : ''}</dd></div>` : ''}
           <div>
             <dt>Идентификатор GEDCOM</dt>
             <dd><code>${p.gedcom}</code></dd>
@@ -21039,6 +21041,12 @@
       if (!grid) return;
 
       const filtered = MAP_PLACES.filter(p => state.mapFilter === 'all' || p.cat === state.mapFilter);
+      const countEl = document.getElementById('map-places-count');
+      if (!filtered.length) {
+        if (grid) grid.innerHTML = '<div class="gilt-frame" style="grid-column:1/-1;padding:20px;"><strong>Места захоронений</strong><p class="muted" style="margin-top:6px;">Подтверждённые сведения о конкретных могилах пока не внесены. Кладбища без точного места захоронения не отмечаются точечными маркерами.</p></div>';
+        if (countEl) countEl.textContent = '0';
+        return;
+      }
       
       grid.innerHTML = filtered.map(p => {
         const hasCoords = p.lat != null && p.lng != null && Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lng));
@@ -21209,6 +21217,12 @@ function initLeafletMap() {
       if (leafletMarkersGroup.getLayers().length) {
         leafletMapInstance.fitBounds(leafletMarkersGroup.getBounds(), { padding: [24, 24], maxZoom: 9 });
       }
+    }
+
+    function openBurialOnMap(placeId) {
+      state.mapFilter = 'burial';
+      navigateTo(null, 'maps');
+      if (placeId) setTimeout(() => zoomToPlace(placeId), 250);
     }
 
     function zoomToPlace(placeId) {
