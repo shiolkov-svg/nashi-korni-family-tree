@@ -1449,6 +1449,9 @@
     .photo-source-missing{min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center;color:var(--on-surface-variant);background:linear-gradient(145deg,var(--surface-container-low),var(--surface-container));border:1px dashed var(--outline);border-radius:4px;font-family:var(--font-headline)}
     .photo-source-missing strong{color:var(--primary)}
 
+  
+    .relationship-role{display:inline-flex;align-items:center;margin:2px 0 7px;padding:3px 8px;border-radius:3px;background:var(--primary-container);color:var(--primary);font-family:var(--font-label);font-size:.68rem;font-weight:700;letter-spacing:.035em}
+
   </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
@@ -1776,7 +1779,7 @@
             <p class="label-voice">Раздел 01 · Родословная</p>
             <h1 id="tree-title">Интерактивное родословное древо</h1>
             <p class="muted">
-              Интерактивная поколенная роспись и единый генеалогический архив 9 семейных родов — <strong>Щёлоковых, Устиновых, Семёновых, Домниных, Неверовых, Суровикиных, Алексеевых и Толкачёвых</strong> (648 представителей, XVIII–XXI вв.).
+              Интерактивная поколенная роспись и единый генеалогический архив 9 семейных родов — <strong>Щёлоковых, Устиновых, Семёновых, Домниных, Неверовых, Суровикиных, Алексеевых, Толкачёвых и Крятовых</strong> (648 представителей, XVIII–XXI вв.).
             </p>
             <p class="muted" style="margin-top:var(--space-xs);">
               Исследуйте 300-летнее переплетение семейных линий, архивные выписки из ревизских сказок 1765–1850 гг., метрических книг и персональные биографии предков. Выберите режим просмотра: <strong>«Герои книги»</strong> для изучения ключевых фигур монографии или <strong>«Полный архив»</strong> для поиска всех представителей родов.
@@ -17953,12 +17956,12 @@
       const byId = id => PERSONS.find(person => person.id === id);
       const result = []; const seen = new Set();
       const add = (id, role) => { const person = byId(id); if (!person || person.id === selected.id || seen.has(person.id)) return; seen.add(person.id); result.push({person,role}); };
-      (selected.parents || []).forEach(id => add(id,'Родитель'));
-      (selected.spouses || []).forEach(id => add(id,'Супруг(а)'));
+      (selected.parents || []).forEach(id => add(id, byId(id)?.sex === 'M' ? 'Отец' : byId(id)?.sex === 'F' ? 'Мать' : 'Родитель'));
+      (selected.spouses || []).forEach(id => add(id, byId(id)?.sex === 'F' ? 'Супруга' : byId(id)?.sex === 'M' ? 'Супруг' : 'Супруг(а)'));
       (selected.children || []).forEach(id => add(id,'Ребёнок'));
-      (selected.parents || []).forEach(id => { const parent = byId(id); (parent?.parents || []).forEach(gid => add(gid,'Дедушка / бабушка')); });
-      (selected.children || []).forEach(id => { const child = byId(id); (child?.children || []).forEach(gid => add(gid,'Внук / внучка')); });
-      (selected.parents || []).forEach(id => { const parent = byId(id); (parent?.children || []).forEach(sid => { if (sid !== selected.id) add(sid,'Брат / сестра'); }); });
+      (selected.parents || []).forEach(id => { const parent = byId(id); (parent?.parents || []).forEach(gid => { const grand = byId(gid); add(gid, grand?.sex === 'M' ? 'Дедушка' : grand?.sex === 'F' ? 'Бабушка' : 'Предок'); }); });
+      (selected.children || []).forEach(id => { const child = byId(id); (child?.children || []).forEach(gid => { const grand = byId(gid); add(gid, grand?.sex === 'M' ? 'Внук' : grand?.sex === 'F' ? 'Внучка' : 'Потомок'); }); });
+      (selected.parents || []).forEach(id => { const parent = byId(id); (parent?.children || []).forEach(sid => { if (sid !== selected.id) add(sid, byId(sid)?.sex === 'M' ? 'Брат' : byId(sid)?.sex === 'F' ? 'Сестра' : 'Брат / сестра'); }); });
       return result;
     }
     function togglePersonCatalog() { showFullPersonCatalog = !showFullPersonCatalog; const btn = document.getElementById('toggle-person-catalog'); if (btn) btn.textContent = showFullPersonCatalog ? 'Показать только родственников' : 'Показать весь архив'; state.treeCurrentPage = 1; filterPersons(true); }
@@ -18024,6 +18027,7 @@
       grid.innerHTML = visiblePersons.map(p => {
         const isSelected = p.id === state.selectedPersonId;
         const isSaved = state.savedPersonIds.includes(p.id);
+        const relationshipLabel = p.id === state.selectedPersonId ? 'Выбранный человек' : (context.find(item => item.person.id === p.id)?.role || '');
         const bookBadge = p.isBookMain ? `<span class="tag" style="background:var(--primary-container);color:var(--primary);border:1px solid var(--primary);font-size:0.7rem;margin-left:auto;">🌟 Герой книги</span>` : '';
         return `
           <button type="button" class="person-card ${isSelected ? 'selected' : ''}" onclick="selectPerson('${p.id}')">
@@ -18031,6 +18035,7 @@
               <span class="tag">${p.lineage}</span>
               ${bookBadge}
             </div>
+            ${relationshipLabel ? `<div class="relationship-role">${relationshipLabel}</div>` : ''}
             <h3>${p.name}</h3>
             <div class="dates">${p.dates}</div>
             <div class="place">${p.place}</div>
