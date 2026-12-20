@@ -1337,7 +1337,31 @@
       font-weight: 600;
     }
     
-</style>
+
+    /* HOME PAGE — unified archival editorial treatment */
+    .hero-backdrop-box.home-hero { min-height: 390px; display:flex; align-items:center; justify-content:center; padding:clamp(34px,6vw,76px) clamp(20px,5vw,64px); background:linear-gradient(135deg,#f8f3e9 0%,#eee4d2 52%,#f7f2e8 100%); border:1px solid #d6c8ad; }
+    .home-hero .hero-engraving-bg { opacity:.16; }
+    .home-hero .hero-content { width:min(820px,100%); gap:0; }
+    .home-eyebrow { display:flex; align-items:center; justify-content:center; gap:14px; color:#765d3b; font-family:var(--font-label); font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; margin-bottom:20px; }
+    .home-eyebrow-rule { width:34px; height:1px; background:#a8843f; }
+    .home-hero h1 { max-width:850px; margin:0 auto 18px; color:#4d1721; font-family:var(--font-headline); font-size:clamp(2.8rem,6.4vw,5.5rem); font-weight:500; line-height:.98; letter-spacing:-.035em; }
+    .home-hero h1 em { color:#8b6b3d; font-weight:400; }
+    .home-hero .hero-subtitle { max-width:650px; font-size:clamp(1rem,1.4vw,1.18rem); line-height:1.8; color:#5d554b; }
+    .home-hero .hero-actions { margin-top:30px; gap:12px; }
+    .home-primary-action { min-height:52px; padding:0 24px; display:inline-flex; align-items:center; gap:16px; box-shadow:0 5px 16px rgba(74,25,30,.16); }
+    .home-secondary-action { min-height:52px; padding:0 22px; display:inline-flex; align-items:center; }
+    .home-hero-meta { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:13px; margin-top:30px; color:#75664f; font-family:var(--font-label); font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; }
+    .home-hero-meta i { width:4px; height:4px; border-radius:50%; background:#a8843f; }
+    .home-lineage-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:0 0 var(--space-lg); }
+    .home-lineage-card { position:relative; min-height:112px; padding:15px 17px !important; display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; gap:8px; background:linear-gradient(145deg,#fffdf8,#f4eddf); border:1px solid #d9cdb8; text-align:left; transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+    .home-lineage-card:hover { transform:translateY(-3px); border-color:#a8843f; box-shadow:0 8px 20px rgba(66,44,26,.09); }
+    .home-lineage-index { color:#a8843f; font-family:var(--font-label); font-size:.68rem; letter-spacing:.14em; }
+    .home-lineage-name { color:#581b27; font-family:var(--font-headline); font-size:1.35rem; line-height:1.1; }
+    .home-lineage-open { color:#81745f; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; }
+    @media(max-width:900px) { .home-lineage-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:640px) { .hero-backdrop-box.home-hero { min-height:0; padding:38px 18px; } .home-eyebrow { font-size:.62rem; letter-spacing:.1em; gap:8px; } .home-eyebrow-rule { width:18px; } .home-hero h1 { font-size:clamp(2.6rem,12vw,4rem); } .home-hero-meta { gap:8px; font-size:.6rem; } .home-lineage-grid { gap:8px; } .home-lineage-card { min-height:100px; padding:12px !important; } .home-lineage-name { font-size:1.18rem; } }
+
+  </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
   <script>
@@ -1413,7 +1437,7 @@
              ========================================================= -->
         <section id="view-home" class="view-panel" aria-labelledby="home-title">
           <!-- Историческая фоновая заставка -->
-          <div class="gilt-frame hero-backdrop-box">
+          <div class="gilt-frame hero-backdrop-box home-hero">
             <svg class="hero-engraving-bg" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <defs>
                 <pattern id="engraving-lines" width="6" height="6" patternUnits="userSpaceOnUse">
@@ -1445,15 +1469,16 @@
             </svg>
 
             <div class="hero-content">
-              <span class="label-voice">Семейный историко-родословный портал</span>
-              <h1 id="home-title">Сквозь века и судьбы</h1>
+              <span class="home-eyebrow"><span class="home-eyebrow-rule"></span> Семейный историко-родословный архив <span class="home-eyebrow-rule"></span></span>
+              <h1 id="home-title">Сквозь века <em>и судьбы</em></h1>
               <p class="hero-subtitle">
-                Семейная хроника родов <strong>Щёлоковых, Устиновых, Семёновых, Домниных, Неверовых, Суровикиных, Алексеевых и Толкачёвых</strong> — от казачьих застав Причаганья и крестьянских сёл Поволжья до Псковской земли.
+                Истории восьми семейных родов, восстановленные по архивным документам, фотографиям и воспоминаниям потомков. От казачьих поселений Урала до Поволжья и Псковской земли.
               </p>
               <div class="hero-actions">
-                <a href="/tree/" class="btn btn-primary btn-cta-light" onclick="navigateTo(event, 'tree')" style="background-color:#fbf9f5;color:#6b1424;border:2px solid #6b1424;font-weight:700;box-shadow:0 4px 12px rgba(107,20,36,0.15);">Открыть родословное древо</a>
-                <a href="/book/" class="btn btn-secondary" onclick="navigateTo(event, 'book')">О печатной книге</a>
+                <a href="/tree/" class="btn btn-primary home-primary-action" onclick="navigateTo(event, 'tree')">Исследовать родословную <span aria-hidden="true">↗</span></a>
+                <a href="/book/" class="btn btn-secondary home-secondary-action" onclick="navigateTo(event, 'book')">О семейной книге</a>
               </div>
+              <div class="home-hero-meta"><span>1736—2026</span><i></i><span>8 семейных родов</span><i></i><span>Живая память поколений</span></div>
               <div class="backdrop-caption">
                 Архивная заставка · Южный Урал, Причаганье, Самарское Поволжье и Псковский край (1736–2026)
               </div>
@@ -1555,15 +1580,15 @@
           </div>
 
           <!-- Быстрые кнопки выбора рода -->
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:var(--space-md);">
-            <button type="button" class="lineage-btn" onclick="openTreeByLineage(event, 'Щёлоковы')" style="padding:6px 12px;font-size:0.88rem;">🟢 Щёлоковы</button>
-            <button type="button" class="lineage-btn" onclick="openTreeByLineage(event, 'Устиновы')" style="padding:6px 12px;font-size:0.88rem;">🔵 Устиновы</button>
-            <button type="button" class="lineage-btn" onclick="openTreeByLineage(event, 'Семёновы')" style="padding:6px 12px;font-size:0.88rem;">🟣 Семёновы</button>
-            <button type="button" class="lineage-btn" onclick="openTreeByLineage(event, 'Домнины')" style="padding:6px 12px;font-size:0.88rem;">🔴 Домнины</button>
-            <button type="button" class="lineage-btn" onclick="openTreeByLineage(event, 'Неверовы')" style="padding:6px 12px;font-size:0.88rem;">🟡 Неверовы</button>
-            <button type="button" class="lineage-btn" onclick="openTreeByLineage(event, 'Суровикины')" style="padding:6px 12px;font-size:0.88rem;">🟠 Суровикины</button>
-            <button type="button" class="lineage-btn" onclick="openTreeByLineage(event, 'Алексеевы')" style="padding:6px 12px;font-size:0.88rem;">🟤 Алексеевы</button>
-            <button type="button" class="lineage-btn" onclick="openTreeByLineage(event, 'Толкачёвы')" style="padding:6px 12px;font-size:0.88rem;">⚪ Толкачёвы</button>
+          <div class="home-lineage-grid" aria-label="Восемь семейных родов">
+            <button type="button" class="lineage-btn home-lineage-card" onclick="openTreeByLineage(event, 'Щёлоковы')"><span class="home-lineage-index">01</span><span class="home-lineage-name">Щёлоковы</span><span class="home-lineage-open">Открыть ветвь ↗</span></button>
+            <button type="button" class="lineage-btn home-lineage-card" onclick="openTreeByLineage(event, 'Устиновы')"><span class="home-lineage-index">02</span><span class="home-lineage-name">Устиновы</span><span class="home-lineage-open">Открыть ветвь ↗</span></button>
+            <button type="button" class="lineage-btn home-lineage-card" onclick="openTreeByLineage(event, 'Семёновы')"><span class="home-lineage-index">03</span><span class="home-lineage-name">Семёновы</span><span class="home-lineage-open">Открыть ветвь ↗</span></button>
+            <button type="button" class="lineage-btn home-lineage-card" onclick="openTreeByLineage(event, 'Домнины')"><span class="home-lineage-index">04</span><span class="home-lineage-name">Домнины</span><span class="home-lineage-open">Открыть ветвь ↗</span></button>
+            <button type="button" class="lineage-btn home-lineage-card" onclick="openTreeByLineage(event, 'Неверовы')"><span class="home-lineage-index">05</span><span class="home-lineage-name">Неверовы</span><span class="home-lineage-open">Открыть ветвь ↗</span></button>
+            <button type="button" class="lineage-btn home-lineage-card" onclick="openTreeByLineage(event, 'Суровикины')"><span class="home-lineage-index">06</span><span class="home-lineage-name">Суровикины</span><span class="home-lineage-open">Открыть ветвь ↗</span></button>
+            <button type="button" class="lineage-btn home-lineage-card" onclick="openTreeByLineage(event, 'Алексеевы')"><span class="home-lineage-index">07</span><span class="home-lineage-name">Алексеевы</span><span class="home-lineage-open">Открыть ветвь ↗</span></button>
+            <button type="button" class="lineage-btn home-lineage-card" onclick="openTreeByLineage(event, 'Толкачёвы')"><span class="home-lineage-index">08</span><span class="home-lineage-name">Толкачёвы</span><span class="home-lineage-open">Открыть ветвь ↗</span></button>
           </div>
 
           <!-- Живой поиск предка -->
@@ -20829,8 +20854,8 @@
     "title": "посёлок Осочный",
     "region": "Первомайский р-н, Оренбургская обл.",
     "cat": "soviet",
-    "lat": 51.912,
-    "lng": 51.72,
+    "lat": 51.9489194,
+    "lng": 51.5718106,
     "lineages": [
       "Домнины",
       "Суровикины"
@@ -20880,20 +20905,18 @@
   {
     "id": "p6",
     "code": "МЕСТО-06",
-    "title": "город Порхов и посёлок Починок",
-    "region": "Псковская область / Ленинградская область",
+    "title": "город Порхов",
+    "region": "Псковская область",
     "cat": "historical",
     "lat": 57.766,
     "lng": 29.561,
     "lineages": [
-      "Семёновы",
-      "Черновы"
+      "Семёновы"
     ],
-    "desc": "Родовые земли Псковско-Ленинградской ветви Семёновых. Посёлок Починок расположен в Ленинградской области, город Порхов — в Псковской области.",
+    "desc": "Псковский исторический центр ветви Семёновых. Родовые места семьи Павла Васильевича Семёнова находятся также в Порховском районе.",
     "personIds": [
       "I455",
-      "I468",
-      "I588"
+      "I581"
     ]
   },
   {
@@ -20982,6 +21005,64 @@
       "I93",
       "I444"
     ]
+  },
+  {
+    "id": "p12",
+    "code": "МЕСТО-12",
+    "title": "город Приозерск",
+    "region": "Приозерский район, Ленинградская область",
+    "cat": "modern",
+    "lat": 61.03928,
+    "lng": 30.12907,
+    "lineages": [
+      "Семёновы"
+    ],
+    "desc": "Место проживания потомков Павла Васильевича Семёнова. С этой семейной ветвью связаны его дети Алексей Павлович, Нина Павловна Шеинцева и Ольга Павловна Чернова (Семёнова).",
+    "personIds": [
+      "I456",
+      "I587",
+      "I468"
+    ]
+  },
+  {
+    "id": "p13",
+    "code": "МЕСТО-13",
+    "title": "посёлок Починок",
+    "region": "Ларионовское сельское поселение, Приозерский район, Ленинградская область",
+    "cat": "historical",
+    "lat": 60.971765,
+    "lng": 30.189026,
+    "lineages": [
+      "Семёновы"
+    ],
+    "desc": "Семейное место проживания ветви Павла Васильевича Семёнова. В генеалогической базе Ольга Павловна Чернова (Семёнова) и Анна Павловна Голубкова (Семёнова) связаны с посёлком Починок; потомки семьи проживают также в Приозерске.",
+    "personIds": [
+      "I456",
+      "I587",
+      "I468",
+      "I588"
+    ]
+  },
+  {
+    "id": "p14",
+    "code": "МЕСТО-14",
+    "title": "город Уральск (Орал)",
+    "region": "Западно-Казахстанская область, Казахстан",
+    "cat": "historical",
+    "lat": 51.2041,
+    "lng": 51.3708,
+    "lineages": [
+      "Щёлоковы"
+    ],
+    "desc": "Исторический Яицкий городок — до 1775 года. Один из ключевых пунктов происхождения первых известных поколений Щёлоковых-казаков; в генеалогических записях ранние представители рода связаны с Яицким городком и форпостами Уральского казачьего войска.",
+    "personIds": [
+      "I51",
+      "I158",
+      "I250",
+      "I377",
+      "I378",
+      "I379"
+    ]
   }
 ];
 
@@ -21058,12 +21139,15 @@
         'p3': { x: 375, y: 210, label: 'п. Осочный', lin: 'Домнины · Суровикины' },
         'p4': { x: 410, y: 225, label: 'х. Плаксин / Вязовка', lin: 'Устиновы · Щёлоковы' },
         'p5': { x: 450, y: 228, label: 'г. Оренбург', lin: 'Щёлоковы · Копыловы' },
-        'p6': { x: 100, y: 90, label: 'г. Порхов / с. Починок', lin: 'Семёновы · Черновы' },
+        'p6': { x: 100, y: 90, label: 'г. Порхов', lin: 'Семёновы' },
+        'p12': { x: 158, y: 42, label: 'г. Приозерск', lin: 'Семёновы' },
+        'p13': { x: 145, y: 53, label: 'п. Починок', lin: 'Семёновы' },
+        'p14': { x: 520, y: 245, label: 'г. Уральск / Яицкий городок', lin: 'Щёлоковы · казаки' },
         'p7': { x: 230, y: 140, label: 'г. Ногинск', lin: 'Голубковы' },
         'p8': { x: 415, y: 145, label: 'г. Набережные Челны', lin: 'Щёлоковы' },
         'p9': { x: 50, y: 100, label: 'г. Висагинас', lin: 'Щёлоковы' },
         'p10': { x: 382, y: 218, label: 'п. Первомайский', lin: 'Домнины · Ерёмкины' },
-        'p11': { x: 360, y: 250, label: 'Форпосты Яицкого казачьего войска', lin: 'Уральское казачество' }
+        'p11': { x: 430, y: 215, label: 'г. Самара', lin: 'Устиновы' }
       };
 
       const markersHtml = filtered.map(p => {
@@ -21186,6 +21270,12 @@ function initLeafletMap() {
         `;
         marker.bindPopup(popupContent);
       });
+
+      // Keep every currently selected family location visible, including distant branches.
+      if (filtered.length) {
+        const bounds = L.latLngBounds(filtered.map(p => [p.lat, p.lng]));
+        leafletMapInstance.fitBounds(bounds, { padding: [28, 28], maxZoom: 6 });
+      }
     }
 
     function zoomToPlace(placeId) {
