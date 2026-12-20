@@ -21041,10 +21041,13 @@
       if (!grid) return;
 
       const filtered = MAP_PLACES.filter(p => state.mapFilter === 'all' || p.cat === state.mapFilter);
-      const countEl = document.getElementById('map-places-count');
+      const emptyCountEl = document.getElementById('map-places-count');
       if (!filtered.length) {
-        if (grid) grid.innerHTML = '<div class="gilt-frame" style="grid-column:1/-1;padding:20px;"><strong>Места захоронений</strong><p class="muted" style="margin-top:6px;">Подтверждённые сведения о конкретных могилах пока не внесены. Кладбища без точного места захоронения не отмечаются точечными маркерами.</p></div>';
-        if (countEl) countEl.textContent = '0';
+        const emptyMessage = state.mapFilter === 'burial'
+          ? 'Подтверждённые сведения о конкретных могилах пока не внесены. Кладбища без точного места захоронения не отмечаются точечными маркерами.'
+          : 'По выбранному фильтру памятных мест пока нет.';
+        if (grid) grid.innerHTML = '<div class="gilt-frame" style="grid-column:1/-1;padding:20px;"><strong>' + (state.mapFilter === 'burial' ? 'Места захоронений' : 'Нет записей') + '</strong><p class="muted" style="margin-top:6px;">' + emptyMessage + '</p></div>';
+        if (emptyCountEl) emptyCountEl.textContent = '0';
         return;
       }
       
