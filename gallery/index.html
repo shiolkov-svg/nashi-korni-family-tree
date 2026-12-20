@@ -17720,6 +17720,10 @@
     }
 
 
+    function formatBurialCertainty(value) {
+      const labels = { exact: 'Точная могила и координаты', cemetery: 'Известно кладбище, точная могила не установлена', probable: 'Предположительное место захоронения', '1': 'Точная могила и координаты', '2': 'Известно кладбище, точная могила не установлена', '3': 'Предположительное место захоронения' };
+      return labels[String(value || '').toLowerCase()] || value || 'Достоверность не указана';
+    }
     function formatGenealogyDates(value) {
       if (!value) return '';
       const months = { JAN:'янв.', FEB:'февр.', MAR:'мар.', APR:'апр.', MAY:'мая', JUN:'июня', JUL:'июля', AUG:'авг.', SEP:'сент.', OCT:'окт.', NOV:'нояб.', DEC:'дек.' };
@@ -17939,7 +17943,7 @@
             <dt>Основное место</dt>
             <dd>${p.place}</dd>
           </div>
-          ${p.burial && p.burial.name ? `<div><dt>Место захоронения</dt><dd>${p.burial.name} · ${p.burial.certainty || 'достоверность не указана'} ${p.burial.mapPlaceId ? `<button type="button" class="person-tag" onclick="openBurialOnMap('${p.burial.mapPlaceId}')">Посмотреть на карте</button>` : ''}</dd></div>` : ''}
+          ${p.burial && p.burial.name ? `<div><dt>Место захоронения</dt><dd>${p.burial.name}<div class="muted" style="font-size:.82rem;margin-top:4px;">${formatBurialCertainty(p.burial.certainty)}</div>${p.burial.photo ? `<img src="${getAssetPath(p.burial.photo)}" alt="Место захоронения: ${p.burial.name}" style="display:block;max-width:100%;max-height:180px;object-fit:contain;margin-top:8px;border-radius:4px;">` : ''}${p.burial.mapPlaceId ? `<button type="button" class="person-tag" onclick="openBurialOnMap('${p.burial.mapPlaceId}')">Посмотреть на карте</button>` : ''}</dd></div>` : ''}
           <div>
             <dt>Идентификатор GEDCOM</dt>
             <dd><code>${p.gedcom}</code></dd>
