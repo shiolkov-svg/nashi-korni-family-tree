@@ -1414,6 +1414,22 @@
       font-weight: 500;
     }
 
+    /* Tree workspace: improved hierarchy, contrast and touch navigation */
+    #tree-viewport-container { touch-action: pan-y; background: linear-gradient(135deg, var(--surface-container-low), var(--surface-container)); }
+    #dynamic-tree-canvas { gap: .35rem; padding: 2rem !important; }
+    .tree-node-btn { border-radius: 3px !important; border-top: 3px solid var(--outline) !important; box-shadow: 0 2px 8px rgb(31 26 23 / .07) !important; }
+    .tree-node-btn:hover { border-color: var(--primary) !important; box-shadow: 0 5px 14px rgb(31 26 23 / .12) !important; transform: translateY(-2px); }
+    .tree-node-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+    .tree-node-btn.is-current { border: 2px solid var(--primary) !important; border-top-width: 4px !important; background: var(--primary-container) !important; color: var(--on-primary-container) !important; }
+    .tree-node-role { display:block; color:var(--secondary); font-family:var(--font-label); font-size:.68rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+    .tree-node-years { display:block; color:var(--on-surface-variant); font-size:.78rem; }
+    .tree-node-star { color:var(--tertiary); margin-left:.25rem; }
+    .tree-generation-label { color:var(--on-surface-variant); font-family:var(--font-label); font-size:.72rem; font-weight:700; letter-spacing:.13em; text-transform:uppercase; text-align:center; }
+    .tree-generation, .tree-current-generation { display:flex; flex-direction:column; align-items:center; gap:.65rem; width:max-content; }
+    .tree-node-row { display:flex; align-items:stretch; justify-content:center; gap:.75rem; flex-wrap:nowrap; width:max-content; }
+    .tree-connector { width:1px; height:22px; background:var(--outline); flex:0 0 22px; }
+    .tree-empty-note { padding:.45rem .8rem; color:var(--on-surface-variant); font-size:.82rem; font-style:italic; text-align:center; }
+    @media (max-width:700px) { #tree-viewport-container { min-height:430px !important; height:58vh !important; } #dynamic-tree-canvas { padding:1.25rem !important; } .tree-node-row { gap:.5rem; } }
 </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
@@ -1651,7 +1667,7 @@
           </div>
 
           <!-- Окно Интерактивного Древа на Главной -->
-          <div style="position:relative;width:100%;height:420px;background:var(--surface-container-low);border:2px solid var(--outline-variant);border-radius:var(--rounded);overflow:hidden;margin-bottom:var(--space-xl);box-shadow:0 4px 12px rgba(0,0,0,0.06);" onmousedown="startTreePan(event)" onmousemove="doTreePan(event)" onmouseup="endTreePan()" onmouseleave="endTreePan()" onwheel="handleTreeWheel(event)">
+          <div style="position:relative;width:100%;height:420px;background:var(--surface-container-low);border:2px solid var(--outline-variant);border-radius:var(--rounded);overflow:hidden;margin-bottom:var(--space-xl);box-shadow:0 4px 12px rgba(0,0,0,0.06);" onpointerdown="startTreePan(event)" onpointermove="doTreePan(event)" onpointerup="endTreePan()" onpointercancel="endTreePan()" onpointerleave="endTreePan()" onwheel="handleTreeWheel(event)">
             <div id="home-tree-canvas" style="position:absolute;top:50%;left:50%;transform:translate(-50%, -50%) scale(1);transform-origin:center center;transition:transform 0.15s ease-out;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;min-width:900px;">
             </div>
             <div style="position:absolute;bottom:12px;right:12px;display:flex;gap:6px;z-index:10;">
@@ -1793,7 +1809,7 @@
               <span class="label-voice" style="margin-right:8px;">🌳 Глубина поколений:</span>
               <button type="button" class="pill-tab active" data-generations="3" onclick="setTreeGenerations(3, this)">3 поколения</button>
               <button type="button" class="pill-tab" data-generations="5" onclick="setTreeGenerations(5, this)">5 поколений</button>
-              <button type="button" class="pill-tab" data-generations="all" onclick="setTreeGenerations('all', this)">Всё ветвление</button>
+              <button type="button" class="pill-tab" data-generations="all" onclick="setTreeGenerations('all', this)">Расширенная ветвь</button>
             </div>
           </div>
 
@@ -1804,7 +1820,7 @@
             </div>
             
             <div style="position:absolute;bottom:12px;left:12px;background:rgba(255,255,255,0.85);backdrop-filter:blur(4px);padding:4px 10px;border-radius:var(--rounded-full);border:1px solid var(--outline-variant);font-size:0.75rem;color:var(--muted);pointer-events:none;display:flex;align-items:center;gap:6px;">
-              <span>💡 Перетаскивайте мышью для перемещения · Колёсико для масштаба (Zoom)</span>
+              <span>💡 Перетаскивайте для перемещения · Колёсико или кнопки для масштаба</span>
             </div>
           </div>
 
@@ -17798,6 +17814,7 @@
 
     function startTreePan(e) {
       if (e.target.closest('.tree-node-btn') || e.target.closest('button')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
       treeState.isPanning = true;
       treeState.startX = e.clientX - treeState.panX;
       treeState.startY = e.clientY - treeState.panY;
@@ -17884,6 +17901,13 @@
       const parentsHtml = parentObjs.length ? parentObjs.map(parent => renderNodeCard(parent, 'Родитель', false)).join('') : '<div class="muted" style="font-size:0.8rem;padding:8px;">[Предки предыдущих поколений]</div>';
       const spousesHtml = spouseObjs.length ? spouseObjs.map(sp => renderNodeCard(sp, 'Супруг(а)', false)).join('') : '';
       const childrenHtml = childObjs.length ? childObjs.map(ch => renderNodeCard(ch, 'Ребёнок', false)).join('') : '<div class="muted" style="font-size:0.8rem;padding:8px;">[Нет сведений о детях]</div>';
+      const grandChildObjs = (treeState.generations === 5 || treeState.generations === 'all')
+        ? childObjs.flatMap(ch => (ch.children || []).map(id => PERSONS.find(x => x.id === id)).filter(Boolean))
+            .filter((person, index, list) => person.id !== p.id && list.findIndex(x => x.id === person.id) === index)
+        : [];
+      const grandchildrenHtml = grandChildObjs.length
+        ? `<div style="width:2px;height:20px;background:var(--outline);margin:0 auto;"></div><div class="tree-generation-label">Внуки</div><div class="tree-node-row">${grandChildObjs.map(gc => renderNodeCard(gc, 'Внук / внучка', false)).join('')}</div>`
+        : '';
 
       canvas.innerHTML = `
         ${grandParentsHtml}
@@ -17903,6 +17927,7 @@
         <div style="display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap;margin-top:var(--space-md);">
           ${childrenHtml}
         </div>
+        ${grandchildrenHtml}
       `;
     }
 
