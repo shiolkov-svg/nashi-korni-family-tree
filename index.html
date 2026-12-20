@@ -17905,7 +17905,6 @@
         `;
       };
 
-      const currentGeneration = [p, ...spouseObjs];
       const grandChildObjs = (treeState.generations === 5 || treeState.generations === 'all')
         ? childObjs.flatMap(ch => (ch.children || []).map(id => PERSONS.find(x => x.id === id)).filter(Boolean))
             .filter((person, index, list) => person.id !== p.id && list.findIndex(x => x.id === person.id) === index)
@@ -17930,7 +17929,7 @@
       `;
     }
 
-    function filterPersons    function filterPersons(keepPage) {
+    function filterPersons(keepPage) {
       const searchEl = document.getElementById('tree-search');
       const lineageEl = document.getElementById('tree-lineage');
       const eraEl = document.getElementById('tree-era');
