@@ -1434,7 +1434,22 @@
     .tree-connector { width:1px; height:22px; background:var(--outline); flex:0 0 22px; }
     .tree-empty-note { padding:.45rem .8rem; color:var(--on-surface-variant); font-size:.82rem; font-style:italic; text-align:center; }
     @media (max-width:700px) { #tree-viewport-container { min-height:430px !important; height:58vh !important; } #dynamic-tree-canvas { padding:1.25rem !important; } .tree-node-row { gap:.5rem; } }
-</style>
+
+    /* Unified family-archive navigation and action controls */
+    .primary-nav .nav-item{min-height:44px;padding:10px 14px;border:1px solid transparent;border-bottom:2px solid transparent;border-radius:4px;font-size:.76rem;letter-spacing:.075em;color:var(--on-surface-variant);transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+    .primary-nav .nav-item:hover{color:var(--primary);background:var(--surface-container-low);border-color:var(--outline-variant)}
+    .primary-nav .nav-item.active{color:var(--primary);background:var(--primary-container);border-color:var(--outline-variant);border-bottom:2px solid var(--primary);font-weight:700}
+    .btn,.lineage-btn,.home-lineage-card{border-radius:4px;letter-spacing:.025em}
+    .btn{text-transform:none;font-size:.88rem;font-weight:650;min-height:42px}
+    .btn-primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+    .btn-primary:hover{background:var(--primary);color:var(--on-primary);border-color:var(--primary);box-shadow:0 2px 8px rgba(0,0,0,.12);transform:translateY(-1px)}
+    .btn-secondary{background:var(--surface-container-low);color:var(--primary);border-color:var(--outline-variant)}
+    .btn-secondary:hover{background:var(--primary-container);color:var(--primary);border-color:var(--primary)}
+    .btn:focus-visible,.nav-item:focus-visible,.lineage-btn:focus-visible{outline:3px solid var(--secondary);outline-offset:3px}
+    .photo-source-missing{min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center;color:var(--on-surface-variant);background:linear-gradient(145deg,var(--surface-container-low),var(--surface-container));border:1px dashed var(--outline);border-radius:4px;font-family:var(--font-headline)}
+    .photo-source-missing strong{color:var(--primary)}
+
+  </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
   <script>
@@ -1687,18 +1702,8 @@
             </div>
           </div>
 
-          <!-- Галерея Витрины Ключевых Героев -->
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-md);flex-wrap:wrap;gap:var(--space-xs);">
-            <div>
-              <p class="label-voice">Галерея предков</p>
-              <h3 style="margin:0;">Ключевые фигуры монографии</h3>
-            </div>
-            <button type="button" class="btn btn-secondary" onclick="renderRandomKeyPersons()" style="font-size:0.85rem;padding:6px 12px;">🎲 Перемешать / Другие 15 предков</button>
-          </div>
-          <div id="home-key-persons-grid" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));gap:var(--space-md);margin-bottom:var(--space-xl);">
-          </div>
-    
-<div class="section-header-center">
+          <!-- Случайная подборка предков удалена: персональный контекст строится после выбора человека. -->
+          <div class="section-header-center">
             <p class="label-voice">Семейный архив · Схема разделов</p>
             <h2>Исследуйте семейную историю</h2>
             <p class="muted">
@@ -1882,9 +1887,10 @@
           <div class="tree-workspace">
             <div>
               <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--space-md);flex-wrap:wrap;gap:var(--space-xs);">
-                <h3>Карточки предков (<span id="persons-shown">0</span> из <span id="persons-total">0</span>)</h3>
-                <span class="muted" style="font-size:0.875rem;">Выберите карточку для построения древа и чтения досье</span>
+                <h3>Родственники выбранного человека (<span id="persons-shown">0</span>)</h3>
+                <span class="muted" style="font-size:0.875rem;">Показаны только подтверждённые связи: родители, супруги, дети, предки и близкие родственники.</span>
               </div>
+              <div style="display:flex;justify-content:flex-end;margin:0 0 var(--space-sm);"><button id="toggle-person-catalog" type="button" class="btn btn-secondary" onclick="togglePersonCatalog()">Показать весь архив</button></div>
               <div id="ancestor-grid" class="ancestor-grid"></div>
 
               <!-- Кнопка пагинации -->
@@ -17772,6 +17778,7 @@
       const p = PERSONS.find(item => item.id === id);
       if (!p) return;
       state.selectedPersonId = id;
+      showFullPersonCatalog = false;
       renderDynamicTree(p);
       renderDossier(p);
       filterPersons(true);
@@ -17940,6 +17947,21 @@
       `;
     }
 
+    let showFullPersonCatalog = false;
+    function getSelectedPersonContext(selected) {
+      if (!selected) return [];
+      const byId = id => PERSONS.find(person => person.id === id);
+      const result = []; const seen = new Set();
+      const add = (id, role) => { const person = byId(id); if (!person || person.id === selected.id || seen.has(person.id)) return; seen.add(person.id); result.push({person,role}); };
+      (selected.parents || []).forEach(id => add(id,'Родитель'));
+      (selected.spouses || []).forEach(id => add(id,'Супруг(а)'));
+      (selected.children || []).forEach(id => add(id,'Ребёнок'));
+      (selected.parents || []).forEach(id => { const parent = byId(id); (parent?.parents || []).forEach(gid => add(gid,'Дедушка / бабушка')); });
+      (selected.children || []).forEach(id => { const child = byId(id); (child?.children || []).forEach(gid => add(gid,'Внук / внучка')); });
+      (selected.parents || []).forEach(id => { const parent = byId(id); (parent?.children || []).forEach(sid => { if (sid !== selected.id) add(sid,'Брат / сестра'); }); });
+      return result;
+    }
+    function togglePersonCatalog() { showFullPersonCatalog = !showFullPersonCatalog; const btn = document.getElementById('toggle-person-catalog'); if (btn) btn.textContent = showFullPersonCatalog ? 'Показать только родственников' : 'Показать весь архив'; state.treeCurrentPage = 1; filterPersons(true); }
     function filterPersons(keepPage) {
       const searchEl = document.getElementById('tree-search');
       const lineageEl = document.getElementById('tree-lineage');
@@ -17959,24 +17981,30 @@
       const era = eraEl ? eraEl.value : 'all';
       const sex = sexEl ? sexEl.value : 'all';
 
-      const filtered = PERSONS.filter(p => {
-        if (state.treeDisplayMode === 'book' && !p.isBookMain) return false;
-        if (lin === 'Крятовы') {
-          if (!/крятов/i.test((p.surname || '') + ' ' + (p.name || ''))) return false;
-        } else if (lin !== 'all' && p.lineage !== lin) return false;
-        if (era !== 'all' && p.era !== era) return false;
-        if (sex !== 'all' && p.sex !== sex) return false;
-        if (q) {
-          const words = q.replace(/ё/g, 'е').split(/\s+/).filter(Boolean);
-          const hay = `${p.name} ${p.place} ${p.role} ${p.bio} ${p.gedcom}`.toLowerCase().replace(/ё/g, 'е');
-          if (!words.every(w => hay.includes(w))) return false;
-        }
-        return true;
-      });
+      const hasSearchOrFilter = Boolean(q || lin !== 'all' || era !== 'all' || sex !== 'all');
+      const selected = PERSONS.find(p => p.id === state.selectedPersonId);
+      const context = getSelectedPersonContext(selected);
+      let filtered;
+      if (!hasSearchOrFilter && !showFullPersonCatalog) {
+        filtered = context.map(item => item.person);
+        if (selected) filtered.unshift(selected);
+      } else {
+        filtered = PERSONS.filter(p => {
+          if (state.treeDisplayMode === 'book' && !p.isBookMain) return false;
+          if (lin === 'Крятовы') { if (!/крятов/i.test((p.surname || '') + ' ' + (p.name || ''))) return false; }
+          else if (lin !== 'all' && p.lineage !== lin) return false;
+          if (era !== 'all' && p.era !== era) return false;
+          if (sex !== 'all' && p.sex !== sex) return false;
+          if (q) { const words = q.replace(/ё/g, 'е').split(/\s+/).filter(Boolean); const hay = (p.name+' '+p.place+' '+p.role+' '+p.bio+' '+p.gedcom).toLowerCase().replace(/ё/g,'е'); if (!words.every(w => hay.includes(w))) return false; }
+          return true;
+        });
+      }
 
       const totalCount = filtered.length;
       if (countEl) countEl.textContent = String(totalCount);
       if (totalEl) totalEl.textContent = String(totalCount);
+      const catalogToggle = document.getElementById('toggle-person-catalog');
+      if (catalogToggle) catalogToggle.textContent = showFullPersonCatalog ? 'Показать только родственников' : 'Показать весь архив';
 
       if (totalCount === 0) {
         grid.innerHTML = `
@@ -18011,7 +18039,7 @@
       }).join('');
 
       if (paginBtn) {
-        paginBtn.style.display = visiblePersons.length < totalCount ? 'block' : 'none';
+        paginBtn.style.display = (hasSearchOrFilter || showFullPersonCatalog) && visiblePersons.length < totalCount ? 'block' : 'none';
       }
     }
 
@@ -18205,7 +18233,8 @@
     "participants": "Слепцов Иван Николаевич",
     "personIds": [
       "I413"
-    ]
+    ],
+    "imageMissing": true
   },
   {
     "id": "ph_00003",
@@ -18221,7 +18250,8 @@
     "transcript": "",
     "desc": "Степанова Мария Алексеевна (слева) с подругами",
     "participants": "Степанова Мария Алексеевна (слева) с подругами",
-    "personIds": []
+    "personIds": [],
+    "imageMissing": true
   },
   {
     "id": "ph_00004",
@@ -18239,9 +18269,9 @@
     "participants": "Домнин Александр Николаевич и Ерёмкина (Домнина) Вера Николаевна",
     "personIds": [
       "I482",
-      "I599",
       "I613"
-    ]
+    ],
+    "imageMissing": true
   },
   {
     "id": "ph_00006",
@@ -18251,20 +18281,16 @@
     "place": "г.Куйбышев",
     "lineage": "Щёлоковы",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00006_front.jpeg",
+    "imgFront": "assets/photos/photo_0006_front.jpeg",
     "imgBack": "assets/photos/photo_00006_back.jpeg",
     "hasBack": true,
     "transcript": "На память брату Сережи от брата Николая в дни нашей службы.",
     "desc": "армейское фото",
     "participants": "Щёлков Николай Иванович",
     "personIds": [
-      "I368",
-      "I450",
-      "I457",
-      "I489",
-      "I546",
-      "I597"
-    ]
+      "I457"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00007",
@@ -18274,13 +18300,14 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Семёновы",
     "cat": "portraits",
-    "imgFront": "assets/photos/photo_00008.jpeg",
+    "imgFront": "assets/photos/photo_0008.jpeg",
     "imgBack": "assets/photos/photo_00008_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Степанова Мария Алексеевна (слева) с подругой",
     "participants": "Степанова Мария Алексеевна (слева) с подругой",
-    "personIds": []
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00008",
@@ -18290,7 +18317,7 @@
     "place": "п.Ленинский",
     "lineage": "Щёлоковы",
     "cat": "portraits",
-    "imgFront": "assets/photos/photo_00009.jpeg",
+    "imgFront": "assets/photos/photo_0009.jpeg",
     "imgBack": "assets/photos/photo_00009_back.jpeg",
     "hasBack": false,
     "transcript": "",
@@ -18298,7 +18325,8 @@
     "participants": "Щелков Юрий Николаевич",
     "personIds": [
       "I543"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00009",
@@ -18314,9 +18342,8 @@
     "transcript": "",
     "desc": "Зерновы Михаил, Галина, Валентина",
     "participants": "Зерновы: (слева направо) Михаил, Галина, Валентина",
-    "personIds": [
-      "I370"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00010",
@@ -18333,17 +18360,10 @@
     "desc": "Крятова Антонина Егоровна, Щёлкова (Устинова) Прасковья Алексеевна, Крятова  (Устинова)  Анна Алексеевна",
     "participants": "Крятова Антонина Егоровна, Щёлкова (Устинова) Прасковья Алексеевна, Крятова  (Устинова)  Анна Алексеевна",
     "personIds": [
-      "I287",
-      "I293",
-      "I294",
-      "I298",
-      "I459",
-      "I491",
       "I501",
-      "I598",
-      "I636",
-      "I638"
-    ]
+      "I598"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00011",
@@ -18360,12 +18380,9 @@
     "desc": "Щёлков Александр Иванович с армейскими товарищами",
     "participants": "Щёлков Александр Иванович с армейскими товарищами",
     "personIds": [
-      "I368",
-      "I442",
-      "I489",
-      "I546",
-      "I597"
-    ]
+      "I442"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00012",
@@ -18383,7 +18400,8 @@
     "participants": "Домнин Александр Николаевич в армейской форме",
     "personIds": [
       "I482"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00013",
@@ -18401,7 +18419,8 @@
     "participants": "Неверова Валентина с внучкой Дианой",
     "personIds": [
       "I88"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00014",
@@ -18419,14 +18438,12 @@
     "participants": "Щёлков Николай Николаевич, Копылова Наталья Васильевна, Щёлков Юрий Николаевич, Щёлков Владимир Юрьевич, Щёлков Игорь Николаевич",
     "personIds": [
       "I450",
-      "I457",
-      "I474",
-      "I494",
       "I536",
       "I543",
       "I582",
       "I625"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00015",
@@ -18443,9 +18460,9 @@
     "desc": "Щелкова (Домнина) Надежда Николаевна",
     "participants": "Щелкова (Домнина) Надежда Николаевна",
     "personIds": [
-      "I200",
       "I509"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00017",
@@ -18461,12 +18478,8 @@
     "transcript": "На память дедушке и бабушке от внука Сергея Сергеевича 4/IV-67 г.",
     "desc": "Щёлкова Галина Ивановна с сыном Сергеем Сергеевичем",
     "participants": "Щёлкова Галина Ивановна с сыном Сергеем Сергеевичем",
-    "personIds": [
-      "I368",
-      "I489",
-      "I546",
-      "I597"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00018",
@@ -18484,7 +18497,8 @@
     "participants": "предположительно Аким Григорьевич Щёлоков",
     "personIds": [
       "I346"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00019",
@@ -18501,17 +18515,9 @@
     "desc": "Щёлкова (Банникова) Вера Григорьевна и Щёлков Сергей Иванович",
     "participants": "Щёлкова (Банникова) Вера Григорьевна и Щёлков Сергей Иванович",
     "personIds": [
-      "I113",
-      "I368",
-      "I439",
-      "I471",
-      "I489",
-      "I546",
-      "I575",
-      "I582",
-      "I597",
       "I600"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00020",
@@ -18528,9 +18534,9 @@
     "desc": "Щёлков Владимир Юрьевич",
     "participants": "Щёлков Владимир Юрьевич",
     "personIds": [
-      "I474",
       "I625"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00021",
@@ -18548,7 +18554,8 @@
     "participants": "Щёлков Юрий Николаевич",
     "personIds": [
       "I543"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00022",
@@ -18564,15 +18571,8 @@
     "transcript": "",
     "desc": "Щёлков Сергей Иванович в армейской форме",
     "participants": "Щёлков Сергей Иванович",
-    "personIds": [
-      "I113",
-      "I368",
-      "I439",
-      "I471",
-      "I489",
-      "I546",
-      "I597"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00023",
@@ -18589,9 +18589,9 @@
     "desc": "Суровикин Кузьма Иванович",
     "participants": "Суровикин Кузьма Иванович",
     "personIds": [
-      "I487",
       "I554"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00025",
@@ -18607,17 +18607,8 @@
     "transcript": "",
     "desc": "Щёлковы Сергей Иванович и Галина Ивановна (Кулебякина)",
     "participants": "Щёлковы Сергей Иванович и Галина Ивановна (Кулебякина)",
-    "personIds": [
-      "I103",
-      "I113",
-      "I368",
-      "I439",
-      "I471",
-      "I480",
-      "I489",
-      "I546",
-      "I597"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00026",
@@ -18634,22 +18625,10 @@
     "desc": "Щёлков Николай Иванович, Крятов Алексей, Щёлкова Прасковья Алексеевна, Щёлков Игорь, Щёлкова Лилия Павловна",
     "participants": "Щёлков Николай Иванович, Крятов Алексей, Щёлкова Прасковья Алексеевна, Щёлков Игорь, Щёлкова Лилия Павловна",
     "personIds": [
-      "I90",
-      "I104",
       "I114",
-      "I350",
-      "I368",
-      "I385",
-      "I450",
-      "I457",
-      "I489",
-      "I546",
-      "I559",
-      "I582",
-      "I597",
-      "I604",
-      "I641"
-    ]
+      "I457"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00029",
@@ -18666,12 +18645,9 @@
     "desc": "Степанов Иван Егорович/ Щёлкова Надежда Николаевна и другие",
     "participants": "Степанов Иван Егорович/ Щёлкова Надежда Николаевна и другие",
     "personIds": [
-      "I368",
-      "I375",
-      "I489",
-      "I546",
-      "I597"
-    ]
+      "I375"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00035",
@@ -18687,7 +18663,8 @@
     "transcript": "",
     "desc": "Щёлоков Юрий Николаевич",
     "participants": "Щёлоков Юрий Николаевич",
-    "personIds": []
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00036",
@@ -18703,7 +18680,8 @@
     "transcript": "",
     "desc": "трое мужчин в военной форме",
     "participants": "Неизвестные лица в военной форме",
-    "personIds": []
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00038",
@@ -18720,9 +18698,9 @@
     "desc": "Щёлкова (Домнина) Надежда Николаевна с подругами. Мое любимое фото в детстве!",
     "participants": "Щёлкова (Домнина) Надежда Николаевна с подругами",
     "personIds": [
-      "I200",
       "I509"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00040",
@@ -18740,7 +18718,8 @@
     "participants": "Щёлков Юрий Николаевич",
     "personIds": [
       "I543"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00041",
@@ -18757,16 +18736,9 @@
     "desc": "Устинов Алексей Иванович с товарищами курсантами",
     "participants": "Устинов Алексей Иванович",
     "personIds": [
-      "I86",
-      "I285",
-      "I304",
-      "I309",
-      "I319",
-      "I330",
-      "I444",
-      "I518",
-      "I633"
-    ]
+      "I518"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00042",
@@ -18784,10 +18756,9 @@
     "participants": "Щёлков Владимир Юрьевич и Щёлков Николай Николаевич",
     "personIds": [
       "I450",
-      "I457",
-      "I474",
       "I625"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00044",
@@ -18804,15 +18775,11 @@
     "desc": "застолье",
     "participants": "Щёлков Иван Сергеевич, Щёлков Николай Иванович, Щёлков Александр Иванович, Федотов Дмитрий Иванович, Щёлкова Праскья Алексеевна и другие",
     "personIds": [
-      "I350",
-      "I368",
       "I442",
-      "I450",
       "I457",
-      "I489",
-      "I546",
-      "I597"
-    ]
+      "I546"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00046",
@@ -18829,12 +18796,9 @@
     "desc": "Щёлков Фёдор - чемпион и рекордсмен области в толкании ядра.",
     "participants": "Щёлков Фёдор Иванович",
     "personIds": [
-      "I368",
-      "I489",
-      "I546",
-      "I578",
-      "I597"
-    ]
+      "I578"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00047",
@@ -18851,12 +18815,9 @@
     "desc": "экипаж машины боевой. Командир танка - сержант Щёлков Фёдор",
     "participants": "Щёлков Фёдор Иванович",
     "personIds": [
-      "I368",
-      "I489",
-      "I546",
-      "I578",
-      "I597"
-    ]
+      "I578"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00048",
@@ -18872,10 +18833,8 @@
     "transcript": "",
     "desc": "Крятов Алексей Владимирович",
     "participants": "Крятов Алексей Владимирович",
-    "personIds": [
-      "I604",
-      "I641"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00049",
@@ -18892,15 +18851,9 @@
     "desc": "Семья Щёлковых...",
     "participants": "Щёлков Фёдор Иванович, Щёлкова Вера Григорьевна, Щёлкова Ольга, Щёлкова Прасковья Алексеевна, Щёлкова Любовь Ивановна",
     "personIds": [
-      "I368",
-      "I489",
-      "I546",
-      "I564",
-      "I570",
-      "I578",
-      "I582",
-      "I597"
-    ]
+      "I578"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00050",
@@ -18917,42 +18870,12 @@
     "desc": "Щёлков Николай Иванович, Щёлкова (Устинова) Прасковья Алексеевна...",
     "participants": "Щёлков Николай Иванович, Щёлкова (Устинова) Прасковья Алексеевна, Щёлков Александр Иванович, Щёлкова (Семёнова) Лилия Павловна, Щёлкова Мария Кузьминична",
     "personIds": [
-      "I93",
-      "I242",
-      "I243",
-      "I245",
-      "I285",
-      "I291",
-      "I294",
-      "I296",
-      "I304",
-      "I309",
-      "I311",
-      "I313",
-      "I319",
-      "I321",
-      "I323",
-      "I324",
-      "I330",
-      "I350",
-      "I352",
-      "I354",
-      "I368",
       "I434",
-      "I435",
       "I442",
-      "I444",
-      "I450",
       "I457",
-      "I483",
-      "I489",
-      "I501",
-      "I546",
-      "I549",
-      "I559",
-      "I597",
-      "I633"
-    ]
+      "I501"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00051",
@@ -18969,32 +18892,13 @@
     "desc": "долгожданная встреча",
     "participants": "Щёлков Иван Сергеевич, Крятова Антонина Егоровна, Крятов Алексей, Пивцов Виктор, Крятов Анатолий Егорович, Щёлков Сергей Иванович, Крятова Анна Алексеевна, Щёлков Николай Иванович, Щёлкова Прасковья Алексеевна, Щёлков Сергей, Щёлкова Галина Ивановна, Третьякова Лукерья Сысоевна",
     "personIds": [
-      "I70",
-      "I90",
       "I104",
-      "I113",
       "I114",
-      "I349",
-      "I350",
-      "I368",
-      "I385",
-      "I416",
       "I439",
-      "I445",
-      "I450",
       "I457",
-      "I459",
-      "I471",
-      "I489",
-      "I491",
-      "I546",
-      "I597",
-      "I604",
-      "I636",
-      "I638",
-      "I640",
-      "I641"
-    ]
+      "I546"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00053",
@@ -19010,15 +18914,8 @@
     "transcript": "",
     "desc": "армейское фото",
     "participants": "Щёлков Сергей Иванович",
-    "personIds": [
-      "I113",
-      "I368",
-      "I439",
-      "I471",
-      "I489",
-      "I546",
-      "I597"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00056",
@@ -19035,9 +18932,9 @@
     "desc": "Семёнов Василий Семенович",
     "participants": "Семёнов Василий Семенович",
     "personIds": [
-      "I243",
       "I515"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00058",
@@ -19054,16 +18951,9 @@
     "desc": "Щёлков Сергей Иванович (стоит) и Щёлков Николай Иванович (сидит)",
     "participants": "Щёлков Сергей Иванович (стоит) и Щёлков Николай Иванович (сидит)",
     "personIds": [
-      "I113",
-      "I368",
-      "I439",
-      "I450",
-      "I457",
-      "I471",
-      "I489",
-      "I546",
-      "I597"
-    ]
+      "I457"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00059",
@@ -19080,13 +18970,9 @@
     "desc": "армейское фото",
     "participants": "Щёлков Николай Иванович",
     "personIds": [
-      "I368",
-      "I450",
-      "I457",
-      "I489",
-      "I546",
-      "I597"
-    ]
+      "I457"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00060",
@@ -19103,10 +18989,9 @@
     "desc": "Щёлков Владимир Александрович",
     "participants": "Щёлков Владимир Александрович",
     "personIds": [
-      "I442",
-      "I474",
-      "I625"
-    ]
+      "I474"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00061",
@@ -19125,7 +19010,8 @@
     "personIds": [
       "I497",
       "I567"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00062",
@@ -19142,9 +19028,9 @@
     "desc": "Щёлкова Марина Александровна",
     "participants": "Щёлкова Марина Александровна",
     "personIds": [
-      "I430",
-      "I442"
-    ]
+      "I430"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00063",
@@ -19162,7 +19048,8 @@
     "participants": "Степанов Иван Егорович",
     "personIds": [
       "I375"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00064",
@@ -19180,7 +19067,8 @@
     "participants": "Голубков Анатолий Георгиевич",
     "personIds": [
       "I418"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00065",
@@ -19197,9 +19085,9 @@
     "desc": "Щёлкова (Домнина) Надежда Николаевна",
     "participants": "Щёлкова (Домнина) Надежда Николаевна",
     "personIds": [
-      "I200",
       "I509"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00066",
@@ -19216,32 +19104,15 @@
     "desc": "Щёлкова Лилия Павловна держит на руках, Крятова Антонина Егоровна, Щёлков Фёдор Иванович, Голубкова Анна Павловна, Щёлкова Мария Кузьминична, Щёлкова Вера Григорьевна. Дети: Щёлкова Ольга Федоровна, Щёлкова Марина Александровна, Владимир Александрович Щёлков,",
     "participants": "Щёлкова Лилия Павловна держит на руках, Крятова Антонина Егоровна, Щёлков Фёдор Иванович, Голубкова Анна Павловна, Щёлкова Мария Кузьминична, Щёлкова Вера Григорьевна. Дети: Щёлкова Ольга Федоровна, Щёлкова Марина Александровна, Владимир Александрович Щёлков,",
     "personIds": [
-      "I185",
-      "I368",
       "I369",
       "I426",
       "I430",
-      "I442",
-      "I459",
       "I474",
-      "I489",
-      "I491",
-      "I493",
       "I502",
       "I531",
-      "I546",
-      "I549",
-      "I559",
-      "I564",
-      "I578",
-      "I582",
-      "I597",
-      "I625",
-      "I636",
-      "I638",
-      "I643",
-      "I644"
-    ]
+      "I578"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00067",
@@ -19258,10 +19129,9 @@
     "desc": "Щелкова (Семенова) Лилия Павловна с сестрой Голубковой (Семеновой) Анной Павловной",
     "participants": "Щелкова (Семенова) Лилия Павловна с сестрой Голубковой (Семеновой) Анной Павловной",
     "personIds": [
-      "I243",
-      "I434",
-      "I559"
-    ]
+      "I434"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00070",
@@ -19277,9 +19147,8 @@
     "transcript": "",
     "desc": "дом Семёновых в д. Малаховке",
     "participants": "дом Семёновых в д. Малаховке",
-    "personIds": [
-      "I243"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00071",
@@ -19296,9 +19165,9 @@
     "desc": "Щёлкова (Домнина) Надежда Николаевна с сыном (Владимир Юрьевич Щёлков) на руках",
     "participants": "Щёлкова (Домнина) Надежда Николаевна с сыном на руках",
     "personIds": [
-      "I200",
       "I509"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00072",
@@ -19315,9 +19184,9 @@
     "desc": "Суровикина Нина с внуками Еремкиной Ниной и Суровикиным Евгением",
     "participants": "Суровикина Нина с внуками Еремкиной Ниной и Суровикиным Евгением",
     "personIds": [
-      "I252",
-      "I432"
-    ]
+      "I252"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00073",
@@ -19333,7 +19202,8 @@
     "transcript": "",
     "desc": "п. Ленинский",
     "participants": "",
-    "personIds": []
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00075",
@@ -19350,13 +19220,10 @@
     "desc": "Щёлкова (Устинова) Прасковья Алексеевна и Щёлкова (Семенова) Лилия Павловна",
     "participants": "Щёлкова (Устинова) Прасковья Алексеевна и Щёлкова (Семенова) Лилия Павловна",
     "personIds": [
-      "I243",
-      "I294",
-      "I311",
       "I434",
-      "I501",
-      "I559"
-    ]
+      "I501"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00076",
@@ -19373,10 +19240,9 @@
     "desc": "Семенова (Алексеева) Матрена Иоакимовна",
     "participants": "Семенова (Алексеева) Матрена Иоакимовна",
     "personIds": [
-      "I243",
-      "I455",
-      "I544"
-    ]
+      "I455"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00077",
@@ -19392,7 +19258,8 @@
     "transcript": "",
     "desc": "п. Ленинский",
     "participants": "",
-    "personIds": []
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00078",
@@ -19410,12 +19277,9 @@
     "participants": "Суровикина Нина и Ляшева Лидия Александровна",
     "personIds": [
       "I252",
-      "I262",
-      "I263",
-      "I432",
-      "I579",
-      "I617"
-    ]
+      "I262"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00079",
@@ -19432,12 +19296,9 @@
     "desc": "Щёлков Александр Иванович",
     "participants": "Щёлков Александр Иванович",
     "personIds": [
-      "I368",
-      "I442",
-      "I489",
-      "I546",
-      "I597"
-    ]
+      "I442"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00080",
@@ -19454,18 +19315,11 @@
     "desc": "семейное фото у отчего дома",
     "participants": "Щёлков Федор Иванович, Щёлкова Вера Григорьевна, Щёлкова Ольга, Щёлкова Прасковья Алексеевна, Щёлков Сергей Иванович, Щёлков Сергей, Щёлков Юрий, Щёлков Иван Сергеевич",
     "personIds": [
-      "I113",
-      "I368",
       "I439",
-      "I471",
-      "I489",
-      "I543",
       "I546",
-      "I564",
-      "I578",
-      "I582",
-      "I597"
-    ]
+      "I578"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00081",
@@ -19481,17 +19335,8 @@
     "transcript": "",
     "desc": "Щёлковы: Сергей Иванович с сыном Сергеем, Николай Иванович с сыновьями: Игорем и Юрием",
     "participants": "Щёлковы: Сергей Иванович с сыном Сергеем, Николай Иванович с сыновьями: Игорем и Юрием",
-    "personIds": [
-      "I113",
-      "I368",
-      "I439",
-      "I450",
-      "I457",
-      "I471",
-      "I489",
-      "I546",
-      "I597"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00083",
@@ -19508,12 +19353,9 @@
     "desc": "Копылова (Щёлкова) Любовь Ивановна",
     "participants": "Копылова (Щёлкова) Любовь Ивановна",
     "personIds": [
-      "I368",
-      "I489",
-      "I546",
-      "I570",
-      "I597"
-    ]
+      "I570"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00085",
@@ -19529,15 +19371,8 @@
     "transcript": "",
     "desc": "Щёлковы: Николай Иванович, Иван Сергеевич, Александр Иванович с дочерью Мариной",
     "participants": "Щёлковы: Николай Иванович, Иван Сергеевич, Александр Иванович с дочерью Мариной",
-    "personIds": [
-      "I368",
-      "I442",
-      "I450",
-      "I457",
-      "I489",
-      "I546",
-      "I597"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00088",
@@ -19554,13 +19389,9 @@
     "desc": "Щёлков Николай Иванович",
     "participants": "Щёлков Николай Иванович",
     "personIds": [
-      "I368",
-      "I450",
-      "I457",
-      "I489",
-      "I546",
-      "I597"
-    ]
+      "I457"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00089",
@@ -19576,18 +19407,8 @@
     "transcript": "",
     "desc": "Щёлковы Николай Иванович и Лилия Павловна (Семенова)",
     "participants": "Щёлковы Николай Иванович и Лилия Павловна (Семенова)",
-    "personIds": [
-      "I242",
-      "I243",
-      "I354",
-      "I368",
-      "I434",
-      "I450",
-      "I457",
-      "I489",
-      "I546",
-      "I597"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00092",
@@ -19604,15 +19425,9 @@
     "desc": "Копылова (Щёлкова) Любовь Ивановна и Щёлков Сергей Иванович",
     "participants": "Копылова (Щёлкова) Любовь Ивановна и Щёлков Сергей Иванович",
     "personIds": [
-      "I113",
-      "I368",
-      "I439",
-      "I471",
-      "I489",
-      "I546",
-      "I570",
-      "I597"
-    ]
+      "I570"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00093",
@@ -19629,15 +19444,9 @@
     "desc": "Крятовы: Анатолий Егорович, Анна Алексеевна (Устинова), Антонина Егоровна",
     "participants": "Крятовы: Анатолий Егорович, Анна Алексеевна (Устинова), Антонина Егоровна",
     "personIds": [
-      "I287",
-      "I293",
-      "I298",
-      "I445",
-      "I491",
-      "I598",
-      "I636",
-      "I640"
-    ]
+      "I598"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00094",
@@ -19653,15 +19462,8 @@
     "transcript": "",
     "desc": "Щёлковы: Иван Сергеевич, Николай Иванович, Фёдор Иванович и другие",
     "participants": "Щёлковы: Иван Сергеевич, Николай Иванович, Фёдор Иванович и другие",
-    "personIds": [
-      "I368",
-      "I450",
-      "I457",
-      "I489",
-      "I546",
-      "I578",
-      "I597"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00096",
@@ -19678,16 +19480,12 @@
     "desc": "Щелков Сергей Сергеевич, Чичкин Владимир, Щелков Игорь Николаевич, Щелкова Марина Александровна, Щелков Юрий Николаевич",
     "participants": "Щелков Сергей Сергеевич, Чичкин Владимир, Щелков Игорь Николаевич, Щелкова Марина Александровна, Щелков Юрий Николаевич",
     "personIds": [
-      "I113",
       "I430",
       "I439",
-      "I442",
-      "I471",
-      "I474",
       "I543",
-      "I582",
-      "I625"
-    ]
+      "I582"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00099",
@@ -19704,22 +19502,13 @@
     "desc": "Слева направо: Щелков Николай, Щелков Иван Сергеевич, Щелков Александр, Щелкова Прасковья Алексеевна, сидят: Щелкова Лилия,   Морковцев Владимир Константинович, Щелкова Марина, Морковцева Валентина, на руках Морковцев Сергей",
     "participants": "Слева направо: Щелков Николай Иванович, Щелков Иван Сергеевич, Щелков Александр Иванович, Щелкова Прасковья Алексеевна, сидят: Щелкова Лилия Павловна,   Морковцев Владимир Константинович, Щелкова Марина Александровна, Морковцева Валентина Николаевна, на руках Морковцев Сергей",
     "personIds": [
-      "I113",
-      "I350",
-      "I368",
       "I430",
       "I439",
       "I442",
-      "I450",
       "I457",
-      "I471",
-      "I474",
-      "I489",
-      "I546",
-      "I559",
-      "I597",
-      "I625"
-    ]
+      "I546"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00100",
@@ -19729,7 +19518,7 @@
     "place": "п. Ленинский",
     "lineage": "Семейный архив",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00101.jpeg",
+    "imgFront": "assets/photos/photo_000101.jpeg",
     "imgBack": "assets/photos/photo_00101_back.jpeg",
     "hasBack": false,
     "transcript": "",
@@ -19737,7 +19526,8 @@
     "participants": "Слева направо: [1] Василий Васильевич Расстрыгин, [2] Андрей.Н. Коноваленко (?),[3] Андрей Григорьевич Чернов,  [4] Яков Морковцев, [5] Григорий Зверев; [6] Григорий Васильевич Тюляев - полный кавалер ордена Славы, [7] Николай Филиппович Карцев, [8] Ольга Павловна Карцева; [10] Рудаков Сергей, [13] Кулаков Александр Иванович. [9, 11,12?]",
     "personIds": [
       "I423"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00103",
@@ -19747,23 +19537,18 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Щёлковы / Слепцовы",
     "cat": "portraits",
-    "imgFront": "assets/photos/photo_00103.jpeg",
+    "imgFront": "assets/photos/photo_000103.jpeg",
     "imgBack": "assets/photos/photo_00103_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Щёлков Сергей Сергеевич и Слепцов Иван Николаевич",
     "participants": "Щёлков Сергей Сергеевич и Слепцов Иван Николаевич",
     "personIds": [
-      "I113",
       "I368",
-      "I395",
       "I413",
-      "I439",
-      "I471",
-      "I489",
-      "I546",
-      "I597"
-    ]
+      "I439"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00106",
@@ -19773,18 +19558,16 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Семейный архив",
     "cat": "portraits",
-    "imgFront": "assets/photos/photo_00106.jpeg",
+    "imgFront": "assets/photos/photo_000106.jpeg",
     "imgBack": "assets/photos/photo_00106_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Суровикина Нина с внуками Федором и Ларисой (Шкитовы)",
     "participants": "Суровикина Нина с внуками Федором и Ларисой (Шкитовы)",
     "personIds": [
-      "I118",
-      "I252",
-      "I339",
-      "I432"
-    ]
+      "I252"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00107",
@@ -19794,18 +19577,17 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Голубковы",
     "cat": "portraits",
-    "imgFront": "assets/photos/photo_00107.jpeg",
+    "imgFront": "assets/photos/photo_000107.jpeg",
     "imgBack": "assets/photos/photo_00107_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Голубкова (Семенова) Анна Павловна",
     "participants": "Голубкова (Семенова) Анна Павловна",
     "personIds": [
-      "I243",
-      "I351",
       "I417",
       "I588"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00108",
@@ -19815,22 +19597,14 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Семейный архив",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00108.jpeg",
+    "imgFront": "assets/photos/photo_000108.jpeg",
     "imgBack": "assets/photos/photo_00108_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Щёлковы: Николай Иванович, Прасковья Алексеевна, Мария Кузьминична, Александр Иванович, Лилия Павловна",
     "participants": "Щёлковы: Николай Иванович, Прасковья Алексеевна, Мария Кузьминична, Александр Иванович, Лилия Павловна",
-    "personIds": [
-      "I350",
-      "I368",
-      "I442",
-      "I450",
-      "I457",
-      "I489",
-      "I546",
-      "I597"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00109",
@@ -19840,16 +19614,16 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Семеновы",
     "cat": "portraits",
-    "imgFront": "assets/photos/photo_00109.jpeg",
+    "imgFront": "assets/photos/photo_000109.jpeg",
     "imgBack": "assets/photos/photo_00109_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Семенов Павел Васильевич",
     "participants": "Семенов Павел Васильевич",
     "personIds": [
-      "I243",
       "I581"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00111",
@@ -19859,13 +19633,14 @@
     "place": "п. Ленинский",
     "lineage": "Щёлковы/ Домнины",
     "cat": "portraits",
-    "imgFront": "assets/photos/photo_00111_front.jpeg",
+    "imgFront": "assets/photos/photo_000111_front.jpeg",
     "imgBack": "assets/photos/photo_000111_back.jpeg",
     "hasBack": true,
     "transcript": "На память Вале от Нади. Вспомни иногда, чем никогда. В дни нашей переписке февраль 1981 год 16 лет.",
     "desc": "Щелкова Надежда Николаевна",
     "participants": "Щелкова Надежда Николаевна",
-    "personIds": []
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00114",
@@ -19875,21 +19650,14 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Щёлковы",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00114.jpeg",
+    "imgFront": "assets/photos/photo_000114.jpeg",
     "imgBack": "assets/photos/photo_00114_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Щёлков Сергей Иванович",
     "participants": "",
-    "personIds": [
-      "I113",
-      "I368",
-      "I439",
-      "I471",
-      "I489",
-      "I546",
-      "I597"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00115",
@@ -19899,7 +19667,7 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Степановы/  Алексеевы",
     "cat": "portraits",
-    "imgFront": "assets/photos/photo_00117.jpeg",
+    "imgFront": "assets/photos/photo_000117.jpeg",
     "imgBack": "assets/photos/photo_00117_back.jpeg",
     "hasBack": false,
     "transcript": "",
@@ -19907,7 +19675,8 @@
     "participants": "Степанова Мария Алексеевна, Степанов Иван Егорович и другие",
     "personIds": [
       "I375"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00119",
@@ -19917,23 +19686,16 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Устиновы",
     "cat": "portraits",
-    "imgFront": "assets/photos/photo_00119.jpeg",
+    "imgFront": "assets/photos/photo_000119.jpeg",
     "imgBack": "assets/photos/photo_00119_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Устинов Алексей Иванович в форме юнкера",
     "participants": "Устинов Алексей Иванович в форме юнкера",
     "personIds": [
-      "I86",
-      "I285",
-      "I304",
-      "I309",
-      "I319",
-      "I330",
-      "I444",
-      "I518",
-      "I633"
-    ]
+      "I518"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00120",
@@ -19943,21 +19705,16 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Щёлковы/ Копыловы",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00120.jpeg",
+    "imgFront": "assets/photos/photo_000120.jpeg",
     "imgBack": "assets/photos/photo_00120_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Кулаков Александр Иванович, Пысларь Вера Григорьевна, Щёлкова (Копылова) Любовь Ивановна и другие",
     "participants": "Кулаков Александр Иванович, Пысларь Вера Григорьевна, Щёлкова (Копылова) Любовь Ивановна и другие",
     "personIds": [
-      "I368",
-      "I442",
-      "I489",
-      "I546",
-      "I570",
-      "I582",
-      "I597"
-    ]
+      "I570"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00123",
@@ -19967,19 +19724,16 @@
     "place": "г.Таллин",
     "lineage": "Щёлковы",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00123.jpeg",
+    "imgFront": "assets/photos/photo_000123.jpeg",
     "imgBack": "assets/photos/photo_00123_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Щёлков Фёдор Иванович",
     "participants": "Щёлков Фёдор Иванович",
     "personIds": [
-      "I368",
-      "I489",
-      "I546",
-      "I578",
-      "I597"
-    ]
+      "I578"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00124",
@@ -19989,18 +19743,14 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Крятовы",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00124.jpeg",
+    "imgFront": "assets/photos/photo_000124.jpeg",
     "imgBack": "assets/photos/photo_00124_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Крятова Антонина Егоровна",
     "participants": "Крятова Антонина Егоровна",
-    "personIds": [
-      "I459",
-      "I491",
-      "I636",
-      "I638"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00125",
@@ -20010,17 +19760,14 @@
     "place": "п. Ленинский",
     "lineage": "Щёлковы",
     "cat": "portraits",
-    "imgFront": "assets/photos/photo_00125.jpeg",
+    "imgFront": "assets/photos/photo_000125.jpeg",
     "imgBack": "assets/photos/photo_00125_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Щёлковы: Юрий Николаевич, Надежда Николаевна, Владимир Юрьевич",
     "participants": "Щёлковы: Юрий Николаевич, Надежда Николаевна, Владимир Юрьевич",
-    "personIds": [
-      "I474",
-      "I543",
-      "I625"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00126",
@@ -20030,16 +19777,14 @@
     "place": "п. Первомайский",
     "lineage": "Щёлковы",
     "cat": "portraits",
-    "imgFront": "assets/photos/photo_00127.jpeg",
+    "imgFront": "assets/photos/photo_000127.jpeg",
     "imgBack": "assets/photos/photo_00127_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Щёлковы: Владимир Юрьевич и Наталья Юрьевна",
     "participants": "Щёлковы: Владимир Юрьевич и Наталья Юрьевна",
-    "personIds": [
-      "I474",
-      "I625"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00127",
@@ -20049,20 +19794,17 @@
     "place": "п. Ленинский",
     "lineage": "Щёлковы",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00134.jpeg",
+    "imgFront": "assets/photos/photo_000134.jpeg",
     "imgBack": "assets/photos/photo_00134_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Щелков Иван Сергеевич и Николай Иванович",
     "participants": "Щелков Иван Сергеевич и Николай Иванович",
     "personIds": [
-      "I368",
-      "I450",
       "I457",
-      "I489",
-      "I546",
-      "I597"
-    ]
+      "I546"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00137",
@@ -20072,21 +19814,14 @@
     "place": "г.Белогорск",
     "lineage": "Щёлковы",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00137_front.jpeg",
+    "imgFront": "assets/photos/photo_000137.jpeg",
     "imgBack": "assets/photos/photo_00137_back.jpeg",
     "hasBack": true,
     "transcript": "На память брату Саше от брата Сергея. 22.1.58. г. Белогорск",
     "desc": "Щёлков Сергей Иванович",
     "participants": "Щёлков Сергей Иванович",
-    "personIds": [
-      "I113",
-      "I368",
-      "I439",
-      "I471",
-      "I489",
-      "I546",
-      "I597"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00138",
@@ -20096,23 +19831,14 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Щёлковы/ Кулебякины",
     "cat": "portraits",
-    "imgFront": "assets/photos/photo_00138_front.jpeg",
+    "imgFront": "assets/photos/photo_000138_front.jpeg",
     "imgBack": "assets/photos/photo_00138_back.jpeg",
     "hasBack": true,
     "transcript": "4/VIII-62. На память родителям в день свадьбы от Гали и Сергея.",
     "desc": "Щёлковы Сергей Иванович и Галина Ивановна (Кулебякина)",
     "participants": "Щёлковы Сергей Иванович и Галина Ивановна (Кулебякина)",
-    "personIds": [
-      "I103",
-      "I113",
-      "I368",
-      "I439",
-      "I471",
-      "I480",
-      "I489",
-      "I546",
-      "I597"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00139",
@@ -20122,25 +19848,14 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Домнины / Суровикины",
     "cat": "portraits",
-    "imgFront": "assets/photos/photo_00139.jpeg",
+    "imgFront": "assets/photos/photo_000139.jpeg",
     "imgBack": "assets/photos/photo_00139_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Домнины: Николай Петрович и Мария Кузьминична (Суровикина)",
     "participants": "Домнины: Николай Петрович и Мария Кузьминична (Суровикина)",
-    "personIds": [
-      "I140",
-      "I194",
-      "I248",
-      "I266",
-      "I336",
-      "I340",
-      "I429",
-      "I433",
-      "I565",
-      "I618",
-      "I620"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00140",
@@ -20150,36 +19865,14 @@
     "place": "п. Ленинский",
     "lineage": "Щёлковы",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00140.jpeg",
+    "imgFront": "assets/photos/photo_000140.jpeg",
     "imgBack": "assets/photos/photo_00140_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Щёлковы: Николай Иванович и Прасковья Алексеевна, рядом Александр Иванович",
     "participants": "Щёлковы: Николай Иванович и Прасковья Алексеевна, рядом Александр Иванович",
-    "personIds": [
-      "I93",
-      "I285",
-      "I294",
-      "I304",
-      "I309",
-      "I313",
-      "I319",
-      "I321",
-      "I330",
-      "I350",
-      "I368",
-      "I435",
-      "I442",
-      "I444",
-      "I450",
-      "I457",
-      "I483",
-      "I489",
-      "I501",
-      "I546",
-      "I597",
-      "I633"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00141",
@@ -20189,13 +19882,14 @@
     "place": "п. Ленинский",
     "lineage": "Семейный архив",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00141.jpeg",
+    "imgFront": "assets/photos/photo_000141.jpeg",
     "imgBack": "assets/photos/photo_00141_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "п. Ленинский",
     "participants": "п. Ленинский",
-    "personIds": []
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00142",
@@ -20205,18 +19899,14 @@
     "place": "п. Ленинский",
     "lineage": "Щёлковы",
     "cat": "portraits",
-    "imgFront": "assets/photos/photo_00142.jpeg",
+    "imgFront": "assets/photos/photo_000142.jpeg",
     "imgBack": "assets/photos/photo_00142_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Щелковы Николай Николаевич и Владимир Юрьевич",
     "participants": "Щелковы Николай Николаевич и Владимир Юрьевич",
-    "personIds": [
-      "I450",
-      "I457",
-      "I474",
-      "I625"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00143",
@@ -20226,19 +19916,14 @@
     "place": "п. Ленинский",
     "lineage": "Щёлковы/ Крятовы",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00148.jpeg",
+    "imgFront": "assets/photos/photo_000148.jpeg",
     "imgBack": "assets/photos/photo_00148_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Слева направо: Крятова Антонина Егоровна, Щёлкова Прасковья Алексеевна, Щёлкова Лилия Павловна, Крятова Анна Алексеевна",
     "participants": "Слева направо: Крятова Антонина Егоровна, Щёлкова Прасковья Алексеевна, Щёлкова Лилия Павловна, Крятова Анна Алексеевна",
-    "personIds": [
-      "I459",
-      "I491",
-      "I559",
-      "I636",
-      "I638"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00150",
@@ -20248,22 +19933,14 @@
     "place": "п. Ленинский",
     "lineage": "Щёлковы",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00150.jpeg",
+    "imgFront": "assets/photos/photo_000150.jpeg",
     "imgBack": "assets/photos/photo_00150_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Щёлковы Александр Иванович Лилия Павловна (Семенова) и Марина Александровна",
     "participants": "Щёлковы Александр Иванович Лилия Павловна (Семенова) и Марина Александровна",
-    "personIds": [
-      "I243",
-      "I245",
-      "I368",
-      "I434",
-      "I442",
-      "I489",
-      "I546",
-      "I597"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00152",
@@ -20273,18 +19950,16 @@
     "place": "г.Каменка",
     "lineage": "Щёлковы",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00152_front.jpeg",
+    "imgFront": "assets/photos/photo_000152_front.jpeg",
     "imgBack": "assets/photos/photo_00152_back.jpeg",
     "hasBack": true,
     "transcript": "На долгую, добрую память папе и маме от сына Ивана 10 февраля 1971 года г. Каменка",
     "desc": "Щелков Иван Иванович",
     "participants": "Щелков Иван Иванович",
     "personIds": [
-      "I368",
-      "I489",
-      "I546",
-      "I597"
-    ]
+      "I546"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00155",
@@ -20294,7 +19969,7 @@
     "place": "п. Ленинский",
     "lineage": "Слепцовы",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00155_front.jpeg",
+    "imgFront": "assets/photos/photo_000155_front.jpeg",
     "imgBack": "assets/photos/photo_00155_back.jpeg",
     "hasBack": true,
     "transcript": "На долгую память брату сережы от брата Вани 25 августа - 58 г.",
@@ -20302,7 +19977,8 @@
     "participants": "Слепцов Иван Николаевич",
     "personIds": [
       "I413"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00157",
@@ -20312,16 +19988,16 @@
     "place": "п. Ленинский",
     "lineage": "Щёлковы",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00157.jpeg",
+    "imgFront": "assets/photos/photo_000157.jpeg",
     "imgBack": "assets/photos/photo_00157_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Щёлкова Прасковья Алексеевна с внуками: Игорем и Мариной",
     "participants": "Щёлкова Прасковья Алексеевна с внуками: Игорем и Мариной",
     "personIds": [
-      "I294",
       "I501"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00158",
@@ -20331,19 +20007,16 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Щёлковы/ Семеновы / Зерновы",
     "cat": "portraits",
-    "imgFront": "assets/photos/photo_00158.jpeg",
+    "imgFront": "assets/photos/photo_000158.jpeg",
     "imgBack": "assets/photos/photo_00158_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Семья Зерновых: Валентина и Михаил, Щёлкова (Семенова) Лилия Павловна",
     "participants": "Семья Зерновых: Валентина и Михаил, Щёлкова (Семенова) Лилия Павловна",
     "personIds": [
-      "I243",
-      "I370",
-      "I434",
-      "I559",
-      "I569"
-    ]
+      "I434"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00159",
@@ -20353,16 +20026,16 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Щёлковы",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00159.jpeg",
+    "imgFront": "assets/photos/photo_000159.jpeg",
     "imgBack": "assets/photos/photo_00159_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Щёлков Николай Николаевич",
     "participants": "Щёлков Николай Николаевич",
     "personIds": [
-      "I450",
-      "I457"
-    ]
+      "I450"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00160",
@@ -20372,21 +20045,14 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Щёлковы",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00161.jpeg",
+    "imgFront": "assets/photos/photo_000161.jpeg",
     "imgBack": "assets/photos/photo_00161_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Щёлков Сергей Иванович с товарищем",
     "participants": "Щёлков Сергей Иванович с товарищем",
-    "personIds": [
-      "I113",
-      "I368",
-      "I439",
-      "I471",
-      "I489",
-      "I546",
-      "I597"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00163",
@@ -20396,20 +20062,14 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Щёлковы",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00163.jpeg",
+    "imgFront": "assets/photos/photo_000163.jpeg",
     "imgBack": "assets/photos/photo_00163_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Щёлковы: Николай Иванович, Лилия Павловна и Любовь Ивановна",
     "participants": "Щёлковы: Николай Иванович, Лилия Павловна и Любовь Ивановна",
-    "personIds": [
-      "I368",
-      "I450",
-      "I457",
-      "I489",
-      "I546",
-      "I597"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00164",
@@ -20419,21 +20079,14 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Щёлковы",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00164.jpeg",
+    "imgFront": "assets/photos/photo_000164.jpeg",
     "imgBack": "assets/photos/photo_00164_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Щёлков Сергей Иванович с товарищем",
     "participants": "Щёлков Сергей Иванович с товарищем",
-    "personIds": [
-      "I113",
-      "I368",
-      "I439",
-      "I471",
-      "I489",
-      "I546",
-      "I597"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00166",
@@ -20443,16 +20096,16 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Щёлковы",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00166.jpeg",
+    "imgFront": "assets/photos/photo_000166.jpeg",
     "imgBack": "assets/photos/photo_00166_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Семенов Павел Васильевич",
     "participants": "Семенов Павел Васильевич",
     "personIds": [
-      "I243",
       "I581"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00167",
@@ -20462,7 +20115,7 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Щёлковы",
     "cat": "portraits",
-    "imgFront": "assets/photos/photo_00171.jpeg",
+    "imgFront": "assets/photos/photo_000171.jpg",
     "imgBack": "assets/photos/photo_00171_back.jpeg",
     "hasBack": false,
     "transcript": "",
@@ -20470,7 +20123,8 @@
     "participants": "предположительно Аким Григорьевич Щёлоков с супругой",
     "personIds": [
       "I346"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00172",
@@ -20480,25 +20134,14 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Щёлоковы / Устиновы",
     "cat": "portraits",
-    "imgFront": "assets/photos/photo_00172.jpeg",
+    "imgFront": "assets/photos/photo_000172.jpeg",
     "imgBack": "assets/photos/photo_00172_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "портрет",
     "participants": "Щёлков Иван Сергеевич, Щёлкова Прасковья Алексеевна",
-    "personIds": [
-      "I285",
-      "I304",
-      "I309",
-      "I319",
-      "I330",
-      "I368",
-      "I444",
-      "I489",
-      "I546",
-      "I597",
-      "I633"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00176",
@@ -20508,15 +20151,14 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Домнины",
     "cat": "portraits",
-    "imgFront": "assets/photos/photo_000176.png",
+    "imgFront": "assets/photos/photo_000176.jpeg",
     "imgBack": "assets/photos/photo_000176.png_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Домнины: (слева направо) Вера Николаевна, Ксения Павловна и Александр Николаевич",
     "participants": "Домнины: (слева направо) Вера Николаевна, Ксения Павловна и Александр Николаевич",
-    "personIds": [
-      "I482"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00178",
@@ -20526,16 +20168,16 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Щёлоковы / Устиновы",
     "cat": "portraits",
-    "imgFront": "assets/photos/photo_00178.jpeg",
+    "imgFront": "assets/photos/photo_000178.jpeg",
     "imgBack": "assets/photos/photo_00178_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Щёлкова (Устинова) Прасковья Алексеевна",
     "participants": "Щёлкова (Устинова) Прасковья Алексеевна",
     "personIds": [
-      "I294",
       "I501"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00181",
@@ -20545,17 +20187,16 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Щёлковы",
     "cat": "portraits",
-    "imgFront": "assets/photos/photo_00181_front.jpeg",
+    "imgFront": "assets/photos/photo_000181_front.jpeg",
     "imgBack": "assets/photos/photo_00181_back.jpeg",
     "hasBack": true,
     "transcript": "На память брату Юрию от Сергея.",
     "desc": "Щёлков Сергей Сергеевич",
     "participants": "Щёлков Сергей Сергеевич",
     "personIds": [
-      "I113",
-      "I439",
-      "I471"
-    ]
+      "I439"
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00183",
@@ -20565,21 +20206,14 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Щёлковы",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00183_front.jpeg",
+    "imgFront": "assets/photos/photo_000183_front.jpg",
     "imgBack": "assets/photos/photo_00183_back.jpeg",
     "hasBack": true,
     "transcript": "На память! Брату Николаю от брата Сергея. В дни нашей службы. Г. Белогорск. Амурской обл. 16 декабря 1959 г.",
     "desc": "Щёлков Сергей Иванович",
     "participants": "Щёлков Сергей Иванович",
-    "personIds": [
-      "I113",
-      "I368",
-      "I439",
-      "I471",
-      "I489",
-      "I546",
-      "I597"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00184",
@@ -20589,7 +20223,7 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Щёлковы",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00185_front.jpeg",
+    "imgFront": "assets/photos/photo_000185_front.jpeg",
     "imgBack": "assets/photos/photo_00185_back.jpeg",
     "hasBack": true,
     "transcript": "16.03.89 г ГДР",
@@ -20597,7 +20231,8 @@
     "participants": "Щёлков Игорь Николаевич",
     "personIds": [
       "I582"
-    ]
+    ],
+    "imageMissing": false
   },
   {
     "id": "ph_00187",
@@ -20607,21 +20242,14 @@
     "place": "предположительно п.Малаховка",
     "lineage": "Щёлоковы",
     "cat": "life",
-    "imgFront": "assets/photos/photo_00187_front.jpeg",
+    "imgFront": "assets/photos/photo_000187_front.jpeg",
     "imgBack": "assets/photos/photo_00187_back.jpeg",
     "hasBack": true,
     "transcript": "После забега. Федору от Щелкова",
     "desc": "Щёлков Сергей Иванович с товарищами",
     "participants": "Щёлков Сергей Иванович с товарищами",
-    "personIds": [
-      "I113",
-      "I368",
-      "I439",
-      "I471",
-      "I489",
-      "I546",
-      "I597"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00188",
@@ -20631,25 +20259,14 @@
     "place": "Поволжье / Оренбуржье",
     "lineage": "Устиновы",
     "cat": "portraits",
-    "imgFront": "assets/photos/photo_00188.jpeg",
+    "imgFront": "assets/photos/photo_000188.JPG",
     "imgBack": "assets/photos/photo_00188_back.jpeg",
     "hasBack": false,
     "transcript": "",
     "desc": "Устиновы слева направо: (стоят) Прасковья Алексеевна и Анна Алексеевна, сидят: Алексей Иванович и Анна Сысоевна",
     "participants": "Устиновы слева направо: (стоят) Прасковья Алексеевна и Анна Алексеевна, сидят: Алексей Иванович и Анна Сысоевна",
-    "personIds": [
-      "I86",
-      "I90",
-      "I285",
-      "I304",
-      "I309",
-      "I319",
-      "I330",
-      "I385",
-      "I444",
-      "I518",
-      "I633"
-    ]
+    "personIds": [],
+    "imageMissing": false
   },
   {
     "id": "ph_00188",
@@ -20665,17 +20282,8 @@
     "transcript": "",
     "desc": "Щёлкова Евдокия Ивановна, Слепцовы: Мария Сергеевна (Щёлкова), Валентина Николаевна, Иван Николаевич, Александра Федоровна.",
     "participants": "Щёлкова Евдокия Ивановна, Слепцовы: Мария Сергеевна (Щёлкова), Валентина Николаевна, Иван Николаевич, Александра Федоровна.",
-    "personIds": [
-      "I368",
-      "I398",
-      "I413",
-      "I442",
-      "I489",
-      "I546",
-      "I549",
-      "I578",
-      "I597"
-    ]
+    "personIds": [],
+    "imageMissing": true
   }
 ];
     function filterGallery(cat, btnEl) {
@@ -20808,7 +20416,7 @@
             </div>
             
             <div class="photo-plate-box" style="position:relative;width:100%;height:220px;background:var(--surface-container);border:1px solid var(--outline);border-radius:4px;overflow:hidden;margin-bottom:var(--space-sm);display:flex;align-items:center;justify-content:center;">
-              <img src="${srcFront}" alt="${p.title}" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="handleImgError(this);">
+              ${p.imageMissing ? `<div class="photo-source-missing"><strong>${p.code}</strong><span>Оригинальный файл отсутствует в текущем архиве сайта</span></div>` : `<img src="${srcFront}" alt="${p.title}" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="handleImgError(this);">`}
             </div>
 
             <h3 style="font-family:var(--font-headline);font-size:1.15rem;margin-bottom:var(--space-xs);color:var(--primary);">${p.title}</h3>
@@ -20854,10 +20462,10 @@
       }
 
       if (plateEl) {
-        const backBtn = p.hasBack ? `<button type="button" class="btn btn-secondary" style="font-size:0.8rem;padding:4px 12px;margin-top:var(--space-xs);" onclick="toggleLightboxSide('${p.id}')">🔄 Перевернуть на оборот (<span id="lb-side-label">Лицевая сторона</span>)</button>` : '';
+        const backBtn = p.hasBack && !p.imageMissing ? `<button type="button" class="btn btn-secondary" style="font-size:0.8rem;padding:4px 12px;margin-top:var(--space-xs);" onclick="toggleLightboxSide('${p.id}')">🔄 Перевернуть на оборот (<span id="lb-side-label">Лицевая сторона</span>)</button>` : '';
         plateEl.innerHTML = `
           <div style="display:flex;flex-direction:column;align-items:center;width:100%;">
-            <img id="lb-main-img" src="${srcFront}" alt="${p.title}" style="max-width:100%;max-height:380px;object-fit:contain;border-radius:4px;border:1px solid var(--outline);cursor:zoom-in;" onclick="openFullscreenPhoto(this.src, '${p.title} (${p.code})')" onerror="handleImgError(this);">
+            ${p.imageMissing ? `<div class="photo-source-missing"><strong>${p.code}</strong><span>Оригинальный файл отсутствует в текущем архиве сайта</span></div>` : `<img id="lb-main-img" src="${srcFront}" alt="${p.title}" style="max-width:100%;max-height:380px;object-fit:contain;border-radius:4px;border:1px solid var(--outline);cursor:zoom-in;" onclick="openFullscreenPhoto(this.src, '${p.title} (${p.code})')" onerror="handleImgError(this);">`}
             <div style="display:flex;gap:10px;align-items:center;margin-top:8px;">
               <button type="button" class="btn btn-secondary" style="font-size:0.8rem;padding:4px 12px;" onclick="openFullscreenPhoto(document.getElementById('lb-main-img').src, '${p.title} (${p.code})')">🔍 Открыть в полном размере</button>
               ${backBtn}
