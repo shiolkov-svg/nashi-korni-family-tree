@@ -1337,7 +1337,31 @@
       font-weight: 600;
     }
     
-</style>
+
+    /* HOME PAGE — unified archival editorial treatment */
+    .hero-backdrop-box.home-hero { min-height: 390px; display:flex; align-items:center; justify-content:center; padding:clamp(34px,6vw,76px) clamp(20px,5vw,64px); background:linear-gradient(135deg,#f8f3e9 0%,#eee4d2 52%,#f7f2e8 100%); border:1px solid #d6c8ad; }
+    .home-hero .hero-engraving-bg { opacity:.16; }
+    .home-hero .hero-content { width:min(820px,100%); gap:0; }
+    .home-eyebrow { display:flex; align-items:center; justify-content:center; gap:14px; color:#765d3b; font-family:var(--font-label); font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; margin-bottom:20px; }
+    .home-eyebrow-rule { width:34px; height:1px; background:#a8843f; }
+    .home-hero h1 { max-width:850px; margin:0 auto 18px; color:#4d1721; font-family:var(--font-display); font-size:clamp(2.8rem,6.4vw,5.5rem); font-weight:500; line-height:.98; letter-spacing:-.035em; }
+    .home-hero h1 em { color:#8b6b3d; font-weight:400; }
+    .home-hero .hero-subtitle { max-width:650px; font-size:clamp(1rem,1.4vw,1.18rem); line-height:1.8; color:#5d554b; }
+    .home-hero .hero-actions { margin-top:30px; gap:12px; }
+    .home-primary-action { min-height:52px; padding:0 24px; display:inline-flex; align-items:center; gap:16px; box-shadow:0 5px 16px rgba(74,25,30,.16); }
+    .home-secondary-action { min-height:52px; padding:0 22px; display:inline-flex; align-items:center; }
+    .home-hero-meta { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:13px; margin-top:30px; color:#75664f; font-family:var(--font-label); font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; }
+    .home-hero-meta i { width:4px; height:4px; border-radius:50%; background:#a8843f; }
+    .home-lineage-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:0 0 var(--space-lg); }
+    .home-lineage-card { position:relative; min-height:112px; padding:15px 17px !important; display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; gap:8px; background:linear-gradient(145deg,#fffdf8,#f4eddf); border:1px solid #d9cdb8; text-align:left; transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+    .home-lineage-card:hover { transform:translateY(-3px); border-color:#a8843f; box-shadow:0 8px 20px rgba(66,44,26,.09); }
+    .home-lineage-index { color:#a8843f; font-family:var(--font-label); font-size:.68rem; letter-spacing:.14em; }
+    .home-lineage-name { color:#581b27; font-family:var(--font-display); font-size:1.35rem; line-height:1.1; }
+    .home-lineage-open { color:#81745f; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; }
+    @media(max-width:900px) { .home-lineage-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:640px) { .hero-backdrop-box.home-hero { min-height:0; padding:38px 18px; } .home-eyebrow { font-size:.62rem; letter-spacing:.1em; gap:8px; } .home-eyebrow-rule { width:18px; } .home-hero h1 { font-size:clamp(2.6rem,12vw,4rem); } .home-hero-meta { gap:8px; font-size:.6rem; } .home-lineage-grid { gap:8px; } .home-lineage-card { min-height:100px; padding:12px !important; } .home-lineage-name { font-size:1.18rem; } }
+
+  </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
   <script>
@@ -1413,7 +1437,7 @@
              ========================================================= -->
         <section id="view-home" class="view-panel active" aria-labelledby="home-title">
           <!-- Историческая фоновая заставка -->
-          <div class="gilt-frame hero-backdrop-box">
+          <div class="gilt-frame hero-backdrop-box home-hero">
             <svg class="hero-engraving-bg" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <defs>
                 <pattern id="engraving-lines" width="6" height="6" patternUnits="userSpaceOnUse">
@@ -1445,15 +1469,16 @@
             </svg>
 
             <div class="hero-content">
-              <span class="label-voice">Семейный историко-родословный портал</span>
-              <h1 id="home-title">Сквозь века и судьбы</h1>
+              <span class="home-eyebrow"><span class="home-eyebrow-rule"></span> Семейный историко-родословный архив <span class="home-eyebrow-rule"></span></span>
+              <h1 id="home-title">Сквозь века <em>и судьбы</em></h1>
               <p class="hero-subtitle">
-                Семейная хроника родов <strong>Щёлоковых, Устиновых, Семёновых, Домниных, Неверовых, Суровикиных, Алексеевых и Толкачёвых</strong> — от казачьих застав Причаганья и крестьянских сёл Поволжья до Псковской земли.
+                Истории восьми семейных родов, восстановленные по архивным документам, фотографиям и воспоминаниям потомков. От казачьих поселений Урала до Поволжья и Псковской земли.
               </p>
               <div class="hero-actions">
-                <a href="/tree/" class="btn btn-primary btn-cta-light" onclick="navigateTo(event, 'tree')" style="background-color:#fbf9f5;color:#6b1424;border:2px solid #6b1424;font-weight:700;box-shadow:0 4px 12px rgba(107,20,36,0.15);">Открыть родословное древо</a>
-                <a href="/book/" class="btn btn-secondary" onclick="navigateTo(event, 'book')">О печатной книге</a>
+                <a href="/tree/" class="btn btn-primary home-primary-action" onclick="navigateTo(event, 'tree')">Исследовать родословную <span aria-hidden="true">↗</span></a>
+                <a href="/book/" class="btn btn-secondary home-secondary-action" onclick="navigateTo(event, 'book')">О семейной книге</a>
               </div>
+              <div class="home-hero-meta"><span>1736—2026</span><i></i><span>8 семейных родов</span><i></i><span>Живая память поколений</span></div>
               <div class="backdrop-caption">
                 Архивная заставка · Южный Урал, Причаганье, Самарское Поволжье и Псковский край (1736–2026)
               </div>
@@ -1555,15 +1580,15 @@
           </div>
 
           <!-- Быстрые кнопки выбора рода -->
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:var(--space-md);">
-            <button type="button" class="lineage-btn" onclick="openTreeByLineage(event, 'Щёлоковы')" style="padding:6px 12px;font-size:0.88rem;">🟢 Щёлоковы</button>
-            <button type="button" class="lineage-btn" onclick="openTreeByLineage(event, 'Устиновы')" style="padding:6px 12px;font-size:0.88rem;">🔵 Устиновы</button>
-            <button type="button" class="lineage-btn" onclick="openTreeByLineage(event, 'Семёновы')" style="padding:6px 12px;font-size:0.88rem;">🟣 Семёновы</button>
-            <button type="button" class="lineage-btn" onclick="openTreeByLineage(event, 'Домнины')" style="padding:6px 12px;font-size:0.88rem;">🔴 Домнины</button>
-            <button type="button" class="lineage-btn" onclick="openTreeByLineage(event, 'Неверовы')" style="padding:6px 12px;font-size:0.88rem;">🟡 Неверовы</button>
-            <button type="button" class="lineage-btn" onclick="openTreeByLineage(event, 'Суровикины')" style="padding:6px 12px;font-size:0.88rem;">🟠 Суровикины</button>
-            <button type="button" class="lineage-btn" onclick="openTreeByLineage(event, 'Алексеевы')" style="padding:6px 12px;font-size:0.88rem;">🟤 Алексеевы</button>
-            <button type="button" class="lineage-btn" onclick="openTreeByLineage(event, 'Толкачёвы')" style="padding:6px 12px;font-size:0.88rem;">⚪ Толкачёвы</button>
+          <div class="home-lineage-grid" aria-label="Восемь семейных родов">
+            <button type="button" class="lineage-btn home-lineage-card" onclick="openTreeByLineage(event, 'Щёлоковы')"><span class="home-lineage-index">01</span><span class="home-lineage-name">Щёлоковы</span><span class="home-lineage-open">Открыть ветвь ↗</span></button>
+            <button type="button" class="lineage-btn home-lineage-card" onclick="openTreeByLineage(event, 'Устиновы')"><span class="home-lineage-index">02</span><span class="home-lineage-name">Устиновы</span><span class="home-lineage-open">Открыть ветвь ↗</span></button>
+            <button type="button" class="lineage-btn home-lineage-card" onclick="openTreeByLineage(event, 'Семёновы')"><span class="home-lineage-index">03</span><span class="home-lineage-name">Семёновы</span><span class="home-lineage-open">Открыть ветвь ↗</span></button>
+            <button type="button" class="lineage-btn home-lineage-card" onclick="openTreeByLineage(event, 'Домнины')"><span class="home-lineage-index">04</span><span class="home-lineage-name">Домнины</span><span class="home-lineage-open">Открыть ветвь ↗</span></button>
+            <button type="button" class="lineage-btn home-lineage-card" onclick="openTreeByLineage(event, 'Неверовы')"><span class="home-lineage-index">05</span><span class="home-lineage-name">Неверовы</span><span class="home-lineage-open">Открыть ветвь ↗</span></button>
+            <button type="button" class="lineage-btn home-lineage-card" onclick="openTreeByLineage(event, 'Суровикины')"><span class="home-lineage-index">06</span><span class="home-lineage-name">Суровикины</span><span class="home-lineage-open">Открыть ветвь ↗</span></button>
+            <button type="button" class="lineage-btn home-lineage-card" onclick="openTreeByLineage(event, 'Алексеевы')"><span class="home-lineage-index">07</span><span class="home-lineage-name">Алексеевы</span><span class="home-lineage-open">Открыть ветвь ↗</span></button>
+            <button type="button" class="lineage-btn home-lineage-card" onclick="openTreeByLineage(event, 'Толкачёвы')"><span class="home-lineage-index">08</span><span class="home-lineage-name">Толкачёвы</span><span class="home-lineage-open">Открыть ветвь ↗</span></button>
           </div>
 
           <!-- Живой поиск предка -->
