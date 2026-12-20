@@ -1367,7 +1367,54 @@
     @media(max-width:900px) { .home-lineage-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media(max-width:640px) { .hero-backdrop-box.home-hero { min-height:0; padding:38px 18px; } .home-eyebrow { font-size:.62rem; letter-spacing:.1em; gap:8px; } .home-eyebrow-rule { width:18px; } .home-hero h1 { font-size:clamp(2.6rem,12vw,4rem); } .home-hero-meta { gap:8px; font-size:.6rem; } .home-lineage-grid { gap:8px; } .home-lineage-card { min-height:100px; padding:12px !important; } .home-lineage-name { font-size:1.18rem; } }
 
-  </style>
+  
+    /* HOME HERO — единая система CTA и заголовка */
+    .home-hero .hero-actions > .home-primary-action,
+    .home-hero .hero-actions > .home-secondary-action {
+      box-sizing: border-box;
+      width: 320px;
+      min-width: 320px;
+      min-height: 52px;
+      padding: 0 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: #53101e;
+      border: 1px solid #53101e;
+      color: #f8f3e9 !important;
+      text-align: center;
+      text-decoration: none;
+      font: 600 var(--label-size)/1.2 var(--font-label);
+      letter-spacing: 0.08em;
+      box-shadow: 0 5px 16px rgba(74,25,30,.16);
+    }
+    .home-hero .hero-actions > .home-primary-action:visited,
+    .home-hero .hero-actions > .home-secondary-action:visited {
+      color: #f8f3e9 !important;
+    }
+    .home-hero .hero-actions > .home-primary-action:hover,
+    .home-hero .hero-actions > .home-secondary-action:hover,
+    .home-hero .hero-actions > .home-primary-action:focus-visible,
+    .home-hero .hero-actions > .home-secondary-action:focus-visible {
+      background: #3f0c17;
+      border-color: #3f0c17;
+      color: #f8f3e9 !important;
+    }
+    .home-hero .hero-actions > .home-primary-action:active,
+    .home-hero .hero-actions > .home-secondary-action:active {
+      background: #3f0c17;
+      border-color: #3f0c17;
+      color: #f8f3e9 !important;
+    }
+    .home-hero h1,
+    .home-hero h1 em {
+      color: #4d1721 !important;
+      font-style: normal;
+      font-weight: 500;
+    }
+
+</style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
   <script>
@@ -21041,7 +21088,7 @@
     "lineages": [
       "Семёновы"
     ],
-    "desc": "Семейное место проживания ветви Павла Васильевича Семёнова. В генеалогической базе Ольга Павловна Чернова (Семёнова) и Анна Павловна Голубкова (Семёнова) связаны с посёлком Починок; потомки семьи проживают также в Приозерске.",
+    "desc": "Современное место проживания потомков ветви Павла Васильевича Семёнова. В настоящее время в Починке проживают Алексей Павлович Семёнов и его сёстры — Ольга Павловна Чернова (Семёнова) и Нина Павловна Шеинцева (Семёнова), вместе со своими детьми и внуками.",
     "personIds": [
       "I456",
       "I587",
