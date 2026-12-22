@@ -17780,11 +17780,30 @@
     function selectPerson(id) {
       const p = PERSONS.find(item => item.id === id);
       if (!p) return;
+
+      // Выбор конкретного человека важнее любых ранее установленных фильтров.
+      // Сбрасываем фильтры рода/поиска/эпохи/пола, чтобы блок родственников
+      // всегда показывал реальные связи выбранной персоны, включая другие ветви.
       state.selectedPersonId = id;
       showFullPersonCatalog = false;
+      state.treeCurrentPage = 1;
+
+      const searchEl = document.getElementById('tree-search');
+      const lineageEl = document.getElementById('tree-lineage');
+      const eraEl = document.getElementById('tree-era');
+      const sexEl = document.getElementById('tree-sex');
+      if (searchEl) searchEl.value = '';
+      if (lineageEl) lineageEl.value = 'all';
+      if (eraEl) eraEl.value = 'all';
+      if (sexEl) sexEl.value = 'all';
+
+      document.querySelectorAll('[data-chapter]').forEach(tab => tab.classList.remove('active'));
+      const catalogToggle = document.getElementById('toggle-person-catalog');
+      if (catalogToggle) catalogToggle.textContent = 'Показать весь архив';
+
       renderDynamicTree(p);
       renderDossier(p);
-      filterPersons(true);
+      filterPersons();
       persistAppState();
     }
 
