@@ -86,7 +86,8 @@
           filename: file.name, mimeType: file.type, data,
           person: form.person.value.trim(), date: form.date.value.trim(),
           place: form.place.value.trim(), comment: form.comment.value.trim(),
-          website: form.website.value, consent: form.consent.checked,
+          website: "", // Never send browser-autofilled values from the hidden honeypot field.
+          consent: form.consent.checked,
           submittedAt: Date.now()
         };
         // Apps Script ContentService may return an opaque cross-origin response.
