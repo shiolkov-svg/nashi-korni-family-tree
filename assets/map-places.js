@@ -32,8 +32,8 @@ window.FAMILY_MAP_PLACES = Object.freeze([
     "title": "село Лаврентьевка",
     "region": "Бузулукский уезд / Курманаевский р-н, Оренбургская обл.",
     "cat": "historical",
-    "lat": 52.419,
-    "lng": 51.67895,
+    "lat": 52.4185605,
+    "lng": 51.6803385,
     "lineages": [
       "Домнины"
     ],
