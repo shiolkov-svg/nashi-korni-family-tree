@@ -32,8 +32,8 @@ window.FAMILY_MAP_PLACES = Object.freeze([
     "title": "село Лаврентьевка",
     "region": "Бузулукский уезд / Курманаевский р-н, Оренбургская обл.",
     "cat": "historical",
-    "lat": 52.4185605,
-    "lng": 51.6803385,
+    "lat": 52.419,
+    "lng": 51.67895,
     "lineages": [
       "Домнины"
     ],
@@ -319,5 +319,25 @@ window.FAMILY_MAP_PLACES = Object.freeze([
     "symbol": "pin",
     "labelDx": 68,
     "labelDy": 24
+  },
+  {
+    "id": "p16",
+    "code": "МЕСТО-16",
+    "title": "село А.-Сергеевка (ныне Сергеевка)",
+    "region": "Бузулукский уезд / Курманаевский р-н, Оренбургская обл.",
+    "cat": "historical",
+    "lat": 52.24507,
+    "lng": 51.53168,
+    "lineages": [
+      "Неверовы"
+    ],
+    "desc": "Историческое место проживания семьи Неверовых. В архивных источниках конца XIX века населённый пункт обозначен как с. А.-Сергеевка; современное название — село Сергеевка Курманаевского района.",
+    "personIds": [
+      "I39"
+    ],
+    "coordinatesLocked": true,
+    "symbol": "pin",
+    "labelDx": 76,
+    "labelDy": 26
   }
 ].map(place => Object.freeze(place)));
