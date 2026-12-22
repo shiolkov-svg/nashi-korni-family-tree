@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const ENDPOINT = "PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbz30aSOi61tTRCFNkz9CodAJvdugf0BLPEboNZMN1-EloDMETjkHUop12aAvOh_nv9DYA/exec";
   const MAX_BYTES = 8 * 1024 * 1024;
   const allowed = new Set(["image/jpeg", "image/png", "image/webp"]);
   const style = document.createElement("style");
