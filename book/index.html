@@ -1994,51 +1994,49 @@
         <section id="view-book" class="view-panel active" aria-labelledby="book-title">
           <div class="section-title-rule">
             <p class="label-voice">Раздел 04 · Семейная книга</p>
-            <h1 id="book-title">Печатное издание книги</h1>
+            <h1 id="book-title">Сквозь века и судьбы</h1>
             <p class="muted">
-              Монография <strong>«Сквозь века и судьбы. Семейная хроника»</strong> (Москва, 2026). Печатное издание уже вышло в свет. Ознакомьтесь с официальной аннотацией книги. В ближайшее время в данном разделе будет открыт электронный интерактивный ридер.
+              Электронное издание семейной книги. Здесь можно читать оригинальный PDF, сохраняя авторскую вёрстку, иллюстрации и оформление печатного экземпляра.
+            </p>
+          </div>
+
+          <div class="gilt-frame" style="margin-bottom:var(--space-xl);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-md);flex-wrap:wrap;margin-bottom:var(--space-md);">
+              <div>
+                <p class="label-voice" style="margin-bottom:4px;">Электронная версия · 2026</p>
+                <h2>Читать семейную книгу</h2>
+              </div>
+              <a class="btn btn-primary" href="https://drive.google.com/file/d/1QBjbywGGzIFdbXqEhwTI5GtwDwmAwnvQ/view" target="_blank" rel="noopener noreferrer">Открыть PDF отдельно ↗</a>
+            </div>
+            <div style="position:relative;width:100%;height:min(82vh,1000px);min-height:520px;background:#e4d8bf;border:1px solid var(--outline);">
+              <iframe
+                src="https://drive.google.com/file/d/1QBjbywGGzIFdbXqEhwTI5GtwDwmAwnvQ/preview"
+                title="Электронная книга «Сквозь века и судьбы»"
+                loading="lazy"
+                allow="autoplay"
+                style="display:block;width:100%;height:100%;border:0;background:#e4d8bf;"
+                referrerpolicy="strict-origin-when-cross-origin">
+              </iframe>
+            </div>
+            <p class="muted" style="font-size:.9rem;margin-top:var(--space-md);">
+              Если просмотрщик не загрузился, откройте PDF отдельно. Для комфортного чтения на телефоне поверните устройство горизонтально или воспользуйтесь полноэкранным режимом просмотрщика.
             </p>
           </div>
 
           <div class="book-showcase">
-            <!-- Оцифрованный снимок печатного издания -->
             <div style="text-align:center;">
-              <div class="gilt-frame" style="padding:var(--space-sm);background:var(--surface-container-low);border-radius:var(--rounded);box-shadow:0 6px 16px rgba(0,0,0,0.08);display:inline-block;max-width:100%;">
-                <img id="book-photo-main" src="../assets/photos/IMG_7187.jpeg" alt="Печатное издание книги Сквозь века и судьбы" style="max-width:100%;height:auto;max-height:480px;border-radius:4px;display:block;margin:0 auto;" onerror="handleImgError(this);">
+              <div class="gilt-frame" style="padding:var(--space-sm);background:var(--surface-container-low);display:inline-block;max-width:100%;">
+                <img id="book-photo-main" src="../assets/photos/IMG_7187.jpeg" alt="Печатное издание книги «Сквозь века и судьбы»" style="max-width:100%;height:auto;max-height:420px;display:block;margin:0 auto;" onerror="handleImgError(this);">
               </div>
-              <div style="margin-top:var(--space-sm);color:var(--earth-dark);font-family:var(--font-headline);font-size:0.95rem;">
-                📖 <strong>Печатное издание вышло в свет (Москва, 2026)</strong>
-              </div>
+              <p style="margin-top:var(--space-sm);color:var(--on-surface-variant);font-family:var(--font-headline);">Печатное издание · Москва, 2026</p>
             </div>
-
-            <!-- Единственная вкладка: Аннотация к книге -->
-            <div>
-              <div class="pill-tabs" style="justify-content:flex-start;" role="tablist" aria-label="Описание издания">
-                <button type="button" class="pill-tab active" data-book="cover" onclick="switchBookTab('cover', this)">Аннотация к книге</button>
-              </div>
-            <div>
-              <div class="pill-tabs" style="justify-content:flex-start;" role="tablist" aria-label="Описание издания">
-                <button type="button" class="pill-tab active" data-book="cover" onclick="switchBookTab('cover', this)">📖 Аннотация к книге</button>
-              </div>
-
-              <div id="book-tab-cover" class="gilt-frame book-tab-panel">
-                <p class="label-voice">Оборот титульного листа (стр. 4)</p>
-                <h2 style="margin-bottom:var(--space-md);">Щёлков Владимир Юрьевич</h2>
-                <p><strong>Сквозь века и судьбы. Семейная хроника</strong> / В. Ю. Щёлков. — Москва, 2026. — </p>
-                <p>
-                  <strong>Родословные истории:</strong> Щёлоковы, Устиновы, Семёновы, Домнины, Неверовы, Суровикины, Алексеевы, Толкачёвы.
-                </p>
-                <p>
-                  Эта книга выросла из многолетнего поиска, объединившего архивные источники, семейные воспоминания и исторические свидетельства. Она не подменяет документальную историю вымыслом, а позволяет увидеть, как из отдельных документов постепенно восстанавливается история нескольких поколений одной семьи.
-                </p>
-                <div class="doc-quote">
-                  Шрифтовая пара издания: классическая книжная гарнитура PT Serif. Издание подготовлено на материалах государственных и ведомственных архивов (РГАДА, ОГАОО, ЦГАСО, РГВИА, ЦАМО) и семейных собраний.
-                </div>
-              </div>
-
-              
-
-              
+            <div class="gilt-frame">
+              <p class="label-voice">Об издании</p>
+              <h2 style="margin-bottom:var(--space-md);">Семейная хроника</h2>
+              <p><strong>Сквозь века и судьбы. История наших предков</strong> / В. Ю. Щёлков. — Москва, 2026.</p>
+              <p><strong>Родословные истории:</strong> Щёлоковы, Устиновы, Семёновы, Домнины, Неверовы, Суровикины, Алексеевы, Толкачёвы.</p>
+              <p>Книга объединяет архивные источники, семейные воспоминания и исторические свидетельства, раскрывая историю нескольких поколений семьи.</p>
+            </div>
           </div>
         </section>
       </div>
