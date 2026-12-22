@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Тест электронного издания — Сквозь века и судьбы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@wapplersystems/pdflip@0.1.0/dist/pdflip.css">
+<style>
+:root{--paper:#f5efe0;--panel:#f8f3e7;--ink:#211b18;--muted:#65594e;--wine:#6b1424;--gold:#a8843f;--green:#2f4a3a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'PT Serif',Georgia,serif}
+header{padding:22px clamp(18px,4vw,56px);border-bottom:1px solid #d8c7a3;background:var(--panel)}
+.kicker{text-transform:uppercase;letter-spacing:.16em;color:var(--wine);font:600 12px 'Cormorant Garamond',serif}
+h1{font:500 clamp(30px,4vw,48px)/1.05 'Cormorant Garamond',serif;color:var(--wine);margin:8px 0}
+header p{margin:0;color:var(--muted);font-size:14px}
+main{max-width:1440px;margin:auto;padding:24px clamp(12px,3vw,40px) 40px}
+.reader-shell{background:#e9dfca;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-6px;padding:clamp(8px,1.5vw,18px);min-height:70vh}
+.reader-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:0 8px 14px}
+.reader-heading h2{font:600 25px 'Cormorant Garamond',serif;margin:0}
+.reader-heading span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+#family-book{width:100%;height:min(78vh,980px);min-height:540px;--pdflip-accent:#6b1424;--pdflip-toolbar-background:#f8f3e7;--pdflip-page-shadow:0 5px 24px rgb(45 31 20 / .24);--pdflip-button-size:2.7rem}
+.note{font-size:13px;color:var(--muted);margin:14px 8px 0;line-height:1.6}
+.back{display:inline-block;margin:0 8px 16px;color:var(--wine);font-size:14px}
+@media(max-width:640px){header{padding-block:18px}main{padding-top:12px}.reader-shell{padding:6px;min-height:65vh}#family-book{height:72vh;min-height:480px}.reader-heading h2{font-size:22px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@wapplersystems/pdflip@0.1.0/dist/pdflip.global.js" defer></script>
+</head>
+<body>
+<header><div class="kicker">Цифровое издание · тестовая версия</div><h1>Сквозь века и судьбы</h1><p>Проверка интерактивного чтения семейной книги</p></header>
+<main>
+<a class="back" href="/book/">← Вернуться к странице семейной книги</a>
+<section class="reader-shell">
+<div class="reader-heading"><h2>Семейная хроника</h2><span>Тест двустраничного просмотра</span></div>
+<div id="family-book"
+ data-pdflip="https://drive.google.com/uc?export=download&amp;id=1QBjbywGGzIFdbXqEhwTI5GtwDwmAwnvQ"
+ data-pdflip-id="family-chronicle-test"
+ data-pdflip-page-mode="double"
+ data-pdflip-flip-style="cover"
+ data-pdflip-duration="700"
+ data-pdflip-height="auto"
+ data-pdflip-controls-position="bottom"
+ data-pdflip-controls="first prev pageNumber next last thumbnails outline search zoomIn zoomOut pageMode fullscreen download"
+ data-pdflip-lazy="false"
+ data-pdflip-prefetch="false"
+ data-pdflip-download="false"
+ data-pdflip-sound="false"
+ data-pdflip-theme="light"></div>
+<p class="note">Тестовая страница не индексируется поисковиками и не меняет основной просмотрщик. Если книга не загрузится, наиболее вероятная причина — ограничения доступа Google Drive для внешнего PDF-движка; тогда отдельно проверим способ размещения файла.</p>
+</section>
+</main>
+</body>
+</html>
