@@ -4,7 +4,7 @@
  * Configure the recipient below before deployment. Keep this project private.
  */
 const CONFIG = {
-  NOTIFY_EMAIL: "shiolkov@gmail.com",
+  NOTIFY_EMAIL: "PASTE_ADMIN_EMAIL_HERE",
   FOLDER_NAME: "Новые фотографии — на проверку",
   MAX_BYTES: 8 * 1024 * 1024
 };
