@@ -20322,6 +20322,31 @@
       }
     }
 
+    function galleryPeople(p) {
+      const normalize = v => (v || '').toLowerCase().replace(/ё/g, 'е').trim().split(/\s+/).sort().join(' ');
+      const title = normalize(p.title);
+      // Photo 00022: the 1959 army portrait, not the younger namesake.
+      if (p.id === 'ph_00022') return PERSONS.filter(x => x.id === 'I471');
+      const linked = (p.personIds || []).map(id => PERSONS.find(x => x.id === id)).filter(Boolean);
+      if (linked.length) return linked;
+      const matches = PERSONS.filter(x => normalize(x.name) === title && title.split(' ').length >= 2);
+      return matches.length === 1 ? matches : [];
+    }
+
+    function galleryPersonLinks(p) {
+      return galleryPeople(p).map(person =>
+        `<button type="button" class="person-tag" onclick="event.stopPropagation();openGalleryPerson('${person.id}')">👤 Карточка: ${person.name}</button>`
+      ).join(' ');
+    }
+
+    function openGalleryPerson(id) {
+      closeLightbox();
+      navigateTo(null, 'tree');
+      selectPerson(id);
+      const dossier = document.getElementById('person-dossier');
+      if (dossier) dossier.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
     function renderGallery() {
       const grid = document.getElementById('photo-grid');
       if (!grid) return;
@@ -20332,13 +20357,7 @@
         const srcFront = getAssetPath(p.imgFront);
         const badgeBack = p.hasBack ? `<span class="tag" style="background:var(--primary-container);color:var(--primary);border:1px solid var(--primary);font-size:0.75rem;">✍️ Есть надпись на обороте</span>` : '';
         
-        const relLinks = (p.personIds || []).map(id => {
-          const person = PERSONS.find(x => x.id === id);
-          if (!person) return '';
-          const nameClean = (person.name || '').trim();
-          if (!nameClean || nameClean === '?' || nameClean.split(/\s+/).length < 2) return '';
-          return `<button type="button" class="person-tag" onclick="event.stopPropagation();navigateTo(event, 'tree');selectPerson('${person.id}')">👤 ${nameClean}</button>`;
-        }).filter(Boolean).join(' ');
+        const relLinks = galleryPersonLinks(p);
 
         return `
           <article class="photo-card-3d" onclick="openLightbox('${p.id}')" style="background:var(--surface-container-low);border:1px solid var(--outline-variant);border-radius:var(--rounded);padding:var(--space-md);cursor:pointer;transition:transform 0.2s ease, box-shadow 0.2s ease;">
@@ -20347,6 +20366,7 @@
             </div>
 
             <h3 style="font-family:var(--font-headline);font-size:1.15rem;margin-bottom:var(--space-xs);color:var(--primary);">${p.title}</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">${relLinks}</div>
           </article>
         `;
       }).join('');
@@ -20369,7 +20389,18 @@
       if (codeEl) codeEl.textContent = '';
       if (titleEl) titleEl.textContent = p.title;
       if (dateEl) dateEl.textContent = '';
-      if (descEl) descEl.textContent = '';
+      if (descEl) {
+        descEl.replaceChildren();
+        const people = galleryPeople(p);
+        people.forEach(person => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'person-tag';
+          button.textContent = '👤 Карточка: ' + person.name;
+          button.onclick = () => openGalleryPerson(person.id);
+          descEl.appendChild(button);
+        });
+      }
       if (inscEl) {
         inscEl.style.display = 'none';
         inscEl.textContent = '';
