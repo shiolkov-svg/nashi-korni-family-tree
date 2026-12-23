@@ -20366,18 +20366,13 @@
       const inscEl = document.getElementById('lb-inscription');
       const plateEl = document.getElementById('lb-plate');
 
-      if (codeEl) codeEl.textContent = `${p.code} · ${p.year} · ${p.place}`;
+      if (codeEl) codeEl.textContent = '';
       if (titleEl) titleEl.textContent = p.title;
-      if (dateEl) dateEl.textContent = `Род: ${p.lineage} | Код в архиве: ${p.code}`;
-      if (descEl) descEl.textContent = p.desc;
-
+      if (dateEl) dateEl.textContent = '';
+      if (descEl) descEl.textContent = '';
       if (inscEl) {
-        if (p.hasBack && p.transcript) {
-          inscEl.style.display = 'block';
-          inscEl.innerHTML = `<strong>✍️ Рукописная надпись на обороте:</strong><br>${p.transcript}`;
-        } else {
-          inscEl.style.display = 'none';
-        }
+        inscEl.style.display = 'none';
+        inscEl.textContent = '';
       }
 
       if (plateEl) {
