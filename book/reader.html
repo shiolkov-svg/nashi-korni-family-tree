@@ -1,6 +1,19 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Сквозь века и судьбы</title><style>
 *{box-sizing:border-box}body{margin:0;background:#e4d8bf;color:#36251d;font:16px Georgia,serif}.toolbar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px;background:#f5efe0;border-bottom:1px solid #a8843f;position:sticky;top:0;z-index:3}button,input{font:inherit;color:inherit;background:#fffaf0;border:1px solid #a8843f;border-radius:4px;padding:8px 12px}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}input{width:64px;text-align:center}.stage{overflow:auto;min-height:70vh;display:flex;align-items:center;justify-content:center;padding:12px;touch-action:pan-y}.spread{display:flex;justify-content:center;align-items:stretch;box-shadow:0 5px 22px #34281755;max-width:100%;margin:auto}.spread img{display:block;width:auto;height:min(70vh,1050px);max-width:50%;object-fit:contain;background:#f8f3e7}.spread.single img{max-width:100%}.stage.zoom{display:block}.zoom .spread{width:max-content;max-width:none}.zoom .spread img{height:110vh;max-width:none}.hint{text-align:center;font-size:14px;padding:6px}.stage:fullscreen{background:#e4d8bf;min-height:100vh}@media(max-width:700px){.stage{padding:6px;min-height:55vh}.spread img{height:auto;width:94vw;max-width:100%}.zoom .spread img{width:150vw;height:auto}.toolbar{gap:6px}button{padding:7px 9px}}
 .spread{position:relative;perspective:1800px}.leaf{position:absolute;top:0;height:100%;width:50%;z-index:2;pointer-events:none;transform-style:preserve-3d;animation-duration:650ms;animation-timing-function:ease-in-out;animation-fill-mode:both}.leaf.fwd{left:50%;transform-origin:left center;animation-name:flipF}.leaf.rev{left:0;transform-origin:right center;animation-name:flipR}.leaf img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill;backface-visibility:hidden}.leaf .back{transform:rotateY(180deg)}.single .leaf{left:0;width:100%}@keyframes flipF{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}@keyframes flipR{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}@media(prefers-reduced-motion:reduce){.leaf{animation-duration:1ms}}
+
+/* Reading controls: light ink on a dark walnut panel. */
+body{background:#e4d8bf}
+.toolbar{background:#30251f;color:#f5efe0;border-bottom:1px solid #a8843f;gap:10px}
+.toolbar button,.toolbar input{background:#49382d;color:#fff5e4;border:1px solid #a8843f;border-radius:5px;min-height:42px}
+.toolbar button:hover:not(:disabled){background:#6b1424;color:#fff5e4}
+.toolbar button:disabled{opacity:.55;color:#f5efe0}
+.toolbar button:focus-visible,.toolbar input:focus-visible{outline:2px solid #f5d995;outline-offset:2px}
+.toolbar input{width:68px}
+.hint{color:#4a3f38}
+.leaf img{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf{will-change:transform}
+@media(max-width:700px){.toolbar{gap:6px}.toolbar button,.toolbar input{min-height:40px}}
 </style></head><body><div class="toolbar"><button id="prev" aria-label="Назад">←</button><label>Стр. <input id="num" type="number" min="1" max="344" value="1"> / 344</label><button id="next" aria-label="Вперёд">→</button><button id="zoom">Увеличить</button><button id="full">На весь экран</button></div><div class="stage" id="stage"><div class="spread" id="spread"></div></div><div class="hint">Листайте стрелками или свайпом</div><script>
 const total=344,$=id=>document.getElementById(id),mq=matchMedia('(max-width:700px)'),stage=$('stage');let page=1,zoom=false;
 const src=n=>String(n).padStart(3,'0')+'.webp';
