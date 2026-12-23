@@ -14,24 +14,36 @@ body{background:#e4d8bf}
 .leaf img{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .leaf{will-change:transform}
 @media(max-width:700px){.toolbar{gap:6px}.toolbar button,.toolbar input{min-height:40px}}
+.leaf.whole{left:0;width:100%}
+.leaf.whole.fwd{transform-origin:left center}
+.leaf.whole.rev{transform-origin:right center}
+@media(prefers-reduced-motion:reduce){.leaf{animation-duration:1ms}}
 </style></head><body><div class="toolbar"><button id="prev" aria-label="Назад">←</button><label>Стр. <input id="num" type="number" min="1" max="344" value="1"> / 344</label><button id="next" aria-label="Вперёд">→</button><button id="zoom">Увеличить</button><button id="full">На весь экран</button></div><div class="stage" id="stage"><div class="spread" id="spread"></div></div><div class="hint">Листайте стрелками или свайпом</div><script>
 const total=344,$=id=>document.getElementById(id),mq=matchMedia('(max-width:700px)'),stage=$('stage');let page=1,zoom=false;
 const src=n=>String(n).padStart(3,'0')+'.webp';
 function start(n){n=Math.max(1,Math.min(total,Math.round(n)||1));return mq.matches||n===1?n:(n%2===0?n:n-1)}
 function draw(){page=start(page);let pair=!mq.matches&&page>1&&page<total;let nums=pair?[page,page+1]:[page];let spread=$('spread');spread.className='spread'+(pair?'':' single');spread.replaceChildren(...nums.map(n=>{let img=new Image();img.alt='Страница '+n;img.src=src(n);return img}));$('num').value=page;$('prev').disabled=page===1;$('next').disabled=page>=total;stage.scrollTop=0;stage.scrollLeft=0;let n=page+(pair?2:1);if(n<=total){let preload=new Image();preload.src=src(n)}}
 let turning=false;
-function move(d){
+async function move(d){
 if(turning)return;
 let target=d>0?(page===1?2:page+(mq.matches?1:2)):(page<=2?1:page-(mq.matches?1:2));
 if(target<1||target>total)return;
 let spread=$('spread'),old=[...spread.children],front=old[d>0&&old.length===2?1:0];
 if(!front){page=target;draw();return}
-let srcOld=front.src;page=target;draw();
-let imgs=[...spread.children],leaf=document.createElement('div');leaf.className='leaf '+(d>0?'fwd':'rev');
-let f=new Image();f.src=srcOld;leaf.append(f);
-let b=new Image();b.className='back';b.src=imgs[d>0?0:imgs.length-1].src;leaf.append(b);
-turning=true;spread.append(leaf);
-const finish=()=>{leaf.remove();turning=false};
+turning=true;
+const originalPage=page, oldSrc=front.src, pair=!mq.matches&&target>1&&target<total;
+const nums=pair?[target,target+1]:[target];
+const loaded=await Promise.all(nums.map(n=>new Promise(resolve=>{let im=new Image();im.onload=()=>resolve(true);im.onerror=()=>resolve(false);im.src=src(n);if(im.complete&&im.naturalWidth)resolve(true)})));
+if(loaded.some(v=>!v)||page!==originalPage){turning=false;return}
+const single=mq.matches||old.length===1||!pair;
+page=target;draw();
+let imgs=[...spread.children],leaf=document.createElement('div');
+leaf.className='leaf '+(d>0?'fwd':'rev')+(single?' whole':'');
+let f=new Image();f.src=oldSrc;leaf.append(f);
+let back=new Image();back.className='back';back.src=imgs[d>0?0:imgs.length-1].src;leaf.append(back);
+spread.append(leaf);
+let finished=false;
+const finish=()=>{if(finished)return;finished=true;leaf.remove();turning=false};
 leaf.addEventListener('animationend',finish,{once:true});setTimeout(finish,850);
 }
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('num').onchange=()=>{page=Number($('num').value);draw()};$('num').onkeydown=e=>{if(e.key==='Enter')$('num').blur()};
