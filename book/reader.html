@@ -33,7 +33,7 @@ if(!front){page=target;draw();return}
 turning=true;
 const originalPage=page, oldSrc=front.src, pair=!mq.matches&&target>1&&target<total;
 const nums=pair?[target,target+1]:[target];
-const loaded=await Promise.all(nums.map(n=>new Promise(resolve=>{let im=new Image();im.onload=()=>resolve(true);im.onerror=()=>resolve(false);im.src=src(n);if(im.complete&&im.naturalWidth)resolve(true)})));
+const loaded=await Promise.all(nums.map(n=>new Promise(resolve=>{let im=new Image();im.onload=()=>resolve(true);im.onerror=()=>resolve(false);im.src=src(n);if(im.complete&&im.naturalWidth)resolve(true)}));
 if(loaded.some(v=>!v)||page!==originalPage){turning=false;return}
 const single=mq.matches||old.length===1||!pair;
 page=target;draw();
