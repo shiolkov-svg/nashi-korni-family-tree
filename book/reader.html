@@ -1,54 +1,59 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Сквозь века и судьбы</title><style>
-*{box-sizing:border-box}body{margin:0;background:#e4d8bf;color:#36251d;font:16px Georgia,serif}.toolbar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px;background:#f5efe0;border-bottom:1px solid #a8843f;position:sticky;top:0;z-index:3}button,input{font:inherit;color:inherit;background:#fffaf0;border:1px solid #a8843f;border-radius:4px;padding:8px 12px}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}input{width:64px;text-align:center}.stage{overflow:auto;min-height:70vh;display:flex;align-items:center;justify-content:center;padding:12px;touch-action:pan-y}.spread{display:flex;justify-content:center;align-items:stretch;box-shadow:0 5px 22px #34281755;max-width:100%;margin:auto}.spread img{display:block;width:auto;height:min(70vh,1050px);max-width:50%;object-fit:contain;background:#f8f3e7}.spread.single img{max-width:100%}.stage.zoom{display:block}.zoom .spread{width:max-content;max-width:none}.zoom .spread img{height:110vh;max-width:none}.hint{text-align:center;font-size:14px;padding:6px}.stage:fullscreen{background:#e4d8bf;min-height:100vh}@media(max-width:700px){.stage{padding:6px;min-height:55vh}.spread img{height:auto;width:94vw;max-width:100%}.zoom .spread img{width:150vw;height:auto}.toolbar{gap:6px}button{padding:7px 9px}}
-.spread{position:relative;perspective:1800px}.leaf{position:absolute;top:0;height:100%;width:50%;z-index:2;pointer-events:none;transform-style:preserve-3d;animation-duration:650ms;animation-timing-function:ease-in-out;animation-fill-mode:both}.leaf.fwd{left:50%;transform-origin:left center;animation-name:flipF}.leaf.rev{left:0;transform-origin:right center;animation-name:flipR}.leaf img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill;backface-visibility:hidden}.leaf .back{transform:rotateY(180deg)}.single .leaf{left:0;width:100%}@keyframes flipF{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}@keyframes flipR{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}@media(prefers-reduced-motion:reduce){.leaf{animation-duration:1ms}}
-
-/* Reading controls: light ink on a dark walnut panel. */
-body{background:#e4d8bf}
-.toolbar{background:#30251f;color:#f5efe0;border-bottom:1px solid #a8843f;gap:10px}
-.toolbar button,.toolbar input{background:#49382d;color:#fff5e4;border:1px solid #a8843f;border-radius:5px;min-height:42px}
-.toolbar button:hover:not(:disabled){background:#6b1424;color:#fff5e4}
-.toolbar button:disabled{opacity:.55;color:#f5efe0}
-.toolbar button:focus-visible,.toolbar input:focus-visible{outline:2px solid #f5d995;outline-offset:2px}
-.toolbar input{width:68px}
-.hint{color:#4a3f38}
-.leaf img{backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.leaf{will-change:transform}
-@media(max-width:700px){.toolbar{gap:6px}.toolbar button,.toolbar input{min-height:40px}}
-.leaf.whole{left:0;width:100%}
-.leaf.whole.fwd{transform-origin:left center}
-.leaf.whole.rev{transform-origin:right center}
-@media(prefers-reduced-motion:reduce){.leaf{animation-duration:1ms}}
-</style></head><body><div class="toolbar"><button id="prev" aria-label="Назад">←</button><label>Стр. <input id="num" type="number" min="1" max="344" value="1"> / 344</label><button id="next" aria-label="Вперёд">→</button><button id="zoom">Увеличить</button><button id="full">На весь экран</button></div><div class="stage" id="stage"><div class="spread" id="spread"></div></div><div class="hint">Листайте стрелками или свайпом</div><script>
-const total=344,$=id=>document.getElementById(id),mq=matchMedia('(max-width:700px)'),stage=$('stage');let page=1,zoom=false;
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Сквозь века и судьбы</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e4d8bf;color:#36251d;font:16px Georgia,serif}
+.toolbar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px;background:#30251f;color:#f5efe0;border-bottom:1px solid #a8843f;position:sticky;top:0;z-index:5}
+button,input{font:inherit;color:#fff5e4;background:#49382d;border:1px solid #a8843f;border-radius:5px;padding:8px 12px;min-height:42px}
+button{cursor:pointer}button:hover:not(:disabled){background:#6b1424}button:disabled{opacity:.55;cursor:default}input{width:68px;text-align:center}button:focus-visible,input:focus-visible{outline:2px solid #f5d995;outline-offset:2px}
+.stage{overflow:auto;min-height:70vh;display:flex;align-items:center;justify-content:center;padding:12px;touch-action:pan-y}
+.book{position:relative;display:flex;justify-content:center;align-items:stretch;perspective:2200px;box-shadow:0 6px 24px #34281755;isolation:isolate}
+.book>img{display:block;width:auto;height:min(70vh,1050px);max-width:calc((100vw - 28px)/2);object-fit:fill;background:#f8f3e7}
+.book.single>img{max-width:calc(100vw - 28px)}
+.book.zoom>img{height:110vh;max-width:none}.stage.zoom{display:block}.zoom .book{width:max-content;margin:auto}
+.leaf{position:absolute;top:0;height:100%;width:50%;z-index:2;pointer-events:none;transform-style:preserve-3d;will-change:transform}
+.leaf.fwd{left:50%;transform-origin:left center}.leaf.rev{left:0;transform-origin:right center}
+.leaf.whole{left:0;width:100%}.leaf img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf .back{transform:rotateY(180deg)}.leaf .shade{position:absolute;inset:0;background:linear-gradient(90deg,#20140d40,transparent 45%);backface-visibility:hidden;pointer-events:none}
+.leaf.fwd{animation:forward 780ms cubic-bezier(.35,.05,.25,1) both}.leaf.rev{animation:reverse 780ms cubic-bezier(.35,.05,.25,1) both}
+@keyframes forward{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
+@keyframes reverse{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+.hint{text-align:center;font-size:14px;padding:6px;color:#4a3f38}.stage:fullscreen{background:#e4d8bf;min-height:100vh}
+@media(max-width:700px){.stage{padding:6px;min-height:55vh}.book>img,.book.single>img{width:94vw;height:auto;max-width:100%}.book.zoom>img{width:150vw;height:auto;max-width:none}.toolbar{gap:6px}button{padding:7px 9px}.leaf{width:100%;left:0!important}}
+@media(prefers-reduced-motion:reduce){.leaf{animation-duration:1ms!important}}
+</style></head><body>
+<div class="toolbar"><button id="prev" aria-label="Назад">←</button><label>Стр. <input id="num" type="number" min="1" max="344" value="1"> / 344</label><button id="next" aria-label="Вперёд">→</button><button id="zoom">Увеличить</button><button id="full">На весь экран</button></div>
+<div class="stage" id="stage"><div class="book single" id="book"></div></div><div class="hint" id="hint" aria-live="polite">Листайте стрелками или свайпом</div>
+<script>
+const total=344,$=id=>document.getElementById(id),mq=matchMedia('(max-width:700px)'),stage=$('stage'),book=$('book');
+let page=1,zoom=false,turning=false,version=0;
 const src=n=>String(n).padStart(3,'0')+'.webp';
 function start(n){n=Math.max(1,Math.min(total,Math.round(n)||1));return mq.matches||n===1?n:(n%2===0?n:n-1)}
-function draw(){page=start(page);let pair=!mq.matches&&page>1&&page<total;let nums=pair?[page,page+1]:[page];let spread=$('spread');spread.className='spread'+(pair?'':' single');spread.replaceChildren(...nums.map(n=>{let img=new Image();img.alt='Страница '+n;img.src=src(n);return img}));$('num').value=page;$('prev').disabled=page===1;$('next').disabled=page>=total;stage.scrollTop=0;stage.scrollLeft=0;let n=page+(pair?2:1);if(n<=total){let preload=new Image();preload.src=src(n)}}
-let turning=false;
-async function move(d){
-if(turning)return;
-let target=d>0?(page===1?2:page+(mq.matches?1:2)):(page<=2?1:page-(mq.matches?1:2));
-if(target<1||target>total)return;
-let spread=$('spread'),old=[...spread.children],front=old[d>0&&old.length===2?1:0];
-if(!front){page=target;draw();return}
-turning=true;
-const originalPage=page, oldSrc=front.src, pair=!mq.matches&&target>1&&target<total;
-const nums=pair?[target,target+1]:[target];
-const loaded=await Promise.all(nums.map(n=>new Promise(resolve=>{let im=new Image();im.onload=()=>resolve(true);im.onerror=()=>resolve(false);im.src=src(n);if(im.complete&&im.naturalWidth)resolve(true)})));
-if(loaded.some(v=>!v)||page!==originalPage){turning=false;return}
-const single=mq.matches||old.length===1||!pair;
-page=target;draw();
-let imgs=[...spread.children],leaf=document.createElement('div');
-leaf.className='leaf '+(d>0?'fwd':'rev')+(single?' whole':'');
-let f=new Image();f.src=oldSrc;leaf.append(f);
-let back=new Image();back.className='back';back.src=imgs[d>0?0:imgs.length-1].src;leaf.append(back);
-spread.append(leaf);
-let finished=false;
-const finish=()=>{if(finished)return;finished=true;leaf.remove();turning=false};
-leaf.addEventListener('animationend',finish,{once:true});setTimeout(finish,850);
+function nums(n){return !mq.matches&&n>1&&n<total?[n,n+1]:[n]}
+const cache=new Map();
+function load(n){if(cache.has(n))return cache.get(n);const p=new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Не удалось загрузить страницу '+n));im.src=src(n)});cache.set(n,p);p.catch(()=>cache.delete(n));return p}
+function render(n,images){page=n;book.className='book'+(images.length===1?' single':'')+(zoom?' zoom':'');book.replaceChildren(...images.map((im,i)=>{const el=im.cloneNode();el.alt='Страница '+(n+i);return el}));$('num').value=n;$('prev').disabled=n===1;$('next').disabled=n>=start(total);stage.scrollTop=0;stage.scrollLeft=0;$('hint').textContent='Листайте стрелками или свайпом';}
+async function go(n,d=0){
+if(turning)return; n=start(n);if(n===page&&book.children.length)return;
+turning=true;const v=++version;const old=[...book.children];const oldPage=page;
+try{
+const images=await Promise.all(nums(n).map(load));if(v!==version)return;
+const forward=d>0,front=old[forward&&old.length===2?1:0];
+render(n,images);
+if(front&&d&&!zoom){
+const leaf=document.createElement('div');leaf.className='leaf '+(forward?'fwd':'rev')+(mq.matches||old.length===1||images.length===1?' whole':'');
+const f=front.cloneNode();const back=images[forward?0:images.length-1].cloneNode();back.className='back';const shade=document.createElement('div');shade.className='shade';leaf.append(f,back,shade);book.append(leaf);
+await new Promise(resolve=>{let done=false;const finish=()=>{if(done)return;done=true;leaf.remove();resolve()};leaf.addEventListener('animationend',finish,{once:true});setTimeout(finish,950)});
 }
-$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('num').onchange=()=>{page=Number($('num').value);draw()};$('num').onkeydown=e=>{if(e.key==='Enter')$('num').blur()};
-$('zoom').onclick=()=>{zoom=!zoom;stage.classList.toggle('zoom',zoom);$('zoom').textContent=zoom?'Уменьшить':'Увеличить'};
-$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await stage.requestFullscreen()}catch(e){$('full').textContent='Полный экран недоступен'}};
+const next=page+(nums(page).length===2?2:1);if(next<=total)load(next).catch(()=>{});
+}catch(e){$('hint').textContent=e.message+'. Повторите попытку.';$('num').value=oldPage}
+finally{turning=false}
+}
+function move(d){const n=d>0?(page===1?2:page+(mq.matches?1:2)):(page<=2?1:page-(mq.matches?1:2));if(n>=1&&n<=total)go(n,d)}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('num').onchange=()=>go(Number($('num').value));$('num').onkeydown=e=>{if(e.key==='Enter')$('num').blur()};
+$('zoom').onclick=()=>{zoom=!zoom;book.classList.toggle('zoom',zoom);stage.classList.toggle('zoom',zoom);$('zoom').textContent=zoom?'Уменьшить':'Увеличить'};
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await stage.requestFullscreen()}catch(e){$('hint').textContent='Полный экран недоступен'}};
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'){e.preventDefault();move(1)}if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}});
-let x=0,y=0;stage.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});stage.addEventListener('touchend',e=>{if(zoom)return;let dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx<0?1:-1)},{passive:true});mq.addEventListener('change',draw);draw();
+let x=0,y=0;stage.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});stage.addEventListener('touchend',e=>{if(zoom)return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx<0?1:-1)},{passive:true});
+mq.addEventListener('change',()=>{location.reload()});go(1);
 </script></body></html>
