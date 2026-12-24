@@ -1452,6 +1452,28 @@
   
     .relationship-role{display:inline-flex;align-items:center;margin:2px 0 7px;padding:3px 8px;border-radius:3px;background:var(--primary-container);color:var(--primary);font-family:var(--font-label);font-size:.68rem;font-weight:700;letter-spacing:.035em}
 
+
+    /* Archive design system: tree controls and photo chronicle */
+    .mode-toggle-btn { min-height:46px; }
+    .mode-toggle-btn.active { background:var(--primary)!important;color:var(--on-primary)!important;border:2px solid var(--primary)!important; }
+    .mode-toggle-btn:not(.active) { background:var(--surface-container-low)!important;color:var(--on-surface)!important;border:2px solid var(--outline-variant)!important; }
+    .mode-toggle-btn:not(.active):hover { border-color:var(--primary)!important;color:var(--primary)!important; }
+    .pill-tab { border-radius:4px;text-transform:none;letter-spacing:.025em;font-size:.9rem;background:var(--surface-container-low); }
+    .pill-tab.active { background:var(--primary);color:var(--on-primary);border-color:var(--primary); }
+    .pill-tab:not(.active):hover { background:var(--primary-container);color:var(--primary); }
+    .photo-grid { grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:var(--space-lg); }
+    .photo-card-3d { display:flex;flex-direction:column;align-items:stretch;box-shadow:0 2px 8px rgb(31 26 23 / .06); }
+    .photo-card-3d:hover { border-color:var(--outline)!important;box-shadow:0 5px 16px rgb(31 26 23 / .12); }
+    .photo-card-3d .photo-plate-box { height:clamp(190px,22vw,260px)!important; }
+    .photo-card-3d .photo-plate-box img { object-fit:contain; }
+    .photo-card-3d .photo-open { align-self:flex-start;margin-top:var(--space-sm); }
+    .person-tag { font-family:var(--font-body);border-radius:4px; }
+    .pill-tab:focus-visible,.mode-toggle-btn:focus-visible,.photo-open:focus-visible,.person-tag:focus-visible { outline:3px solid var(--secondary);outline-offset:3px; }
+    @media(max-width:700px) {
+      .photo-grid { grid-template-columns:1fr;gap:var(--space-md); }
+      .pill-tabs { gap:var(--space-xs); }
+      .pill-tab { padding:8px 12px; }
+    }
   </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
@@ -20348,7 +20370,7 @@
             </div>
             
             <div class="photo-plate-box" style="position:relative;width:100%;height:220px;background:var(--surface-container);border:1px solid var(--outline);border-radius:4px;overflow:hidden;margin-bottom:var(--space-sm);display:flex;align-items:center;justify-content:center;">
-              ${p.imageMissing ? `<div class="photo-source-missing"><strong>${p.code}</strong><span>Оригинальный файл отсутствует в текущем архиве сайта</span></div>` : `<img src="${srcFront}" alt="${p.title}" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="handleImgError(this);">`}
+              ${p.imageMissing ? `<div class="photo-source-missing"><strong>${p.code}</strong><span>Оригинальный файл отсутствует в текущем архиве сайта</span></div>` : `<img loading="lazy" decoding="async" src="${srcFront}" alt="${p.title}" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="handleImgError(this);">`}
             </div>
 
             <h3 style="font-family:var(--font-headline);font-size:1.15rem;margin-bottom:var(--space-xs);color:var(--primary);">${p.title}</h3>
@@ -20357,6 +20379,7 @@
             
             ${p.hasBack && p.transcript ? `<div class="doc-quote" style="font-size:0.825rem;padding:var(--space-xs) var(--space-sm);margin-bottom:var(--space-sm);font-style:italic;background:var(--surface-container);border-left:3px solid var(--primary);">${p.transcript}</div>` : ''}
 
+            <button type="button" class="btn btn-secondary photo-open" onclick="event.stopPropagation();openLightbox('${p.id}')">Открыть снимок</button>
             <div style="display:flex;gap:var(--space-xs);flex-wrap:wrap;align-items:center;margin-top:auto;">
               ${relLinks}
             </div>
