@@ -20,6 +20,18 @@ button{cursor:pointer}button:hover:not(:disabled){background:#6b1424}button:disa
 .hint{text-align:center;font-size:14px;padding:6px;color:#4a3f38}.stage:fullscreen{background:#e4d8bf;min-height:100vh}
 @media(max-width:700px){.stage{padding:6px;min-height:55vh}.book>img,.book.single>img{width:94vw;height:auto;max-width:100%}.book.zoom>img{width:150vw;height:auto;max-width:none}.toolbar{gap:6px}button{padding:7px 9px}.leaf{width:100%;left:0!important}}
 @media(prefers-reduced-motion:reduce){.leaf{animation-duration:1ms!important}}
+
+/* Reader controls: match the family archive palette and keep mobile controls usable. */
+.toolbar{background:#30251f;border-bottom:1px solid #a8843f;padding:10px max(10px,env(safe-area-inset-right)) 10px max(10px,env(safe-area-inset-left))}
+.toolbar button:not(:disabled):active{background:#6b1424}
+.toolbar button:focus-visible,.toolbar input:focus-visible{outline:2px solid #f5d995;outline-offset:3px}
+@media(max-width:700px){
+  .toolbar{gap:6px;justify-content:center}
+  .toolbar button,.toolbar input{min-height:44px}
+  .toolbar label{display:inline-flex;align-items:center;gap:4px}
+  .stage{min-height:0;align-items:flex-start}
+  .hint{padding:8px 12px}
+}
 </style></head><body>
 <div class="toolbar"><button id="prev" aria-label="Назад">←</button><label>Стр. <input id="num" type="number" min="1" max="344" value="1"> / 344</label><button id="next" aria-label="Вперёд">→</button><button id="zoom">Увеличить</button><button id="full">На весь экран</button></div>
 <div class="stage" id="stage"><div class="book single" id="book"></div></div><div class="hint" id="hint" aria-live="polite">Листайте стрелками или свайпом</div>
