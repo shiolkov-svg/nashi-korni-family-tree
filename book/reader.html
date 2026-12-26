@@ -90,7 +90,6 @@ if(front&&d&&!zoom){
 const leaf=document.createElement('div');leaf.className='leaf '+(forward?'fwd':'rev')+(mq.matches||old.length===1||images.length===1?' whole':'');
 const f=front.cloneNode();const back=images[forward?0:images.length-1].cloneNode();back.className='back';const shade=document.createElement('div');shade.className='shade';leaf.append(f,back,shade);book.append(leaf);
 await new Promise(resolve=>{let done=false;const finish=()=>{if(done)return;done=true;leaf.remove();resolve()};leaf.addEventListener('animationend',finish,{once:true});setTimeout(finish,950)});
-}
 warm(page);
 }catch(e){$('hint').textContent=e.message+'. Повторите попытку.';$('num').value=oldPage}
 finally{turning=false}
