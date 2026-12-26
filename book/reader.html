@@ -41,8 +41,32 @@ let page=1,zoom=false,turning=false,version=0;
 const src=n=>String(n).padStart(3,'0')+'.webp';
 function start(n){n=Math.max(1,Math.min(total,Math.round(n)||1));return mq.matches||n===1?n:(n%2===0?n:n-1)}
 function nums(n){return !mq.matches&&n>1&&n<total?[n,n+1]:[n]}
+// Keep only nearby pages decoded; do not retain the entire book in memory.
 const cache=new Map();
-function load(n){if(cache.has(n))return cache.get(n);const p=new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Не удалось загрузить страницу '+n));im.src=src(n)});cache.set(n,p);p.catch(()=>cache.delete(n));return p}
+function load(n){
+  if(cache.has(n))return cache.get(n);
+  const im=new Image();
+  im.decoding='async';
+  const p=new Promise((resolve,reject)=>{
+    im.onload=()=>resolve(im);
+    im.onerror=()=>reject(Error('Не удалось загрузить страницу '+n));
+    im.src=src(n);
+  });
+  cache.set(n,p);p.catch(()=>{if(cache.get(n)===p)cache.delete(n)});
+  return p;
+}
+function warm(n){
+  const current=nums(n), keep=new Set(current);
+  const step=mq.matches?1:2;
+  const nearby=[n+step,n+2*step,n-step];
+  for(const candidate of nearby){
+    if(candidate<1||candidate>total)continue;
+    for(const p of nums(start(candidate)))keep.add(p);
+  }
+  for(const key of cache.keys())if(!keep.has(key))cache.delete(key);
+  // Load ahead without delaying the current page or turn animation.
+  for(const key of keep)if(!current.includes(key))load(key).catch(()=>{});
+}
 function render(n,images){page=n;book.className='book'+(images.length===1?' single':'')+(zoom?' zoom':'');book.replaceChildren(...images.map((im,i)=>{const el=im.cloneNode();el.alt='Страница '+(n+i);return el}));$('num').value=n;$('prev').disabled=n===1;$('next').disabled=n>=start(total);stage.scrollTop=0;stage.scrollLeft=0;$('hint').textContent='Листайте стрелками или свайпом';}
 async function go(n,d=0){
 if(turning)return; n=start(n);if(n===page&&book.children.length)return;
@@ -56,7 +80,7 @@ const leaf=document.createElement('div');leaf.className='leaf '+(forward?'fwd':'
 const f=front.cloneNode();const back=images[forward?0:images.length-1].cloneNode();back.className='back';const shade=document.createElement('div');shade.className='shade';leaf.append(f,back,shade);book.append(leaf);
 await new Promise(resolve=>{let done=false;const finish=()=>{if(done)return;done=true;leaf.remove();resolve()};leaf.addEventListener('animationend',finish,{once:true});setTimeout(finish,950)});
 }
-const next=page+(nums(page).length===2?2:1);if(next<=total)load(next).catch(()=>{});
+warm(page);
 }catch(e){$('hint').textContent=e.message+'. Повторите попытку.';$('num').value=oldPage}
 finally{turning=false}
 }
