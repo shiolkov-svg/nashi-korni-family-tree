@@ -143,4 +143,96 @@
     if(view.classList.contains('active') || /\/tree\/?$/.test(location.pathname)) showStart();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true}); else init();
+
+  function initResearchTools() {
+    const panel = $('tree-start-panel');
+    if (!panel || $('tree-research-tools')) return;
+    const list = people();
+    const groups = new Map();
+    list.forEach(p => {
+      const surname = (p.surname || (p.name || '').trim().split(/\\s+/).slice(-1)[0] || 'Без фамилии').trim();
+      if (!groups.has(surname)) groups.set(surname, []);
+      groups.get(surname).push(p);
+    });
+    const surnames = Array.from(groups.entries()).sort((a,b)=>a[0].localeCompare(b[0],'ru'));
+    const block = document.createElement('section');
+    block.id = 'tree-research-tools';
+    block.className = 'tree-start-section tree-research-tools';
+    block.innerHTML = '<div class="tree-start-section-head"><div><h2>Фамильный указатель</h2><p class="tree-start-note">Фамилии из текущей базы. Нажмите на фамилию, чтобы увидеть соответствующие карточки.</p></div><span class="tree-start-note">'+surnames.length+' фамилий</span></div><label class="tree-research-filter"><span class="sr-only">Поиск фамилии</span><input id="tree-surname-filter" type="search" placeholder="Найти фамилию…"></label><div id="tree-surname-list" class="tree-surname-list"></div><div class="tree-start-section-head tree-timeline-head"><div><h2>Хронология дат в родословной</h2><p class="tree-start-note">Только годы и периоды, прямо указанные в карточках людей. Это не реконструкция исторических событий.</p></div><span class="tree-start-note" id="tree-timeline-count"></span></div><label class="tree-research-filter"><span class="sr-only">Столетие</span><select id="tree-timeline-century"><option value="all">Все столетия</option><option value="17">XVII век</option><option value="18">XVIII век</option><option value="19">XIX век</option><option value="20">XX век</option><option value="21">XXI век</option></select></label><div id="tree-timeline-list" class="tree-timeline-list"></div><button type="button" id="tree-timeline-more" class="tree-start-more" hidden>Показать ещё даты</button>';
+    panel.appendChild(block);
+
+    const surnameTarget = $('tree-surname-list');
+    function drawSurnames(q='') {
+      const query=q.trim().toLocaleLowerCase('ru').replace(/ё/g,'е');
+      const found=surnames.filter(([name])=>name.toLocaleLowerCase('ru').replace(/ё/g,'е').includes(query));
+      surnameTarget.innerHTML=found.map(([name,items])=>'<button type="button" class="tree-surname-chip" data-surname="'+esc(name)+'"><strong>'+esc(name)+'</strong><span>'+items.length+' персон</span></button>').join('') || '<div class="tree-start-empty">Фамилии не найдены.</div>';
+      surnameTarget.querySelectorAll('[data-surname]').forEach(btn=>btn.addEventListener('click',()=>{
+        const input=$('tree-start-search');
+        if(input){input.value=btn.dataset.surname;showAll=true;updateSearch(btn.dataset.surname);}
+        $('tree-start-results')?.scrollIntoView({behavior:'smooth',block:'center'});
+      }));
+    }
+    $('tree-surname-filter').addEventListener('input',e=>drawSurnames(e.target.value));
+    drawSurnames();
+
+    const dated=list.map(p=>{
+      const matches=String(p.dates||'').match(/(?:16|17|18|19|20)\\d{2}/g)||[];
+      const years=matches.map(Number).sort((a,b)=>a-b);
+      return years.length?{p,year:years[0]}:null;
+    }).filter(Boolean).sort((a,b)=>a.year-b.year||(a.p.name||'').localeCompare(b.p.name||'','ru'));
+    let offset=0;
+    const target=$('tree-timeline-list'), select=$('tree-timeline-century'), more=$('tree-timeline-more');
+    function drawTimeline(reset=false){
+      if(reset)offset=0;
+      const century=select.value;
+      const filtered=dated.filter(x=>century==='all'||String(Math.floor((x.year-1)/100)+1)===century);
+      const shown=filtered.slice(0,offset+30);
+      $('tree-timeline-count').textContent=filtered.length+' записей с датами';
+      target.innerHTML=shown.map(({p,year})=>'<article class="tree-timeline-entry"><span class="tree-timeline-year">'+year+'</span><div><button type="button" class="tree-timeline-person" data-person-id="'+esc(p.id)+'">'+esc(p.name)+'</button><p>'+esc(p.dates||'')+'</p><small>'+esc(p.place||'Место не указано')+' · '+esc(p.lineage||'Семейная линия')+'</small></div></article>').join('')||'<div class="tree-start-empty">В выбранном столетии нет записей с указанными годами.</div>';
+      target.querySelectorAll('[data-person-id]').forEach(btn=>btn.addEventListener('click',()=>choosePerson(btn.dataset.personId)));
+      more.hidden=shown.length>=filtered.length;
+    }
+    select.addEventListener('change',()=>drawTimeline(true));
+    more.addEventListener('click',()=>{offset+=30;drawTimeline();});
+    drawTimeline(true);
+  }
+
+  function enhanceDossier() {
+    if(typeof window.renderDossier!=='function'||window.renderDossier.__familyTools) return;
+    const original=window.renderDossier;
+    const wrapped=function(p){
+      const result=original.apply(this,arguments);
+      const panel=$('person-dossier');
+      if(!panel||!p)return result;
+      const parentIds=(p.parents||[]).filter(Boolean);
+      const siblings=people().filter(other=>other.id!==p.id&&parentIds.length&&(other.parents||[]).some(id=>parentIds.includes(id)));
+      const branch=people().filter(other=>p.lineage&&other.lineage===p.lineage);
+      const places=Array.from(new Set(branch.map(x=>x.place).filter(Boolean)));
+      const photos=(typeof PHOTOS!=='undefined'&&Array.isArray(PHOTOS))?PHOTOS.filter(ph=>(ph.personIds||[]).includes(p.id)).slice(0,4):[];
+      const extra=document.createElement('section');
+      extra.className='tree-dossier-extra';
+      extra.innerHTML='<div class="tree-dossier-section"><h3>Братья и сёстры</h3><div class="tree-dossier-links" id="tree-dossier-siblings"></div></div><div class="tree-dossier-section"><h3>Семейная ветвь: '+esc(p.lineage||'не указана')+'</h3><p>В текущей базе: <strong>'+branch.length+'</strong> персон'+(places.length?' · места, указанные в карточках: '+esc(places.slice(0,5).join('; ')):'')+'</p></div><div class="tree-dossier-section"><h3>Фотографии, связанные с человеком</h3><div class="tree-dossier-photos" id="tree-dossier-photos"></div></div><p class="tree-dossier-footnote">Дополнительные связи рассчитаны по текущей базе сайта. Отсутствие записи не доказывает отсутствие родства или фотографии.</p>';
+      panel.appendChild(extra);
+      const sibBox=$('tree-dossier-siblings');
+      if(siblings.length){
+        siblings.forEach(s=>{
+          const btn=document.createElement('button');btn.type='button';btn.className='rel-chip';btn.textContent=s.name;btn.addEventListener('click',()=>window.selectPerson(s.id));sibBox.appendChild(btn);
+        });
+      } else sibBox.textContent='В базе нет других записей с теми же указанными родителями.';
+      const photoBox=$('tree-dossier-photos');
+      if(photos.length&&typeof getAssetPath==='function'){
+        photos.forEach(ph=>{
+          const a=document.createElement('a');a.href=getAssetPath(ph.imgFront);a.target='_blank';a.rel='noopener';
+          const img=document.createElement('img');img.loading='lazy';img.src=getAssetPath(ph.imgFront);img.alt=ph.title||ph.code||'Семейная фотография';
+          const caption=document.createElement('span');caption.textContent=ph.title||ph.code||'Семейный снимок';
+          a.append(img,caption);photoBox.appendChild(a);
+        });
+      } else photoBox.textContent='Связанные фотографии в базе не указаны.';
+      return result;
+    };
+    wrapped.__familyTools=true;
+    window.renderDossier=wrapped;
+  }
+  enhanceDossier();
+  document.addEventListener('DOMContentLoaded',()=>{enhanceDossier();initResearchTools();},{once:true});
 })();
