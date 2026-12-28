@@ -176,7 +176,7 @@
     drawSurnames();
 
     const dated=list.map(p=>{
-      const matches=String(p.dates||'').match(/(?:16|17|18|19|20)\\d{2}/g)||[];
+      const matches=String(p.dates||'').match(/(?:16|17|18|19|20)\d{2}/g)||[];
       const years=matches.map(Number).sort((a,b)=>a-b);
       return years.length?{p,year:years[0]}:null;
     }).filter(Boolean).sort((a,b)=>a.year-b.year||(a.p.name||'').localeCompare(b.p.name||'','ru'));
