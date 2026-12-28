@@ -150,7 +150,7 @@
     const list = people();
     const groups = new Map();
     list.forEach(p => {
-      const surname = (p.surname || (p.name || '').trim().split(/\\s+/).slice(-1)[0] || 'Без фамилии').trim();
+      const surname = (p.surname || (p.name || '').trim().split(/\s+/).slice(-1)[0] || 'Без фамилии').trim();
       if (!groups.has(surname)) groups.set(surname, []);
       groups.get(surname).push(p);
     });
