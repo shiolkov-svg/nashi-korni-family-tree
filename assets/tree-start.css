@@ -38,3 +38,30 @@
 @keyframes dossier-arrival-glow{0%{box-shadow:0 0 0 4px rgb(107 29 47 / .28)}100%{box-shadow:0 0 0 0 rgb(107 29 47 / 0)}}
 .family-map-marker{background:transparent!important;border:0!important}
 @media(max-width:640px){.tree-start-section-card{min-height:0}.tree-start-section-focus{font-size:.84rem}}
+
+/* Family index, source-based chronology and extended dossiers */
+.tree-research-tools{padding-top:1.4rem;border-top:1px solid var(--outline-variant)}
+.tree-research-filter{display:block;margin:.7rem 0 1rem}
+.tree-research-filter input,.tree-research-filter select{width:100%;max-width:460px;padding:.7rem .85rem;border:1px solid var(--outline-variant);background:#fff;color:var(--on-surface);font:inherit}
+.tree-surname-list{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.7rem}
+.tree-surname-chip{display:flex;align-items:center;gap:.6rem;padding:.55rem .8rem;border:1px solid var(--outline-variant);background:#fff;color:var(--on-surface);cursor:pointer;font:inherit}
+.tree-surname-chip:hover{border-color:var(--primary);color:var(--primary)}
+.tree-surname-chip span{font-size:.75rem;color:var(--on-surface-variant)}
+.tree-timeline-head{margin-top:1.5rem}
+.tree-timeline-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.55rem}
+.tree-timeline-entry{display:flex;gap:.8rem;align-items:flex-start;padding:.75rem;border:1px solid var(--outline-variant);background:#fff}
+.tree-timeline-year{min-width:3.4rem;font-family:var(--font-headline);font-size:1.2rem;font-weight:700;color:var(--primary)}
+.tree-timeline-person{padding:0;border:0;background:none;color:var(--on-surface);font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.tree-timeline-person:hover{color:var(--primary);text-decoration:underline}
+.tree-timeline-entry p{margin:.15rem 0;font-size:.83rem;color:var(--on-surface-variant)}
+.tree-timeline-entry small{font-size:.75rem;color:var(--on-surface-variant)}
+.tree-dossier-extra{margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--outline-variant)}
+.tree-dossier-section{margin:.8rem 0}
+.tree-dossier-section h3{margin:0 0 .45rem;font-size:.95rem}
+.tree-dossier-section p{margin:.2rem 0;font-size:.86rem;color:var(--on-surface-variant);line-height:1.5}
+.tree-dossier-links{display:flex;flex-wrap:wrap;gap:.4rem}
+.tree-dossier-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,150px));gap:.65rem}
+.tree-dossier-photos a{display:flex;flex-direction:column;gap:.3rem;color:var(--on-surface);font-size:.75rem;text-decoration:none}
+.tree-dossier-photos img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--outline-variant)}
+.tree-dossier-footnote{margin-top:.9rem;padding:.55rem .7rem;background:var(--surface-container-low);font-size:.75rem;color:var(--on-surface-variant)}
+@media(max-width:640px){.tree-surname-chip{flex:1 1 100%;justify-content:space-between}.tree-timeline-list{grid-template-columns:1fr}}
