@@ -18150,6 +18150,39 @@
             ${relButtons}
           </div>
         </div>`;
+
+      // Дополнительные сведения карточки: родственники, ветвь и связанные фото.
+      const extra = document.createElement('section');
+      extra.className = 'tree-dossier-extra';
+      const parentIds = (p.parents || []).filter(Boolean);
+      const siblings = PERSONS.filter(other => other.id !== p.id && parentIds.length && (other.parents || []).some(id => parentIds.includes(id)));
+      const branch = PERSONS.filter(other => p.lineage && other.lineage === p.lineage);
+      const places = Array.from(new Set(branch.map(item => item.place).filter(Boolean)));
+      const relatedPhotos = PHOTOS.filter(photo => (photo.personIds || []).includes(p.id) && !photo.imageMissing).slice(0, 6);
+      extra.innerHTML = '<div class="tree-dossier-section"><h3>Братья и сёстры</h3><div class="tree-dossier-links"></div></div>' +
+        '<div class="tree-dossier-section"><h3>Семейная ветвь: ' + String(p.lineage || 'не указана').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) + '</h3><p>В базе: <strong>' + branch.length + '</strong> персон' + (places.length ? ' · места из карточек: ' + places.slice(0,5).join('; ') : '') + '</p></div>' +
+        '<div class="tree-dossier-section"><h3>Фотографии, связанные с человеком</h3><div class="tree-dossier-photos"></div></div>' +
+        '<p class="tree-dossier-footnote">Связи и фотографии показаны по данным текущей базы сайта. Отсутствие записи не доказывает отсутствие родства или фотографии.</p>';
+      const siblingBox = extra.querySelector('.tree-dossier-links');
+      if (siblings.length) {
+        siblings.forEach(item => {
+          const button = document.createElement('button');
+          button.type = 'button'; button.className = 'rel-chip'; button.textContent = item.name;
+          button.addEventListener('click', () => selectPerson(item.id));
+          siblingBox.appendChild(button);
+        });
+      } else siblingBox.textContent = 'Другие люди с теми же указанными родителями в базе не найдены.';
+      const photoBox = extra.querySelector('.tree-dossier-photos');
+      relatedPhotos.forEach(photo => {
+        const link = document.createElement('a');
+        link.href = getAssetPath(photo.imgFront); link.target = '_blank'; link.rel = 'noopener';
+        const image = document.createElement('img');
+        image.loading = 'lazy'; image.src = getAssetPath(photo.imgFront); image.alt = photo.title || photo.code || 'Семейная фотография';
+        const caption = document.createElement('span'); caption.textContent = photo.title || photo.code || 'Семейный снимок';
+        link.append(image, caption); photoBox.appendChild(link);
+      });
+      if (!relatedPhotos.length) photoBox.textContent = 'Связанные фотографии в базе не указаны.';
+      panel.appendChild(extra);
     }
 
     function toggleSavePerson(id) {
