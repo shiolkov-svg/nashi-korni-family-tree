@@ -1,0 +1,225 @@
+/* Shared visual refinement — January 2027
+   Presentation only: no genealogy, photo, archive or book data is changed. */
+:root {
+  --polish-paper: #f7f2e7;
+  --polish-paper-raised: #fffdf8;
+  --polish-ink: #241d19;
+  --polish-muted: #5b5047;
+  --polish-line: #d8c9aa;
+  --polish-shadow: 0 8px 26px rgb(48 35 20 / .07);
+  --polish-radius: 8px;
+}
+html { scroll-behavior: smooth; }
+body {
+  color: var(--polish-ink);
+  text-rendering: optimizeLegibility;
+}
+.site-shell {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(255 255 255 / .48), transparent 58%),
+    var(--background);
+}
+.wrap {
+  width: min(100% - 2rem, 1200px);
+  padding-inline: clamp(1rem, 2.4vw, 2rem);
+}
+.site-header {
+  position: relative;
+  z-index: 20;
+  background: rgb(255 253 248 / .96);
+  border-bottom: 1px solid var(--polish-line);
+  box-shadow: 0 3px 14px rgb(48 35 20 / .045);
+}
+.header-top-band {
+  padding-bottom: .65rem;
+  margin-bottom: .85rem;
+  border-bottom-color: var(--polish-line);
+}
+.site-domain-tag {
+  color: var(--polish-muted);
+  letter-spacing: .11em;
+}
+.header-saved-indicator {
+  min-height: 38px;
+  padding: .45rem .8rem;
+  border: 1px solid var(--polish-line);
+  border-radius: 999px;
+  background: #f5eee0;
+  color: var(--primary);
+  transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.header-saved-indicator:hover {
+  background: var(--primary-container);
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+.header-main { gap: clamp(1rem, 2.5vw, 2rem); }
+.brand-link { flex: 0 1 auto; }
+.brand-title {
+  letter-spacing: -.025em;
+  line-height: 1.02;
+}
+.brand-sub {
+  color: var(--polish-muted);
+  letter-spacing: .09em;
+}
+.primary-nav {
+  gap: .35rem;
+  justify-content: flex-end;
+}
+.primary-nav .nav-item {
+  min-height: 44px;
+  padding: .55rem .85rem;
+  border: 1px solid transparent;
+  border-bottom: 2px solid transparent;
+  border-radius: 6px;
+  color: var(--polish-muted);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .055em;
+  line-height: 1.2;
+  transition: color .18s ease, background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.primary-nav .nav-item:hover {
+  color: var(--primary);
+  background: #f5eee1;
+  border-color: var(--polish-line);
+  transform: translateY(-1px);
+}
+.primary-nav .nav-item.active,
+.primary-nav .nav-item[aria-current="page"] {
+  color: var(--on-primary);
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 2px 7px rgb(70 15 28 / .15);
+}
+.nav-toggle {
+  border-radius: 6px;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+  font-weight: 700;
+  transition: background-color .18s ease, transform .18s ease;
+}
+.nav-toggle:hover { background: var(--on-primary-container); transform: translateY(-1px); }
+h1, h2, h3, h4 { text-wrap: balance; }
+p { color: inherit; }
+.section-title-rule {
+  position: relative;
+  border-bottom: 1px solid var(--polish-line);
+  padding-bottom: .8rem;
+  margin-bottom: 1.4rem;
+}
+.section-title-rule::after {
+  content: "";
+  display: block;
+  width: 3.25rem;
+  height: 3px;
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  background: var(--primary);
+}
+.gilt-frame {
+  border-color: var(--polish-line);
+  background: linear-gradient(145deg, #fffdf8, #f7f0e2);
+  box-shadow: var(--polish-shadow);
+}
+.archive-card, .person-card, .home-lineage-card, .lineage-btn {
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.archive-card:hover, .person-card:hover, .home-lineage-card:hover {
+  border-color: var(--outline);
+  box-shadow: var(--polish-shadow);
+}
+.btn, .lineage-btn, .pill-tab, .mode-toggle-btn {
+  min-height: 42px;
+  border-radius: 6px;
+  font-weight: 650;
+  transition: color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover {
+  background: var(--on-primary-container);
+  color: var(--on-primary);
+  border-color: var(--on-primary-container);
+  box-shadow: 0 4px 12px rgb(70 15 28 / .18);
+  transform: translateY(-1px);
+}
+.btn-secondary {
+  background: var(--polish-paper-raised);
+  color: var(--primary);
+  border-color: var(--polish-line);
+}
+.btn-secondary:hover {
+  background: var(--primary-container);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+input, select, textarea {
+  border-radius: 6px;
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+button:focus-visible, a:focus-visible {
+  outline: 3px solid rgb(107 20 36 / .42);
+  outline-offset: 3px;
+}
+.muted, .tree-start-copy, .tree-start-note { color: var(--polish-muted); }
+@media (max-width: 900px) {
+  .header-main { flex-wrap: wrap; }
+  .primary-nav { justify-content: flex-start; }
+}
+@media (max-width: 640px) {
+  .wrap { width: 100%; padding-inline: 1rem; }
+  .site-header { padding-block: .75rem; }
+  .header-top-band {
+    align-items: flex-start;
+    gap: .5rem;
+    padding-bottom: .6rem;
+    margin-bottom: .7rem;
+  }
+  .site-domain-tag {
+    max-width: 62%;
+    font-size: .68rem;
+    line-height: 1.35;
+  }
+  .header-saved-indicator {
+    max-width: 38%;
+    font-size: .68rem;
+    letter-spacing: .025em;
+  }
+  .header-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+  }
+  .brand-title { font-size: clamp(1.35rem, 6vw, 1.7rem); }
+  .brand-sub { font-size: .72rem; }
+  .nav-toggle { flex: 0 0 auto; }
+  .primary-nav {
+    gap: .35rem;
+    padding: .75rem 0 0;
+    margin-top: .65rem;
+  }
+  .primary-nav .nav-item {
+    width: 100%;
+    justify-content: flex-start;
+    min-height: 44px;
+    padding: .7rem .85rem;
+    font-size: .82rem;
+  }
+  .section-title-rule { margin-bottom: 1.1rem; }
+  .gilt-frame { padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
